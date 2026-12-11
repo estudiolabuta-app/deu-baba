@@ -125,7 +125,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <script>
 /* ===================== utilidades ===================== */
 const KEY='acp_controle_v1';
-const APP_VERSION='1.0.7';
+const APP_VERSION='1.0.8';
 const TIMES_BR=["Flamengo|RJ","Fluminense|RJ","Vasco da Gama|RJ","Botafogo|RJ","America-RJ|RJ","Bangu|RJ","Madureira|RJ","Volta Redonda|RJ","Nova Iguaçu|RJ","Portuguesa-RJ|RJ","Boavista|RJ","Olaria|RJ","Bonsucesso|RJ","São Cristóvão|RJ","Audax Rio|RJ","Sampaio Corrêa-RJ|RJ","Maricá|RJ","Corinthians|SP","Palmeiras|SP","São Paulo|SP","Santos|SP","Red Bull Bragantino|SP","Ponte Preta|SP","Guarani|SP","Portuguesa|SP","Mirassol|SP","Novorizontino|SP","Ituano|SP","Botafogo-SP|SP","Ferroviária|SP","Juventus-SP|SP","XV de Piracicaba|SP","São Bento|SP","Santo André|SP","São Caetano|SP","Oeste|SP","Inter de Limeira|SP","Água Santa|SP","Noroeste|SP","Comercial-SP|SP","América-SP|SP","Paulista|SP","Velo Clube|SP","Capivariano|SP","Primavera-SP|SP","Monte Azul|SP","Marília|SP","Taubaté|SP","Atlético Mineiro|MG","Cruzeiro|MG","América-MG|MG","Tombense|MG","Athletic Club|MG","Ipatinga|MG","Villa Nova|MG","Uberlândia|MG","URT|MG","Pouso Alegre|MG","Democrata-GV|MG","Caldense|MG","Boa Esporte|MG","Tupi|MG","Patrocinense|MG","Itabirito|MG","Grêmio|RS","Internacional|RS","Juventude|RS","Caxias|RS","Brasil de Pelotas|RS","Ypiranga-RS|RS","São José-RS|RS","Novo Hamburgo|RS","Esportivo|RS","Pelotas|RS","Aimoré|RS","Guarany de Bagé|RS","São Luiz|RS","Avenida|RS","Athletico Paranaense|PR","Coritiba|PR","Paraná Clube|PR","Operário Ferroviário|PR","Londrina|PR","Cascavel|PR","Maringá|PR","Cianorte|PR","Azuriz|PR","FC Cascavel|PR","Rio Branco-PR|PR","Avaí|SC","Figueirense|SC","Chapecoense|SC","Criciúma|SC","Joinville|SC","Brusque|SC","Hercílio Luz|SC","Marcílio Dias|SC","Barra-SC|SC","Concórdia|SC","Bahia|BA","Vitória|BA","Jacuipense|BA","Juazeirense|BA","Atlético de Alagoinhas|BA","Bahia de Feira|BA","Barcelona de Ilhéus|BA","Jequié|BA","Porto-BA|BA","Sport|PE","Náutico|PE","Santa Cruz|PE","Retrô|PE","Central|PE","Salgueiro|PE","Afogados|PE","Petrolina|PE","Maguary|PE","Sete de Setembro|PE","Vitória das Tabocas|PE","Decisão|PE","Íbis|PE","Porto-PE|PE","Belo Jardim|PE","Serra Talhada|PE","Flamengo de Arcoverde|PE","Ceará|CE","Fortaleza|CE","Ferroviário|CE","Floresta-CE|CE","Iguatu|CE","Icasa|CE","Caucaia|CE","Maracanã-CE|CE","Pacajus|CE","Atlético Cearense|CE","Barbalha|CE","Horizonte|CE","CRB|AL","CSA|AL","ASA|AL","Murici|AL","CSE|AL","Coruripe|AL","Sergipe|SE","Confiança|SE","Itabaiana|SE","Lagarto|SE","Treze|PB","Campinense|PB","Botafogo-PB|PB","Sousa|PB","Serra Branca|PB","Nacional de Patos|PB","ABC|RN","América-RN|RN","Potiguar de Mossoró|RN","Globo FC|RN","Santa Cruz de Natal|RN","Laguna|RN","Sampaio Corrêa|MA","Moto Club|MA","Maranhão|MA","IAPE|MA","Imperatriz|MA","Juventude Samas|MA","Altos|PI","River-PI|PI","Parnahyba|PI","Fluminense-PI|PI","Piauí|PI","4 de Julho|PI","Paysandu|PA","Remo|PA","Tuna Luso|PA","Águia de Marabá|PA","Cametá|PA","Castanhal|PA","Bragantino-PA|PA","São Francisco-PA|PA","Amazonas FC|AM","Manaus FC|AM","Nacional-AM|AM","São Raimundo-AM|AM","Princesa do Solimões|AM","Fast Clube|AM","Goiás|GO","Atlético Goianiense|GO","Vila Nova|GO","Aparecidense|GO","Anápolis|GO","Goiânia|GO","CRAC|GO","Iporá|GO","Inhumas|GO","Brasiliense|DF","Gama|DF","Ceilândia|DF","Real Brasília|DF","Capital-DF|DF","Brasília|DF","Cuiabá|MT","Mixto|MT","Operário-MT|MT","União Rondonópolis|MT","Luverdense|MT","Primavera-MT|MT","Nova Mutum|MT","Operário-MS|MS","Comercial-MS|MS","Costa Rica-MS|MS","Ivinhema|MS","Rio Branco-ES|ES","Desportiva Ferroviária|ES","Vitória-ES|ES","Real Noroeste|ES","Porto Vitória|ES","Nova Venécia|ES","Tocantinópolis|TO","Palmas|TO","Capital-TO|TO","Interporto|TO","Gurupi|TO","Rio Branco-AC|AC","Galvez|AC","Humaitá-AC|AC","Independência-AC|AC","Porto Velho|RO","Ji-Paraná|RO","Guaporé|RO","Real Ariquemes|RO","São Raimundo-RR|RR","Monte Roraima|RR","GAS|RR","Trem|AP","Ypiranga-AP|AP","Santana|AP","Oratório|AP"].map(x=>{const[n,u]=x.split('|');return{n,u}});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -186,7 +186,14 @@ const nmH=j=>`<b>${esc(nomeD(j))}</b>${j.apelido&&String(j.apelido).trim()&&j.no
 const byNome=(a,b)=>nomeD(a).localeCompare(nomeD(b),'pt-BR');
 const valorPlano=j=>j.plano==='ambos'?+S.config.valorDois:+S.config.valorUm;
 function inicioJ(j){const a=S.config.inicioCobranca,b=j.inicio||a;return b>a?b:a}
-const pagoLanc=(j,m)=>S.lanc.find(l=>l.jogId===j.id&&l.mes===m);
+/* mensalidade: um mês pode ter vários pagamentos parciais (campo devido); fica quite quando a soma chega no devido */
+function statusMes(j,m){const L=S.lanc.filter(l=>l.jogId===j.id&&l.mes===m);if(!L.length)return{L,pago:0,quite:false,dev:valorPlano(j),falta:valorPlano(j)};const pago=soma(L);
+  if(L.some(l=>l.devido==null))return{L,pago,quite:true,falta:0};const dev=Math.max(...L.map(l=>+l.devido));const falta=Math.max(0,Math.round((dev-pago)*100)/100);return{L,pago,dev,falta,quite:falta<=0}}
+const pagoLanc=(j,m)=>{const st=statusMes(j,m);return st.quite?st.L[st.L.length-1]:null};
+const parcialMes=(j,m)=>{if(restrito()){const f=(j.parc||{})[m];return f?{falta:+f,pago:null}:null}const st=statusMes(j,m);return st.L.length&&!st.quite?st:null};
+const faltaMes=(j,m)=>{const p=parcialMes(j,m);return p?p.falta:valorPlano(j)};
+const devendo=(j,ms)=>ms.reduce((t,m)=>t+faltaMes(j,m),0);
+const tagParc=(j,m)=>{const p=parcialMes(j,m);return p?`<span class="tag yel">Parcial · falta ${brl(p.falta)}</span>`:''};
 const cobravel=j=>j.ativo&&!j.isento&&!j.convidado&&!j.diretor;
 function mesesEmAberto(j,ate){if(!cobravel(j))return[];const out=[];let m=inicioJ(j),g=0;while(m<=ate&&g++<240){if(!pagoLanc(j,m))out.push(m);m=addMes(m,1)}return out}
 function vencido(m){const c=mesAtual();return m<c||(m===c&&+hoje().slice(8)>+S.config.vencimento)}
@@ -482,9 +489,9 @@ function cancelarCartao(cid){confirmar('Cancelar? Deixa de valer (sem multa e se
 const doisMeses=()=>restrito()?[]:S.jogadores.filter(j=>cobravel(j)&&emAtraso(j).length>=2).sort(byNome);
 function cardDoisMeses(){const L=doisMeses();if(!L.length)return'';
   return`<div class=card style="border-color:var(--r)"><h3 style="margin-bottom:4px;color:#ff7a7a">⚠️ 2 meses sem pagar</h3><p class=muted style="margin:0 0 6px">Pela regra, esses sócios devem ser notificados. Se não regularizarem, são desligados do grupo.</p>
-  ${L.map(j=>{const a=emAtraso(j);return`<div class=it style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd);cursor:pointer" onclick="abrirDoisMeses('${j.id}')"><div class=grow>${nmH(j)}<div class=muted>${a.map(m=>nomeMes(m).slice(0,3)).join(', ')} · ${brl(a.length*valorPlano(j))}</div></div>${j.notificado?`<span class="tag yel">Notificado ${fmtData(j.notificado).slice(0,5)}</span>`:'<span class="tag red">Notificar</span>'}</div>`}).join('')}</div>`}
+  ${L.map(j=>{const a=emAtraso(j);return`<div class=it style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd);cursor:pointer" onclick="abrirDoisMeses('${j.id}')"><div class=grow>${nmH(j)}<div class=muted>${a.map(m=>nomeMes(m).slice(0,3)).join(', ')} · ${brl(devendo(j,a))}</div></div>${j.notificado?`<span class="tag yel">Notificado ${fmtData(j.notificado).slice(0,5)}</span>`:'<span class="tag red">Notificar</span>'}</div>`}).join('')}</div>`}
 function abrirDoisMeses(id){const j=getJ(id),a=emAtraso(j);
-  abre(`<h2>${esc(nomeD(j))}</h2><p style="margin-top:0">${a.length} meses sem pagar: ${a.map(m=>nomeMes(m)).join(', ')} · <b>${brl(a.length*valorPlano(j))}</b></p>
+  abre(`<h2>${esc(nomeD(j))}</h2><p style="margin-top:0">${a.length} meses sem pagar: ${a.map(m=>nomeMes(m)).join(', ')} · <b>${brl(devendo(j,a))}</b></p>
   ${j.notificado?`<p><span class="tag yel">Notificado em ${fmtData(j.notificado)}</span></p>`:''}
   <div class=gap style="flex-direction:column;align-items:stretch">
    <button class=btn onclick="msgDoisMeses('${id}')">Mandar mensagem de notificação</button>
@@ -493,7 +500,7 @@ function abrirDoisMeses(id){const j=getJ(id),a=emAtraso(j);
    <button class="btn red" onclick="desligar('${id}')">Não regularizou: desligar do grupo</button>
    <button class="btn ghost" onclick="fecha()">Fechar</button></div>`)}
 function msgDoisMeses(id){const j=getJ(id),a=emAtraso(j);
-  compartilhar(`Olá, ${nomeD(j)}! Aqui é da diretoria da ACP ⚽\n\nConsta em aberto a sua mensalidade de ${a.map(m=>nomeMes(m)).join(' e ')}, total de ${brl(a.length*valorPlano(j))}.\n\nPela regra da associação, sócio com 2 meses sem pagar é desligado do grupo. Conseguimos regularizar? Qualquer dúvida, é só falar com a gente.\n\nDiretoria ACP · Deu Baba`);
+  compartilhar(`Olá, ${nomeD(j)}! Aqui é da diretoria da ACP ⚽\n\nConsta em aberto a sua mensalidade de ${a.map(m=>nomeMes(m)).join(' e ')}, total de ${brl(devendo(j,a))}.\n\nPela regra da associação, sócio com 2 meses sem pagar é desligado do grupo. Conseguimos regularizar? Qualquer dúvida, é só falar com a gente.\n\nDiretoria ACP · Deu Baba`);
   if(!j.notificado){j.notificado=hoje();save();render()}}
 function marcarNotificado(id){getJ(id).notificado=hoje();save();fecha();render();toast('Marcado como notificado')}
 function desligar(id){const j=getJ(id);confirmar(`Desligar ${nmH(j)} do grupo? Ele fica inativo: sai das cobranças e do sorteio. O histórico continua guardado e dá para reativar no cadastro.`,()=>{j.ativo=false;j.desligadoEm=hoje();ui.sel.delete(id);save();render();toast(nomeD(j)+' desligado')},'Desligar',true)}
@@ -501,7 +508,7 @@ function desligar(id){const j=getJ(id);confirmar(`Desligar ${nmH(j)} do grupo? E
 /* ----- convidados ----- */
 const socios=()=>S.jogadores.filter(j=>!j.convidado);
 function txtAtraso(j,atr){if(j.convidado)return`Diária pendente${restrito()?'':' · '+brl(S.lanc&&S.pendConv.filter(p=>p.jogId===j.id&&p.data<hoje()).reduce((t,p)=>t+ +p.valor,0))}`;
-  return`Em atraso: ${atr.length} ${atr.length>1?'meses':'mês'}${restrito()?'':' · '+brl(atr.length*valorPlano(j))}`}
+  return`Em atraso: ${atr.length} ${atr.length>1?'meses':'mês'}${restrito()?'':' · '+brl(devendo(j,atr))}`}
 function registrarDiaria(j,pago,data){const b=babaAtual();if(b){b.conv=b.conv||{};b.conv[j.id]={nome:j.nome,pago}}
   if(restrito())return;const v=+S.config.valorConvidado;
   if(pago)S.lanc.push({id:uid(),tipo:'e',cat:'Convidado',desc:`Convidado — ${nomeD(j)} (${fmtData(data).slice(0,5)})`,valor:v,data,jogId:j.id});
@@ -540,26 +547,28 @@ function abrirReceberR(id,ctx){const j=getJ(id),c=S.config;ui.recR={id,ctx};
     <div class=gap><button class=btn onclick="confirmarReceberR()">Recebi, liberar</button><button class="btn ghost" onclick="fecha()">Cancelar</button></div>`);return}
   const cur=mesAtual();let ms=[],m=j.pagoAte?addMes(j.pagoAte,1):cur,g=0;while(m<=addMes(cur,1)&&g++<36){ms.push(m);m=addMes(m,1)}
   const val=j.plano==='ambos'?+c.valorDois:+c.valorUm;
-  abre(`<h2>Liberar ${esc(nomeD(j))}</h2><p class=muted style="margin-top:0">${DIAS[j.plano]}${val?' · '+brl(val)+'/mês':''}. Marque os meses que ele pagou agora.</p>
-  <div id=rrMeses>${ms.map(x=>`<label class=ck><input type=checkbox value="${x}" ${vencido(x)?'checked':''} onchange="rrTotal()"><span class=grow>${nomeMes(x)}</span>${vencido(x)?'<span class="tag red">atrasado</span>':x>cur?'<span class="tag gray">adiantado</span>':''}</label>`).join('')}</div>
-  <label style="margin-top:10px">Valor por mês (R$)<input id=rrv type=number inputmode=decimal step="0.01" value="${val||''}" oninput="rrTotal()"></label>
-  <div class=row style="margin:0 0 12px"><span class=grow>Total recebido</span><b id=rrTot style="font-size:18px"></b></div>${campoQuem()}
+  abre(`<h2>Liberar ${esc(nomeD(j))}</h2><p class=muted style="margin-top:0">${DIAS[j.plano]}${val?' · '+brl(val)+'/mês':''}. Marque os meses que ele pagou agora. Se pagou só uma parte, digite o valor: o restante fica em aberto e ele continua bloqueado.</p>
+  <div id=rrMeses>${ms.map(x=>`<div class=row style="gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--bd)"><label class=ck style="margin:0;flex:1"><input type=checkbox value="${x}" ${vencido(x)?'checked':''} onchange="rrTotal()"><span class=grow>${nomeMes(x)}<br>${tagParc(j,x)}${vencido(x)?'<span class="tag red">atrasado</span>':x>cur?'<span class="tag gray">adiantado</span>':''}</span></label><input data-m="${x}" type=number inputmode=decimal step="0.01" value="${faltaMes(j,x)||''}" oninput="rrTotal()" style="width:92px;flex:none"></div>`).join('')}</div>
+  <div class=row style="margin:10px 0 12px"><span class=grow>Total recebido</span><b id=rrTot style="font-size:18px"></b></div>${campoQuem()}
   <p class=muted>O pagamento vai para o diretor financeiro junto com os babas, quando você tocar em "Enviar babas".</p>
-  <div class=gap><button class=btn onclick="confirmarReceberR()">Recebi, liberar</button><button class="btn ghost" onclick="fecha()">Cancelar</button></div>`);rrTotal()}
+  <div class=gap><button class=btn onclick="confirmarReceberR()">Recebi, registrar</button><button class="btn ghost" onclick="fecha()">Cancelar</button></div>`);rrTotal()}
+const rrLinhas=()=>[...document.querySelectorAll('#rrMeses input[type=checkbox]:checked')].map(c=>({m:c.value,v:parseFloat(document.querySelector(`#rrMeses input[data-m="${c.value}"]`).value)||0}));
 function campoQuem(){const ds=S.jogadores.filter(j=>j.diretor&&j.ativo).sort(byNome),eu=S.config.meuNome||'';
   if(!ds.length)return`<label>Quem recebeu o dinheiro<input id=rrq value="${esc(eu)}" placeholder="Seu nome"></label>`;
   const naLista=ds.some(d=>d.nome===eu);
   return`<label>Quem recebeu o dinheiro<select id=rrqs onchange="const i=document.getElementById('rrq');if(this.value==='__o'){i.style.display='';i.value='';i.focus()}else{i.style.display='none';i.value=this.value}">
    <option value="" ${!eu?'selected':''} disabled>Escolha seu nome</option>${ds.map(d=>`<option ${d.nome===eu?'selected':''}>${esc(d.nome)}</option>`).join('')}<option value="__o" ${eu&&!naLista?'selected':''}>Outro…</option></select>
    <input id=rrq value="${esc(eu)}" placeholder="Seu nome" style="margin-top:6px;${eu&&!naLista?'':'display:none'}"></label>`}
-function rrTotal(){const e=document.getElementById('rrTot');if(!e)return;const n=document.querySelectorAll('#rrMeses input:checked').length;e.textContent=brl(n*(parseFloat(document.getElementById('rrv').value)||0))}
+function rrTotal(){const e=document.getElementById('rrTot');if(!e)return;e.textContent=brl(rrLinhas().reduce((t,x)=>t+x.v,0))}
 function confirmarReceberR(){const{id,ctx}=ui.recR,j=getJ(id);const quem=document.getElementById('rrq').value.trim();if(!quem){toast('Informe quem recebeu');return}
-  S.config.meuNome=quem;const v=parseFloat(document.getElementById('rrv').value)||0;
+  S.config.meuNome=quem;const v=parseFloat((document.getElementById('rrv')||{}).value)||0;
   if(j.convidado){S.recebidos.push({id:uid(),tipo:'convidado',jogId:id,nome:nomeD(j),valor:v,data:hoje(),quem});j.devendo=false}
-  else{const chk=[...document.querySelectorAll('#rrMeses input:checked')].map(i=>i.value);if(!chk.length){toast('Marque pelo menos um mês');return}
-    let m=j.pagoAte?addMes(j.pagoAte,1):chk[0],last=null;while(chk.includes(m)){last=m;m=addMes(m,1)}
-    if(!last){toast('Marque a partir do primeiro mês em aberto');return}
-    S.recebidos.push({id:uid(),tipo:'mensalidade',jogId:id,nome:nomeD(j),meses:chk,valor:v,data:hoje(),quem,prev:j.pagoAte||null});j.pagoAte=last}
+  else{const R=rrLinhas().filter(x=>x.v>0);if(!R.length){toast('Marque pelo menos um mês com valor');return}const chk=R.map(x=>x.m);
+    const prev=j.pagoAte||null,prevParc={...(j.parc||{})};j.parc=j.parc||{};
+    R.forEach(({m,v})=>{const f=faltaMes(j,m);if(v<f-0.005)j.parc[m]=Math.round((f-v)*100)/100;else delete j.parc[m]});
+    let m=j.pagoAte?addMes(j.pagoAte,1):chk[0],last=null;while(chk.includes(m)&&!j.parc[m]){last=m;m=addMes(m,1)}
+    const valores={};R.forEach(x=>valores[x.m]=x.v);
+    S.recebidos.push({id:uid(),tipo:'mensalidade',jogId:id,nome:nomeD(j),meses:chk,valores,valor:R[0].v,data:hoje(),quem,prev,prevParc});if(last)j.pagoAte=last}
   save();fecha();toast(`${nomeD(j)} liberado`);
   if(ctx==='chegou'&&S.atual){chegou(id);return}
   if(ctx==='presenca'&&!emAtraso(j).length){if(j.pos==='goleiro'){if(!ui.golOrdem.includes(id))ui.golOrdem.push(id)}else ui.sel.add(id)}
@@ -686,20 +695,25 @@ function abrirReceber(id,mesFoco,ctx){const j=getJ(id),cur=mesAtual();const ate=
   let pre=ms.filter(m=>vencido(m)||m===mesFoco);if(!pre.length&&ms.includes(cur))pre=[cur];if(!pre.length&&ms.length)pre=[ms[0]];
   ui.rec={id,ctx};
   abre(`<h2>Receber mensalidade</h2><p style="margin-top:0">${nmH(j)}<br><span class=muted>${DIAS[j.plano]} · ${brl(valorPlano(j))}/mês</span></p>
-  <div id=recMeses>${ms.map(m=>`<label class=ck><input type=checkbox value="${m}" ${pre.includes(m)?'checked':''} onchange="recTotal()"><span class=grow>${nomeMes(m)}</span>${vencido(m)?'<span class="tag red">atrasado</span>':m>cur?'<span class="tag gray">adiantado</span>':''}</label>`).join('')}</div>
-  <div class=row style="margin-top:10px"><label class=grow>Valor por mês<input id=recValor type=number inputmode=decimal step="0.01" value="${valorPlano(j)}" oninput="recTotal()"></label><label class=grow>Data do pagamento<input id=recData type=date value="${hoje()}"></label></div>
-  <div class=row style="margin:2px 0 10px"><span class=grow>Total</span><b id=recTot style="font-size:18px"></b></div>
+  <p class=muted style="margin:0 0 6px">Marque os meses e confira o valor de cada um. Se pagou só uma parte, digite o valor pago: o restante fica em aberto.</p>
+  <div id=recMeses>${ms.map(m=>`<div class=row style="gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--bd)"><label class=ck style="margin:0;flex:1"><input type=checkbox value="${m}" ${pre.includes(m)?'checked':''} onchange="recTotal()"><span class=grow>${nomeMes(m)}<br>${tagParc(j,m)}${vencido(m)?'<span class="tag red">atrasado</span>':m>cur?'<span class="tag gray">adiantado</span>':''}</span></label><input data-m="${m}" type=number inputmode=decimal step="0.01" value="${faltaMes(j,m)}" oninput="recTotal()" style="width:92px;flex:none"></div>`).join('')}</div>
+  <div class=row style="margin-top:10px"><label class=grow>Data do pagamento<input id=recData type=date value="${hoje()}"></label></div>
+  <div class=row style="margin:2px 0 4px"><span class=grow>Total</span><b id=recTot style="font-size:18px"></b></div><div id=recObs class=muted style="margin-bottom:10px"></div>
   <label class=ck style="margin-bottom:12px"><input type=checkbox id=recCred> Pagar com crédito de amistoso (sai do 🤝 Amistoso, entra na 🏠 Associação)</label>
   <div class=gap><button class=btn onclick="confirmarReceber()">Confirmar recebimento</button><button class="btn ghost" onclick="fecha()">Cancelar</button></div>`);recTotal()}
-function recTotal(){const n=document.querySelectorAll('#recMeses input:checked').length;const v=parseFloat(document.getElementById('recValor').value)||0;document.getElementById('recTot').textContent=brl(n*v)}
-function confirmarReceber(){const{id,ctx}=ui.rec,j=getJ(id);const ms=[...document.querySelectorAll('#recMeses input:checked')].map(i=>i.value);
-  if(!ms.length){toast('Marque pelo menos um mês');return}
-  const v=parseFloat(document.getElementById('recValor').value)||0,d=document.getElementById('recData').value||hoje();
+function recLinhas(){return[...document.querySelectorAll('#recMeses input[type=checkbox]:checked')].map(c=>({m:c.value,v:parseFloat(document.querySelector(`#recMeses input[data-m="${c.value}"]`).value)||0}))}
+function recTotal(){const j=getJ(ui.rec.id),L=recLinhas();document.getElementById('recTot').textContent=brl(L.reduce((t,x)=>t+x.v,0));
+  const pc=L.filter(x=>x.v>0&&x.v<faltaMes(j,x.m)-0.005);const o=document.getElementById('recObs');if(o)o.innerHTML=pc.length?pc.map(x=>`⚠️ ${nomeMes(x.m)}: pagamento parcial, ficam faltando <b style="color:var(--y)">${brl(faltaMes(j,x.m)-x.v)}</b>`).join('<br>'):''}
+function confirmarReceber(){const{id,ctx}=ui.rec,j=getJ(id);const L=recLinhas().filter(x=>x.v>0);
+  if(!L.length){toast('Marque pelo menos um mês com valor');return}
+  const d=document.getElementById('recData').value||hoje();
   if(j.notificado)delete j.notificado;
-  const cred=document.getElementById('recCred')&&document.getElementById('recCred').checked;
-  ms.forEach(m=>S.lanc.push(cred?{id:uid(),tipo:'t',cat:'Mensalidade',de:'Amistoso',para:'Associação',desc:`Mensalidade ${nomeMes(m)} — ${nomeD(j)} (crédito do amistoso)`,valor:v,data:d,jogId:j.id,mes:m}
-    :{id:uid(),tipo:'e',cat:'Mensalidade',caixa:'Associação',desc:`Mensalidade ${nomeMes(m)} — ${nomeD(j)}`,valor:v,data:d,jogId:j.id,mes:m}));
-  save();fecha();toast(`${brl(v*ms.length)} recebido de ${nomeD(j)}`);
+  const cred=document.getElementById('recCred')&&document.getElementById('recCred').checked;let parc=0;
+  L.forEach(({m,v})=>{const st=statusMes(j,m),dev=st.L.length?st.dev:valorPlano(j),ehParc=st.L.length>0||v<dev-0.005;if(v<faltaMes(j,m)-0.005)parc++;
+    const extra=ehParc?{devido:dev}:{},rot=ehParc?(v<faltaMes(j,m)-0.005?' (parcial)':' (restante)'):'';
+    S.lanc.push(cred?{id:uid(),tipo:'t',cat:'Mensalidade',de:'Amistoso',para:'Associação',desc:`Mensalidade ${nomeMes(m)}${rot} — ${nomeD(j)} (crédito do amistoso)`,valor:v,data:d,jogId:j.id,mes:m,...extra}
+    :{id:uid(),tipo:'e',cat:'Mensalidade',caixa:'Associação',desc:`Mensalidade ${nomeMes(m)}${rot} — ${nomeD(j)}`,valor:v,data:d,jogId:j.id,mes:m,...extra})});
+  save();fecha();toast(`${brl(L.reduce((t,x)=>t+x.v,0))} recebido de ${nomeD(j)}${parc?' · parcial, ainda falta':''}`);
   if(ctx==='presenca'&&!emAtraso(j).length){if(j.pos==='goleiro'){if(!ui.golOrdem.includes(id))ui.golOrdem.push(id)}else ui.sel.add(id)}
   if(ctx==='chegou'&&S.atual&&!emAtraso(j).length){chegou(id);return}
   render()}
@@ -827,8 +841,8 @@ const doDiaJ=(j,d)=>d==='todos'||j.plano==='ambos'||j.plano===d;
 const nomeBaba=d=>d==='ter'?'TERÇA':d==='sab'?'SÁBADO':'TERÇA E SÁBADO';
 function textoAviso(){const A=ui.av,m=ui.mesMens,c=S.config,dia=A.tipo==='pag'&&A.dia==='todos'?'ter':A.dia;
   if(A.tipo==='inad'){const L=S.jogadores.filter(j=>cobravel(j)&&doDiaJ(j,dia)).map(j=>({j,a:emAtraso(j)})).filter(x=>x.a.length>=A.min).sort((x,y)=>y.a.length-x.a.length||byNome(x.j,y.j));
-    const tot=L.reduce((t,x)=>t+x.a.length*valorPlano(x.j),0);
-    return{L,txt:`⚠️ *INADIMPLENTES — BABA DE ${nomeBaba(dia)}*\n_Devendo ${A.min} ${A.min>1?'meses':'mês'} ou mais · posição em ${fmtData(hoje())}_\n\n${L.map(x=>`❌ ${nomeD(x.j)} — ${x.a.length} ${x.a.length>1?'meses':'mês'} (${x.a.map(mm=>MESES[+mm.slice(5)-1].slice(0,3)).join(', ')}) · ${brl(x.a.length*valorPlano(x.j))}`).join('\n')||'(ninguém nessa situação 👏)'}\n\n${L.length?`Total em aberto: *${brl(tot)}*\n\n`:''}Quem não estiver em dia não entra no sorteio. Procure a diretoria para acertar.\n\n_Deu Baba · ACP_`}}
+    const tot=L.reduce((t,x)=>t+devendo(x.j,x.a),0);
+    return{L,txt:`⚠️ *INADIMPLENTES — BABA DE ${nomeBaba(dia)}*\n_Devendo ${A.min} ${A.min>1?'meses':'mês'} ou mais · posição em ${fmtData(hoje())}_\n\n${L.map(x=>`❌ ${nomeD(x.j)} — ${x.a.length} ${x.a.length>1?'meses':'mês'} (${x.a.map(mm=>MESES[+mm.slice(5)-1].slice(0,3)+(parcialMes(x.j,mm)?' parcial':'')).join(', ')}) · ${brl(devendo(x.j,x.a))}`).join('\n')||'(ninguém nessa situação 👏)'}\n\n${L.length?`Total em aberto: *${brl(tot)}*\n\n`:''}Quem não estiver em dia não entra no sorteio. Procure a diretoria para acertar.\n\n_Deu Baba · ACP_`}}
   if(A.tipo==='cart'){const L=S.cartoes.filter(x=>!x.cancelado&&!x.pago&&x.tipo!=='susp').filter(x=>{const j=getJ(x.jogId);return j&&(j.convidado||doDiaJ(j,dia))}).sort((x,y)=>x.data.localeCompare(y.data));
     const tot=soma(L);
     return{L,txt:`🟨🟥 *CARTÕES PENDENTES — BABA DE ${nomeBaba(dia)}*\n_Posição em ${fmtData(hoje())}_\n\n${L.map(x=>`${COR[x.tipo]} ${nomeJ(x.jogId)} — ${x.tipo} de ${fmtData(x.data).slice(0,5)} · ${brl(x.valor)}`).join('\n')||'(nenhum cartão pendente 👏)'}\n\n${L.length?`Total: *${brl(tot)}*\n\n`:''}Cartão em aberto não joga, independente da mensalidade estar paga.\n\n_Deu Baba · ACP_`}}
@@ -846,15 +860,15 @@ function modalAviso(){const A=ui.av;if(A.tipo==='pag'&&A.dia==='todos')A.dia='te
   <div class=gap style="margin-top:12px"><button class=btn style="flex:1" onclick="compartilhar(textoAviso().txt)">Enviar no WhatsApp</button><button class="btn sec" onclick="copiarTxt(textoAviso().txt)">Copiar</button><button class="btn ghost" onclick="fecha()">Fechar</button></div>`)}
 function rMens(){const m=ui.mesMens,f=ui.filtroMens;
   const js=S.jogadores.filter(j=>cobravel(j)&&inicioJ(j)<=m).sort(byNome);
-  let esp=0,rec=0,np=0;const rows=js.map(j=>{const l=pagoLanc(j,m);esp+=valorPlano(j);if(l){rec+=+l.valor;np++}return{j,l}});
-  const atrJ=S.jogadores.filter(j=>!j.convidado&&emAtraso(j).length);const atrTot=atrJ.reduce((s,j)=>s+emAtraso(j).length*valorPlano(j),0);
+  let esp=0,rec=0,np=0;const rows=js.map(j=>{const st=statusMes(j,m),l=st.quite?st.L[st.L.length-1]:null;esp+=valorPlano(j);rec+=st.pago;if(l)np++;return{j,l}});
+  const atrJ=S.jogadores.filter(j=>!j.convidado&&emAtraso(j).length);const atrTot=atrJ.reduce((s,j)=>s+devendo(j,emAtraso(j)),0);
   let h=cardDoisMeses()+mhead(m,'mesMens')+`<button class="btn block" style="margin-bottom:12px" onclick="abrirAviso()">📣 Listas para enviar (pagantes, inadimplentes, cartões)</button>`;
   h+=`<div class=stats><div class=stat><small>Esperado no mês</small><b>${brl(esp)}</b></div><div class="stat g"><small>Recebido (${np} de ${js.length})</small><b>${brl(rec)}</b></div>
   <div class=stat><small>Falta receber no mês</small><b>${brl(Math.max(0,esp-rec))}</b></div><div class="stat r"><small>Total em atraso (${atrJ.length} jog.)</small><b>${brl(atrTot)}</b></div></div>`;
   h+=`<div class=seg style="margin-bottom:10px">${[['todos','Todos'],['pend','Pendentes'],['pagos','Pagos']].map(([k,l])=>`<button class="${f===k?'on':''}" onclick="ui.filtroMens='${k}';render()">${l}</button>`).join('')}</div>`;
   const vis=rows.filter(r=>f==='todos'||(f==='pagos'?r.l:!r.l));
   h+=`<input placeholder="🔎 Buscar jogador..." value="${esc(ui.buscaM||'')}" oninput="ui.buscaM=this.value;filtrar(this.value)" style="margin-bottom:10px">`;
-  h+=`<div class="card list" style="padding:4px 12px">${vis.map(({j,l})=>`<div class=it data-n="${nk(j)}" onclick="${l?`verPag('${l.id}')`:`abrirReceber('${j.id}','${m}')`}"><div class=grow>${nmH(j)}<div class=muted>${DIAS[j.plano]} · ${brl(valorPlano(j))}</div></div>${l?`<span class="tag grn">Pago ${fmtData(l.data).slice(0,5)}</span>`:vencido(m)?'<span class="tag red">Atrasado</span>':'<span class="tag yel">Em aberto</span>'}</div>`).join('')||'<p class=muted>Ninguém nesta lista.</p>'}</div>`;
+  h+=`<div class="card list" style="padding:4px 12px">${vis.map(({j,l})=>`<div class=it data-n="${nk(j)}" onclick="${l?`verPag('${l.id}')`:`abrirReceber('${j.id}','${m}')`}"><div class=grow>${nmH(j)}<div class=muted>${DIAS[j.plano]} · ${brl(valorPlano(j))}</div></div>${l?`<span class="tag grn">Pago ${fmtData(l.data).slice(0,5)}</span>`:parcialMes(j,m)?`<span class="tag ${vencido(m)?'red':'yel'}">Parcial · falta ${brl(parcialMes(j,m).falta)}</span>`:vencido(m)?'<span class="tag red">Atrasado</span>':'<span class="tag yel">Em aberto</span>'}</div>`).join('')||'<p class=muted>Ninguém nesta lista.</p>'}</div>`;
   {const pc={};S.pendConv.forEach(p=>{(pc[p.jogId]=pc[p.jogId]||[]).push(p)});const ks=Object.keys(pc);
    if(ks.length)h+=`<div class="card list" style="padding:4px 12px;margin-top:4px"><h3 style="margin:10px 0 2px">Diárias de convidados pendentes</h3>${ks.map(id=>`<div class=it onclick="abrirReceberConv('${id}')"><div class=grow><b>${esc(nomeJ(id))}</b><div class=muted>${pc[id].map(p=>fmtData(p.data).slice(0,5)).join(', ')}</div></div><span class="tag red">${brl(pc[id].reduce((t,p)=>t+ +p.valor,0))}</span></div>`).join('')}</div>`}
   {const ab=S.cartoes.filter(c=>!c.cancelado&&(!c.pago||suspRest(c)>0)).sort((a,b)=>b.data.localeCompare(a.data));
@@ -864,7 +878,7 @@ function rMens(){const m=ui.mesMens,f=ui.filtroMens;
   return h}
 function escolherCartao(){const js=S.jogadores.filter(j=>j.ativo).sort(byNome);
   abre(`<h2>Cartão ou suspensão</h2><p class=muted style="margin-top:0">Escolha o jogador. Dá para lançar com a data em que aconteceu.</p><input placeholder="🔎 Buscar..." oninput="filtrar(this.value)" style="margin-bottom:10px"><div class=chips>${js.map(j=>`<button class=chip data-n="${nk(j)}" onclick="abrirCartao('${j.id}')">${esc(nomeD(j))}</button>`).join('')}</div><button class="btn ghost block" onclick="fecha()">Cancelar</button>`)}
-function verPag(lid){const l=S.lanc.find(x=>x.id===lid);abre(`<h2>Pagamento</h2><p>${esc(l.desc)}<br><b>${brl(l.valor)}</b> · pago em ${fmtData(l.data)}</p><div class=gap><button class="btn red" onclick="estornar('${lid}')">Estornar (apagar)</button><button class="btn ghost" onclick="fecha()">Fechar</button></div>`)}
+function verPag(lid){const l=S.lanc.find(x=>x.id===lid);const j=l.jogId&&getJ(l.jogId),out=j&&l.mes?statusMes(j,l.mes).L.filter(x=>x.id!==l.id):[];abre(`<h2>Pagamento</h2><p>${esc(l.desc)}<br><b>${brl(l.valor)}</b> · pago em ${fmtData(l.data)}</p>${out.map(x=>`<p class=muted style="margin-top:-6px">${esc(x.desc)}: ${brl(x.valor)} em ${fmtData(x.data)}</p>`).join('')}<div class=gap><button class="btn red" onclick="estornar('${lid}')">Estornar (apagar)</button><button class="btn ghost" onclick="fecha()">Fechar</button></div>`)}
 function estornar(lid){confirmar('Apagar este pagamento? Ele sai do caixa e o mês volta a ficar em aberto.',()=>{S.lanc=S.lanc.filter(x=>x.id!==lid);save();render();toast('Pagamento estornado')},'Apagar',true)}
 
 /* ===================== aba CAIXA ===================== */
@@ -1012,7 +1026,7 @@ function resumoCaixa(){const m=ui.mesCaixa;const L=S.lanc.filter(l=>ymOf(l.data)
 
 /* ===================== aba MAIS ===================== */
 function voltar(){return`<button class="btn ghost sm" style="margin-bottom:12px" onclick="ui.mais='menu';render()">‹ Voltar</button>`}
-const valorRec=r=>r.tipo==='mensalidade'?r.valor*r.meses.length:+r.valor;
+const valorRec=r=>r.tipo==='mensalidade'?(r.valores?Object.values(r.valores).reduce((t,v)=>t+ +v,0):r.valor*r.meses.length):+r.valor;
 const descRec=r=>r.tipo==='mensalidade'?r.meses.map(m=>nomeMes(m).slice(0,3)).join(', '):({cartao:'cartão',convidado:'diária',amistoso:'amistoso',padrao:'uniforme'})[r.tipo]||r.tipo;
 function abrirOutroR(id,tipo){const j=getJ(id);ui.orR={id,tipo};const ams=(S.eventosPac||[]).filter(e=>(e.caixa||'Associação')==='Amistoso');
   abre(`<h2>${tipo==='amistoso'?'🤝 Amistoso':'👕 Padrão (uniforme)'}</h2><p style="margin-top:0">${nmH(j)}</p>
@@ -1041,7 +1055,7 @@ function rReceber(){const pend=(S.recebidos||[]).filter(r=>!r.enviado);const tot
     <div class=gap style="flex-basis:100%;margin-top:8px">${!j.convidado&&!j.isento&&!j.diretor?`<button class="btn sm sec" onclick="abrirReceberR('${j.id}','')">Mensalidade</button>`:''}${j.convidado&&j.devendo?`<button class="btn sm sec" onclick="abrirReceberR('${j.id}','')">Diária</button>`:''}${ct?`<button class="btn sm sec" onclick="abrirCartaoPag('${ct.id}','')">Cartão</button>`:''}${!j.convidado?`<button class="btn sm sec" onclick="abrirOutroR('${j.id}','amistoso')">Amistoso</button><button class="btn sm sec" onclick="abrirOutroR('${j.id}','padrao')">Padrão</button>`:''}</div></div>`}).join('')}</div>`;
   return h}
 function desfazerRec(rid){const r=S.recebidos.find(x=>x.id===rid);confirmar(`Desfazer o pagamento de <b>${esc(r.nome)}</b>?`,()=>{const j=getJ(r.jogId);
-  if(j){if(r.tipo==='mensalidade')j.pagoAte=r.prev!==undefined?r.prev:j.pagoAte;if(r.tipo==='convidado')j.devendo=true;if(r.tipo==='cartao'){const c=S.cartoes.find(x=>x.id===r.cartaoId);if(c)c.pago=false}}
+  if(j){if(r.tipo==='mensalidade'){j.pagoAte=r.prev!==undefined?r.prev:j.pagoAte;if(r.prevParc)j.parc={...r.prevParc}}if(r.tipo==='convidado')j.devendo=true;if(r.tipo==='cartao'){const c=S.cartoes.find(x=>x.id===r.cartaoId);if(c)c.pago=false}}
   S.recebidos=S.recebidos.filter(x=>x.id!==rid);save();render()},'Desfazer',true)}
 function rMaisRestrito(){const ga=S.pacoteEm;const nb=S.babas.filter(b=>!b.enviado).length,nr=(S.recebidos||[]).filter(r=>!r.enviado).length;
   return`<button class="btn sec block" style="margin-bottom:12px" onclick="ativarModoBaba()">🔒 Ativar modo baba (esconder a aba Receber)</button><div class=card><h2 style="margin-bottom:4px">Modo sorteio</h2><p class=muted style="margin-top:0">Este aparelho só faz o sorteio e o controle do baba. Lista de jogadores e mensalidades atualizada em <b>${ga?fmtData(ga.slice(0,10)):'—'}</b>.</p>
@@ -1172,7 +1186,7 @@ function salvarArquivo(obj,name,share,okMsg,depois){const blob=new Blob([JSON.st
   if(share&&navigator.canShare){try{const file=new File([blob],name,{type:'application/json'});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).then(()=>{depois&&depois();toast(okMsg)}).catch(()=>{});return}}catch(e){}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);depois&&depois();toast('Arquivo salvo: '+name)}
 function exportarPacote(share){const c=S.config;
-  const jog=S.jogadores.filter(j=>j.ativo).map(j=>({id:j.id,nome:j.nome,apelido:j.apelido||'',pos:j.pos,plano:j.plano,time:j.time||'',posicao:j.posicao||'',nasc:j.nasc||'',ativo:true,diretor:!!j.diretor,isento:!!j.isento,notas:j.notas||{},pagoAte:j.convidado?null:pagoAteJ(j),convidado:!!j.convidado,devendo:j.convidado?S.pendConv.some(p=>p.jogId===j.id):undefined}));
+  const jog=S.jogadores.filter(j=>j.ativo).map(j=>({id:j.id,nome:j.nome,apelido:j.apelido||'',pos:j.pos,plano:j.plano,time:j.time||'',posicao:j.posicao||'',nasc:j.nasc||'',ativo:true,diretor:!!j.diretor,isento:!!j.isento,notas:j.notas||{},pagoAte:j.convidado?null:pagoAteJ(j),parc:j.convidado?undefined:(()=>{const o={};mesesEmAberto(j,addMes(mesAtual(),1)).forEach(m=>{const p=parcialMes(j,m);if(p)o[m]=p.falta});return o})(),convidado:!!j.convidado,devendo:j.convidado?S.pendConv.some(p=>p.jogId===j.id):undefined}));
   salvarArquivo({tipo:'acp-pacote-baba',geradoEm:new Date().toISOString(),config:{linhaTer:c.linhaTer,linhaSab:c.linhaSab,pesoIdade:c.pesoIdade,valorConvidado:c.valorConvidado,valorUm:c.valorUm,valorDois:c.valorDois,valorAmarelo:c.valorAmarelo,valorVermelho:c.valorVermelho,suspVermelho:c.suspVermelho,posicoes:c.posicoes,vencimento:c.vencimento,horaTer:c.horaTer,horaSab:c.horaSab,tolerancia:c.tolerancia,duracao:c.duracao,regraTer:c.regraTer,regraSab:c.regraSab,golsLimite:c.golsLimite,criterios:c.criterios},jogadores:jog,eventos:S.eventos.filter(e=>e.data>=addMes(mesAtual(),-3)+'-01').map(e=>({id:e.id,nome:e.nome,data:e.data,valor:e.valor,caixa:e.caixa||'Associação'})),cartoes:S.cartoes.filter(x=>!x.cancelado&&(!x.pago||suspRest(x)>0)).map(x=>({...x,cumpridas:babasDepois(x),local:undefined}))},
     `acp-pacote-baba-${hoje()}.json`,share,'Pacote enviado')}
 function exportarBabas(share){const bs=S.babas.filter(b=>!(S.atual&&S.atual.babaId===b.id));const rc=S.recebidos||[];if(!bs.length&&!rc.length&&!(S.cartoes||[]).some(c=>c.local)){toast('Nada para enviar ainda');return}
@@ -1188,7 +1202,7 @@ function importarAbertura(d){if(restrito()){toast('Use este arquivo só no apare
     let n=0;(d.lancamentos||[]).forEach(l=>{if(!S.lanc.some(x=>x.id===l.id)){S.lanc.push(l);n++}});save();render();toast(`Saldos aplicados${n?' · '+n+' lançamento(s) adicionados':''}`)},'Aplicar')}
 function importarPacote(d){
   if(!restrito()&&(S.lanc.length||S.jogadores.some(j=>!('pagoAte'in j)))){if(S.lanc.length){abre(`<h2>Este é o aparelho principal</h2><p>Esse arquivo é o <b>pacote do baba</b>, feito para os outros celulares. Aqui ele apagaria o controle financeiro, por isso não foi importado.</p><p class=muted>Para restaurar este aparelho, use o backup completo.</p><button class="btn block" onclick="fecha()">Entendi</button>`);return}}
-  const aplica=()=>{S.modo='sorteio';const ids=new Set(d.jogadores.map(j=>j.id));const locais=S.jogadores.filter(j=>j.convidado&&!ids.has(j.id));S.jogadores=[...d.jogadores,...locais];(S.recebidos||[]).filter(r=>!r.enviado).forEach(r=>{const j=getJ(r.jogId);if(!j)return;if(r.tipo==='convidado')j.devendo=false;else{const l=r.meses.slice().sort().pop();if(!j.pagoAte||l>j.pagoAte)j.pagoAte=l}});{const loc=(S.cartoes||[]).filter(c=>c.local&&!c.enviado);const pagos=new Set((S.recebidos||[]).filter(r=>r.tipo==='cartao'&&!r.enviado).map(r=>r.cartaoId));S.cartoes=[...(d.cartoes||[]).filter(c=>!loc.some(l=>l.id===c.id)),...loc];S.cartoes.forEach(c=>{if(pagos.has(c.id))c.pago=true})}S.lanc=[];S.eventosPac=d.eventos||[];S.pacoteEm=d.geradoEm;Object.assign(S.config,d.config||{});ui.porTime=S.config.porTime;save();tab='baba';render();toast(`Lista atualizada: ${d.jogadores.length} jogadores`)};
+  const aplica=()=>{S.modo='sorteio';const ids=new Set(d.jogadores.map(j=>j.id));const locais=S.jogadores.filter(j=>j.convidado&&!ids.has(j.id));S.jogadores=[...d.jogadores,...locais];(S.recebidos||[]).filter(r=>!r.enviado).forEach(r=>{const j=getJ(r.jogId);if(!j)return;if(r.tipo==='convidado')j.devendo=false;else if(r.valores){j.parc=j.parc||{};Object.entries(r.valores).forEach(([m,v])=>{const f=faltaMes(j,m);if(+v<f-0.005)j.parc[m]=Math.round((f-v)*100)/100;else delete j.parc[m]});let m=j.pagoAte?addMes(j.pagoAte,1):r.meses.slice().sort()[0];while(r.meses.includes(m)&&!j.parc[m]){j.pagoAte=m;m=addMes(m,1)}}else{const l=r.meses.slice().sort().pop();if(!j.pagoAte||l>j.pagoAte)j.pagoAte=l}});{const loc=(S.cartoes||[]).filter(c=>c.local&&!c.enviado);const pagos=new Set((S.recebidos||[]).filter(r=>r.tipo==='cartao'&&!r.enviado).map(r=>r.cartaoId));S.cartoes=[...(d.cartoes||[]).filter(c=>!loc.some(l=>l.id===c.id)),...loc];S.cartoes.forEach(c=>{if(pagos.has(c.id))c.pago=true})}S.lanc=[];S.eventosPac=d.eventos||[];S.pacoteEm=d.geradoEm;Object.assign(S.config,d.config||{});ui.porTime=S.config.porTime;save();tab='baba';render();toast(`Lista atualizada: ${d.jogadores.length} jogadores`)};
   if(restrito())aplica();else confirmar(`Este celular vai ficar no <b>modo sorteio</b>: só sorteio e controle do baba, sem mensalidades nem caixa. Importar ${d.jogadores.length} jogadores?`,aplica,'Importar')}
 function importarBabas(d){if(restrito()){toast('Babas só são importados no aparelho do diretor');return}
   const ids=new Set(S.babas.map(b=>b.id));const novos=(d.babas||[]).filter(b=>b&&b.id&&!ids.has(b.id));
@@ -1204,7 +1218,7 @@ function importarBabas(d){if(restrito()){toast('Babas só são importados no apa
       S.lanc.push(r.tipo==='padrao'?{id:uid(),tipo:'e',cat:'Uniforme',caixa:'Padrão',desc:`Uniforme — ${nomeD(j)} (recebido por ${r.quem})`,valor:+r.valor,data:r.data,jogId:j.id}
         :ev?{id:uid(),tipo:'e',cat:'Evento',caixa:ev.caixa||'Amistoso',desc:`${ev.nome} — ${nomeD(j)} (recebido por ${r.quem})`,valor:+r.valor,data:r.data,eventoId:ev.id,jogId:j.id}
         :{id:uid(),tipo:'e',cat:'Amistoso',caixa:'Amistoso',desc:`Amistoso — ${nomeD(j)} (recebido por ${r.quem})`,valor:+r.valor,data:r.data,jogId:j.id});tot+=+r.valor}
-    else r.meses.forEach(m=>{if(pagoLanc(j,m))return;S.lanc.push({id:uid(),tipo:'e',cat:'Mensalidade',desc:`Mensalidade ${nomeMes(m)} — ${nomeD(j)} (recebido por ${r.quem})`,valor:+r.valor,data:r.data,jogId:j.id,mes:m});tot+=+r.valor})});
+    else r.meses.forEach(m=>{if(pagoLanc(j,m))return;const v=r.valores?+r.valores[m]:+r.valor;if(!(v>0))return;const st=statusMes(j,m),dev=st.L.length?st.dev:valorPlano(j),ehParc=st.L.length>0||v<dev-0.005;S.lanc.push({id:uid(),tipo:'e',cat:'Mensalidade',...(ehParc?{devido:dev}:{}),desc:`Mensalidade ${nomeMes(m)}${ehParc?' (parcial)':''} — ${nomeD(j)} (recebido por ${r.quem})`,valor:v,data:r.data,jogId:j.id,mes:m});tot+=v})});
   save();render();
   const partes=[];if(novos.length)partes.push(`${novos.length} baba${novos.length>1?'s':''} na frequência`);if(nc)partes.push(`${nc} cartão(ões) aplicado(s)`);if(nr)partes.push(`${nr} pagamento${nr>1?'s':''} (${brl(tot)}) recebido${nr>1?'s':''} por ${[...quem].join(', ')}`);
   if(nr||nc)abre(`<h2>Importado</h2><p>${partes.join(' e ')}.</p><p class=muted>Os pagamentos já entraram nas mensalidades e no caixa. Lembre de pegar o dinheiro com quem recebeu.</p><button class="btn block" onclick="fecha()">Ok</button>`);
