@@ -125,7 +125,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <script>
 /* ===================== utilidades ===================== */
 const KEY='acp_controle_v1';
-const APP_VERSION='1.0.8';
+const APP_VERSION='1.0.9';
 const TIMES_BR=["Flamengo|RJ","Fluminense|RJ","Vasco da Gama|RJ","Botafogo|RJ","America-RJ|RJ","Bangu|RJ","Madureira|RJ","Volta Redonda|RJ","Nova Iguaçu|RJ","Portuguesa-RJ|RJ","Boavista|RJ","Olaria|RJ","Bonsucesso|RJ","São Cristóvão|RJ","Audax Rio|RJ","Sampaio Corrêa-RJ|RJ","Maricá|RJ","Corinthians|SP","Palmeiras|SP","São Paulo|SP","Santos|SP","Red Bull Bragantino|SP","Ponte Preta|SP","Guarani|SP","Portuguesa|SP","Mirassol|SP","Novorizontino|SP","Ituano|SP","Botafogo-SP|SP","Ferroviária|SP","Juventus-SP|SP","XV de Piracicaba|SP","São Bento|SP","Santo André|SP","São Caetano|SP","Oeste|SP","Inter de Limeira|SP","Água Santa|SP","Noroeste|SP","Comercial-SP|SP","América-SP|SP","Paulista|SP","Velo Clube|SP","Capivariano|SP","Primavera-SP|SP","Monte Azul|SP","Marília|SP","Taubaté|SP","Atlético Mineiro|MG","Cruzeiro|MG","América-MG|MG","Tombense|MG","Athletic Club|MG","Ipatinga|MG","Villa Nova|MG","Uberlândia|MG","URT|MG","Pouso Alegre|MG","Democrata-GV|MG","Caldense|MG","Boa Esporte|MG","Tupi|MG","Patrocinense|MG","Itabirito|MG","Grêmio|RS","Internacional|RS","Juventude|RS","Caxias|RS","Brasil de Pelotas|RS","Ypiranga-RS|RS","São José-RS|RS","Novo Hamburgo|RS","Esportivo|RS","Pelotas|RS","Aimoré|RS","Guarany de Bagé|RS","São Luiz|RS","Avenida|RS","Athletico Paranaense|PR","Coritiba|PR","Paraná Clube|PR","Operário Ferroviário|PR","Londrina|PR","Cascavel|PR","Maringá|PR","Cianorte|PR","Azuriz|PR","FC Cascavel|PR","Rio Branco-PR|PR","Avaí|SC","Figueirense|SC","Chapecoense|SC","Criciúma|SC","Joinville|SC","Brusque|SC","Hercílio Luz|SC","Marcílio Dias|SC","Barra-SC|SC","Concórdia|SC","Bahia|BA","Vitória|BA","Jacuipense|BA","Juazeirense|BA","Atlético de Alagoinhas|BA","Bahia de Feira|BA","Barcelona de Ilhéus|BA","Jequié|BA","Porto-BA|BA","Sport|PE","Náutico|PE","Santa Cruz|PE","Retrô|PE","Central|PE","Salgueiro|PE","Afogados|PE","Petrolina|PE","Maguary|PE","Sete de Setembro|PE","Vitória das Tabocas|PE","Decisão|PE","Íbis|PE","Porto-PE|PE","Belo Jardim|PE","Serra Talhada|PE","Flamengo de Arcoverde|PE","Ceará|CE","Fortaleza|CE","Ferroviário|CE","Floresta-CE|CE","Iguatu|CE","Icasa|CE","Caucaia|CE","Maracanã-CE|CE","Pacajus|CE","Atlético Cearense|CE","Barbalha|CE","Horizonte|CE","CRB|AL","CSA|AL","ASA|AL","Murici|AL","CSE|AL","Coruripe|AL","Sergipe|SE","Confiança|SE","Itabaiana|SE","Lagarto|SE","Treze|PB","Campinense|PB","Botafogo-PB|PB","Sousa|PB","Serra Branca|PB","Nacional de Patos|PB","ABC|RN","América-RN|RN","Potiguar de Mossoró|RN","Globo FC|RN","Santa Cruz de Natal|RN","Laguna|RN","Sampaio Corrêa|MA","Moto Club|MA","Maranhão|MA","IAPE|MA","Imperatriz|MA","Juventude Samas|MA","Altos|PI","River-PI|PI","Parnahyba|PI","Fluminense-PI|PI","Piauí|PI","4 de Julho|PI","Paysandu|PA","Remo|PA","Tuna Luso|PA","Águia de Marabá|PA","Cametá|PA","Castanhal|PA","Bragantino-PA|PA","São Francisco-PA|PA","Amazonas FC|AM","Manaus FC|AM","Nacional-AM|AM","São Raimundo-AM|AM","Princesa do Solimões|AM","Fast Clube|AM","Goiás|GO","Atlético Goianiense|GO","Vila Nova|GO","Aparecidense|GO","Anápolis|GO","Goiânia|GO","CRAC|GO","Iporá|GO","Inhumas|GO","Brasiliense|DF","Gama|DF","Ceilândia|DF","Real Brasília|DF","Capital-DF|DF","Brasília|DF","Cuiabá|MT","Mixto|MT","Operário-MT|MT","União Rondonópolis|MT","Luverdense|MT","Primavera-MT|MT","Nova Mutum|MT","Operário-MS|MS","Comercial-MS|MS","Costa Rica-MS|MS","Ivinhema|MS","Rio Branco-ES|ES","Desportiva Ferroviária|ES","Vitória-ES|ES","Real Noroeste|ES","Porto Vitória|ES","Nova Venécia|ES","Tocantinópolis|TO","Palmas|TO","Capital-TO|TO","Interporto|TO","Gurupi|TO","Rio Branco-AC|AC","Galvez|AC","Humaitá-AC|AC","Independência-AC|AC","Porto Velho|RO","Ji-Paraná|RO","Guaporé|RO","Real Ariquemes|RO","São Raimundo-RR|RR","Monte Roraima|RR","GAS|RR","Trem|AP","Ypiranga-AP|AP","Santana|AP","Oratório|AP"].map(x=>{const[n,u]=x.split('|');return{n,u}});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -343,6 +343,7 @@ function registrarEv(){const A=S.atual,E=ui.ev,J=A.jogo,t=A.quadra[E.i];if(!E.id
   if(E.tipo==='defesa')ev.estilo=E.estilo;
   if(E.tipo==='amarelo'||E.tipo==='vermelho'){const c=criaCartao(E.id,E.tipo,E.susp||0,'jogo');ev.cartaoId=c.id;if(E.tipo==='vermelho')ev.susp=E.susp||0}
   J.eventos.push(ev);
+  if(E.tipo==='vermelho')setTimeout(avisaExpulsos,600);
   if(E.tipo==='vermelho'&&E.sai){const antes=new Set(idsTime(t));if(E.id===t.gol)removerDoBaba(E.id,true);else sairComVez(E.id,true);
     const novo=idsTime(t).find(x=>!antes.has(x));if(novo)ev.entrou=novo;save();render();toast(`🟥 ${nomeJ(E.id)} expulso${novo?' · entrou '+nomeJ(novo):''}`);return}
   if(E.tipo==='saiu'){const antes=new Set(idsTime(t));
@@ -371,6 +372,8 @@ function chegou(id){const A=S.atual,j=getJ(id);if(bloqueado(j)){toast(msgBloq(j)
   entra();fecha();sync();toast(msg)}
 // jogador sai/machuca: o jogador da vez (1º do time de trás) sobe e a numeração anda uma casa
 function sairComVez(id,noSnap){const A=S.atual;if(!A.reservas)A.reservas=[];
+  if(A.reservas.length&&[...A.quadra,...A.fila].some(t=>t.jog.some(p=>p.id===id))){if(!noSnap)snap();const rid=A.reservas.shift();
+    for(const t of[...A.quadra,...A.fila]){const p=t.jog.find(p=>p.id===id);if(p)p.id=rid}fecha();sync();toast(`${nomeJ(id)} saiu · o reserva ${nomeJ(rid)} entrou na vaga`);return}
   let team=null,idx=-1,naQuadra=false;
   A.quadra.forEach(t=>{const i=t.jog.findIndex(p=>p.id===id);if(i>=0){team=t;idx=i;naQuadra=true}});
   A.fila.forEach(t=>{const i=t.jog.findIndex(p=>p.id===id);if(i>=0){team=t;idx=i}});
@@ -462,7 +465,7 @@ function modalCartao(){const C=ui.ct,j=getJ(C.jid),c=S.config,noJogo=noJogoAgora
    ${noJogo?`<div class=muted>Sai do baba de hoje?</div><div class=chips>${chip('Sim, sai (entra o jogador da vez)',C.sai,`ui.ct.sai=true;modalCartao()`)}${chip('Não',!C.sai,`ui.ct.sai=false;modalCartao()`)}</div>`:''}`:''}
   <p class=muted>${sp?'Suspensão não tem pagamento: ele só volta ao sorteio quando cumprir os babas, mesmo com mensalidade e cartões em dia.':`Enquanto ${C.tipo==='vermelho'&&C.susp?'cumprir a suspensão ou ':''}não pagar o cartão, ele não entra no sorteio, mesmo com a mensalidade em dia.`}</p>
   <div class=gap><button class="btn ${C.tipo!=='amarelo'?'red':''}" onclick="confirmarCartao()">${sp?'Aplicar suspensão':'Aplicar cartão'}</button><button class="btn ghost" onclick="fecha()">Cancelar</button></div>`)}
-function confirmarCartao(){const C=ui.ct,j=getJ(C.jid),sp=C.tipo==='susp';if(sp&&!(C.susp>0)){toast('Escolha quantos babas');return}
+function confirmarCartao(){const C=ui.ct,j=getJ(C.jid),sp=C.tipo==='susp';if(sp&&!(C.susp>0)){toast('Escolha quantos babas');return}setTimeout(avisaExpulsos,400);
   const hojeBaba=S.atual&&C.data===((babaAtual()||{}).data);
   criaCartao(C.jid,C.tipo,C.susp,'manual',hojeBaba?null:C.data,sp?C.motivo.trim():'');save();
   const noJogo=noJogoAgora(C.jid);
@@ -488,8 +491,8 @@ function cancelarCartao(cid){confirmar('Cancelar? Deixa de valer (sem multa e se
 /* ----- 2 meses sem pagar ----- */
 const doisMeses=()=>restrito()?[]:S.jogadores.filter(j=>cobravel(j)&&emAtraso(j).length>=2).sort(byNome);
 function cardDoisMeses(){const L=doisMeses();if(!L.length)return'';
-  return`<div class=card style="border-color:var(--r)"><h3 style="margin-bottom:4px;color:#ff7a7a">⚠️ 2 meses sem pagar</h3><p class=muted style="margin:0 0 6px">Pela regra, esses sócios devem ser notificados. Se não regularizarem, são desligados do grupo.</p>
-  ${L.map(j=>{const a=emAtraso(j);return`<div class=it style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd);cursor:pointer" onclick="abrirDoisMeses('${j.id}')"><div class=grow>${nmH(j)}<div class=muted>${a.map(m=>nomeMes(m).slice(0,3)).join(', ')} · ${brl(devendo(j,a))}</div></div>${j.notificado?`<span class="tag yel">Notificado ${fmtData(j.notificado).slice(0,5)}</span>`:'<span class="tag red">Notificar</span>'}</div>`}).join('')}</div>`}
+  return`<div class=card style="border-color:var(--r)"><h3 style="margin-bottom:4px;color:#ff7a7a">⚠️ 2 meses sem pagar</h3><p class=muted style="margin:0 0 6px">Pela regra, a diretoria entra em contato. Quem não regularizar em ${PRAZO_INAD} dias é excluído automaticamente.</p>
+  ${L.map(j=>{const a=emAtraso(j),pz=prazoInad(j);return`<div class=it style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd);cursor:pointer" onclick="abrirDoisMeses('${j.id}')"><div class=grow>${nmH(j)}<div class=muted>${a.map(m=>nomeMes(m).slice(0,3)).join(', ')} · ${brl(devendo(j,a))}</div>${pz?`<div style="color:var(--y);font-size:12px">Prazo até ${fmtData(pz.prazo).slice(0,5)}: depois é excluído automaticamente</div>`:''}</div>${j.notificado?`<span class="tag yel">Notificado ${fmtData(j.notificado).slice(0,5)}</span>`:'<span class="tag red">Notificar</span>'}</div>`}).join('')}</div>`}
 function abrirDoisMeses(id){const j=getJ(id),a=emAtraso(j);
   abre(`<h2>${esc(nomeD(j))}</h2><p style="margin-top:0">${a.length} meses sem pagar: ${a.map(m=>nomeMes(m)).join(', ')} · <b>${brl(devendo(j,a))}</b></p>
   ${j.notificado?`<p><span class="tag yel">Notificado em ${fmtData(j.notificado)}</span></p>`:''}
@@ -503,6 +506,24 @@ function msgDoisMeses(id){const j=getJ(id),a=emAtraso(j);
   compartilhar(`Olá, ${nomeD(j)}! Aqui é da diretoria da ACP ⚽\n\nConsta em aberto a sua mensalidade de ${a.map(m=>nomeMes(m)).join(' e ')}, total de ${brl(devendo(j,a))}.\n\nPela regra da associação, sócio com 2 meses sem pagar é desligado do grupo. Conseguimos regularizar? Qualquer dúvida, é só falar com a gente.\n\nDiretoria ACP · Deu Baba`);
   if(!j.notificado){j.notificado=hoje();save();render()}}
 function marcarNotificado(id){getJ(id).notificado=hoje();save();fecha();render();toast('Marcado como notificado')}
+/* ----- exclusões automáticas: 4 punições em 1 ano; 2 mensalidades sem pagar + 5 dias de prazo ----- */
+const addDias=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
+const LIM_PUN=4,PRAZO_INAD=5;
+function punicoes(j){const ini=addDias(hoje(),-365),re=j.reativadoEm||'';return S.cartoes.filter(c=>c.jogId===j.id&&!c.cancelado&&(c.tipo==='vermelho'||c.tipo==='susp')&&+c.susp>0&&c.data>=ini&&c.data>=re)}
+function prazoInad(j){if(!cobravel(j)||j.convidado)return null;const a=emAtraso(j).slice().sort();if(a.length<2)return null;
+  const aviso=a[1]+'-'+pad(Math.min(28,+S.config.vencimento+1));const base=S.config.inadDesde&&S.config.inadDesde>aviso?S.config.inadDesde:aviso;
+  return{aviso,prazo:addDias(base,PRAZO_INAD),meses:a}}
+function excluirAuto(j,motivo){j.ativo=false;j.desligadoEm=hoje();j.exclusao={data:hoje(),motivo};ui.sel&&ui.sel.delete(j.id);(S.exclusoes=S.exclusoes||[]).push({jogId:j.id,data:hoje(),motivo})}
+function avisaExpulsos(){const L=rodarExclusoes();if(L.length){render();abre(`<h2>🚫 Exclusão automática</h2><p>${L.map(j=>`<b>${esc(nomeD(j))}</b>: ${esc(j.exclusao.motivo)}`).join('<br>')}</p><p class=muted>Saiu do sorteio e das cobranças. A diretoria pode reativar em Mensalidades ou no cadastro.</p><button class="btn block" onclick="fecha()">Entendi</button>`)}}
+function rodarExclusoes(){if(restrito())return[];const out=[];if(!S.config.inadDesde){S.config.inadDesde=hoje();save()}
+  S.jogadores.filter(j=>j.ativo&&!j.convidado).forEach(j=>{
+    if(punicoes(j).length>=LIM_PUN){excluirAuto(j,`${LIM_PUN} punições em 1 ano`);out.push(j);return}
+    const p=prazoInad(j);if(p&&hoje()>p.prazo&&!(j.reativadoEm&&j.reativadoEm>=p.aviso)){excluirAuto(j,`${p.meses.length} mensalidades sem pagar`);out.push(j)}});
+  if(out.length)save();return out}
+function reativar(id){const j=getJ(id);j.ativo=true;j.reativadoEm=hoje();delete j.exclusao;save();render();toast(nomeD(j)+' reativado')}
+function cardExclusoes(){if(restrito())return'';const ini=addDias(hoje(),-30);const L=(S.exclusoes||[]).filter(x=>x.data>=ini&&!(getJ(x.jogId)||{}).ativo).filter(x=>getJ(x.jogId));if(!L.length)return'';
+  return`<div class=card style="border-color:var(--r)"><h3 style="margin-bottom:4px;color:#ff7a7a">🚫 Excluídos automaticamente</h3><p class=muted style="margin:0 0 6px">Saíram do grupo pela regra. A diretoria pode reativar.</p>
+  ${L.map(x=>{const j=getJ(x.jogId);return`<div class=it style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd)"><div class=grow>${nmH(j)}<div class=muted>${fmtData(x.data).slice(0,5)} · ${esc(x.motivo)}</div></div><button class="btn sec sm" onclick="reativar('${j.id}')">Reativar</button></div>`}).join('')}</div>`}
 function desligar(id){const j=getJ(id);confirmar(`Desligar ${nmH(j)} do grupo? Ele fica inativo: sai das cobranças e do sorteio. O histórico continua guardado e dá para reativar no cadastro.`,()=>{j.ativo=false;j.desligadoEm=hoje();ui.sel.delete(id);save();render();toast(nomeD(j)+' desligado')},'Desligar',true)}
 
 /* ----- convidados ----- */
@@ -594,7 +615,7 @@ function rBaba(){
   const aniv=cardAniv();
   const dia=diaDe(ui.dataBaba),L=at.filter(j=>j.pos!=='goleiro'),G=at.filter(j=>j.pos==='goleiro');
   const nAtr=at.filter(j=>bloqueado(j)).length;
-  let h=(S.modoBaba?'':cardAluguel()+cardDoisMeses())+aniv+`<div class=card><div class=row><div class=grow><h2 style="margin:0">Novo baba</h2><div class=muted>${dia?(dia==='ter'?'Terça':'Sábado'):'Atenção: não é terça nem sábado'}${nAtr?` · <span style="color:var(--r)">${nAtr} bloqueado${nAtr>1?'s':''}</span>`:''}</div></div><input type=date style="width:auto" value="${ui.dataBaba}" onchange="ui.dataBaba=this.value||hoje();render()"></div></div>`;
+  let h=(S.modoBaba?'':cardAluguel()+cardExclusoes()+cardDoisMeses())+aniv+`<div class=card><div class=row><div class=grow><h2 style="margin:0">Novo baba</h2><div class=muted>${dia?(dia==='ter'?'Terça':'Sábado'):'Atenção: não é terça nem sábado'}${nAtr?` · <span style="color:var(--r)">${nAtr} bloqueado${nAtr>1?'s':''}</span>`:''}</div></div><input type=date style="width:auto" value="${ui.dataBaba}" onchange="ui.dataBaba=this.value||hoje();render()"></div></div>`;
   h+=`<input placeholder="🔎 Buscar jogador..." value="${esc(ui.busca)}" oninput="ui.busca=this.value;filtrar(this.value)" style="margin-bottom:10px">`;
   h+=`<div class=row style="margin:4px 2px 8px"><h3 class=grow style="margin:0">Jogadores de linha <span class=muted>(${ui.sel.size} marcados)</span></h3>${ui.sel.size?`<button class="btn ghost sm" onclick="ui.sel.clear();render()">Limpar</button>`:''}</div>`;
   {const doDia=j=>!dia||j.plano==='ambos'||j.plano===dia;const L1=L.filter(doDia),L2=L.filter(j=>!doDia(j));
@@ -662,8 +683,8 @@ function opJog(id){const A=S.atual,j=getJ(id),gk=j&&j.pos==='goleiro',res=(A.res
   let b='';
   if(res)b=`<button class="btn red" onclick="removerDoBaba('${id}')">Foi embora</button>`;
   else if(gk)b=`<button class="btn red" onclick="removerDoBaba('${id}')">Saiu ou machucou (entra o próximo goleiro)</button>`;
-  else{b=`<button class="btn red block" onclick="sairComVez('${id}')">Saiu ou machucou (entra o jogador da vez)</button>`;
-    if(R.length)b+=`<p style="margin:14px 0 6px"><b>Ou deu a vaga para um reserva:</b></p>`+R.map(r=>`<button class="btn sec" style="margin:0 6px 6px 0" onclick="darVaga('${id}','${r}')">${esc(nomeJ(r))}</button>`).join('')}
+  else{b=`<button class="btn red block" onclick="sairComVez('${id}')">Saiu ou machucou (${R.length?'entra o reserva '+esc(nomeJ(R[0])):'entra o jogador da vez'})</button>`;
+    if(R.length>1)b+=`<p style="margin:14px 0 6px"><b>Ou escolher outro reserva:</b></p>`+R.map(r=>`<button class="btn sec" style="margin:0 6px 6px 0" onclick="darVaga('${id}','${r}')">${esc(nomeJ(r))}</button>`).join('')}
   if(!res)b+=`<div class=gap style="margin-top:10px;width:100%"><button class="btn sec" style="flex:1" onclick="abrirCartao('${id}','amarelo')">🟨 Amarelo</button><button class="btn sec" style="flex:1" onclick="abrirCartao('${id}','vermelho')">🟥 Vermelho</button><button class="btn sec" style="flex:1" onclick="abrirCartao('${id}','susp')">⛔ Suspensão</button></div>`;
   abre(`<h2>${esc(nomeJ(id))}</h2><p class=muted>${res?'Reserva (esperando vaga)':gk?'Goleiro':'Jogador de linha'}${j&&!restrito()?' · média '+media(j).toFixed(1):''}</p>
   <div class=gap>${b}</div><button class="btn ghost block" style="margin-top:10px" onclick="fecha()">Cancelar</button><p class=muted style="margin-top:12px">A presença dele continua registrada neste baba.</p>`)}
@@ -799,7 +820,7 @@ function abrirFicha(id){const j=getJ(id),st=statsJog(id),a=idade(j.nasc);
    <div class=sub style="margin-top:6px">${j.pos==='goleiro'?'<span class="tag yel">Goleiro</span>':j.posicao?`<span class="tag grn">${esc(j.posicao)}</span>`:''}${j.diretor?'<span class="tag grn">Diretor</span>':''}${j.convidado?'<span class="tag gray">Convidado</span>':`<span class="tag gray">${DIAS[j.plano]}</span>`}${a!=null?`<span class="tag gray">${a} anos</span>`:''}</div>
    ${j.time?`<div class=muted style="margin-top:6px">❤️ ${esc(j.time)}</div>`:''}</div>
    <div style="text-align:center"><div class=badge style="font-size:34px;padding:6px 10px 2px;min-width:64px">${media(j).toFixed(1)}</div><div class=muted style="font-size:11px;margin-top:3px">NÍVEL</div></div></div>
-  <div style="margin:10px -6px 4px">${radarSVG(j.notas)}</div>
+  ${!j.convidado&&!restrito()?`<p class=muted style="margin:6px 0 0">Punições no último ano: <b style="color:${punicoes(j).length>=3?'var(--r)':'var(--tx)'}">${punicoes(j).length} de ${LIM_PUN}</b>${j.exclusao?` · <span style="color:var(--r)">excluído em ${fmtData(j.exclusao.data)} (${esc(j.exclusao.motivo)})</span>`:''}</p>`:''}<div style="margin:10px -6px 4px">${radarSVG(j.notas)}</div>
   <div class=stats style="grid-template-columns:repeat(4,1fr);gap:6px">${box('Jogos',st.jg)}${box('Vitórias',st.vit)}${box('Gols',st.gols)}${box(j.pos==='goleiro'?'Defesas':'Assist.',j.pos==='goleiro'?st.def:st.ast)}</div>
   ${st.am||st.ve?`<p class=muted style="margin:0 0 10px">Cartões: ${st.am?'🟨 '+st.am:''} ${st.ve?'🟥 '+st.ve:''}</p>`:''}
   ${(()=>{const ab=cartoesAbertos(j);return ab.length?`<div class=sub style="margin:0 0 10px">${ab.map(c=>`<span class="tag red" style="cursor:pointer" onclick="abrirCartaoPag('${c.id}','')">${COR[c.tipo]} ${suspRest(c)?txtSusp(suspRest(c)):''}${suspRest(c)&&!c.pago?' · ':''}${!c.pago?'a pagar':''}</span>`).join('')}</div>`:''})()}
@@ -831,7 +852,7 @@ function medEd(){const notas={};document.querySelectorAll('#sheet input[type=ran
 function salvarJog(id){const v=x=>document.getElementById(x);const nome=v('jn').value.trim();if(!nome){toast('Informe o nome');return}
   const notas={};document.querySelectorAll('#sheet input[type=range]').forEach(r=>notas[r.dataset.c]=+r.value);
   const posicao=v('jp').value;const d={apelido:v('japl').value.trim(),...(_fotoNova!==undefined?{foto:_fotoNova||''}:{}),time:v('jtime').value.trim(),diretor:v('jdir').checked,convidado:v('jcv').checked,nasc:v('jnasc').value||'',nome,posicao,pos:norm(posicao)==='goleiro'?'goleiro':norm(posicao)==='organizacao'?'org':'linha',plano:v('jpl').value,inicio:/^\d{4}-\d{2}$/.test(v('ji').value)?v('ji').value:mesAtual(),tel:v('jt').value.trim(),isento:v('jis').checked,ativo:v('ja').checked};
-  if(id){const j=getJ(id);Object.assign(j,d);j.notas=Object.assign(j.notas||{},notas)}else S.jogadores.push({id:uid(),...d,notas});
+  if(id){const j=getJ(id);if(!j.ativo&&d.ativo){j.reativadoEm=hoje();delete j.exclusao}Object.assign(j,d);j.notas=Object.assign(j.notas||{},notas)}else S.jogadores.push({id:uid(),...d,notas});
   save();fecha();render();toast('Jogador salvo')}
 function excluirJog(id){confirmar('Excluir este jogador? Os pagamentos já lançados continuam no caixa.<br><br><span class=muted>Se ele só parou de vir, prefira desmarcar "Ativo".</span>',()=>{S.jogadores=S.jogadores.filter(j=>j.id!==id);ui.sel.delete(id);save();render()},'Excluir',true)}
 
@@ -862,7 +883,7 @@ function rMens(){const m=ui.mesMens,f=ui.filtroMens;
   const js=S.jogadores.filter(j=>cobravel(j)&&inicioJ(j)<=m).sort(byNome);
   let esp=0,rec=0,np=0;const rows=js.map(j=>{const st=statusMes(j,m),l=st.quite?st.L[st.L.length-1]:null;esp+=valorPlano(j);rec+=st.pago;if(l)np++;return{j,l}});
   const atrJ=S.jogadores.filter(j=>!j.convidado&&emAtraso(j).length);const atrTot=atrJ.reduce((s,j)=>s+devendo(j,emAtraso(j)),0);
-  let h=cardDoisMeses()+mhead(m,'mesMens')+`<button class="btn block" style="margin-bottom:12px" onclick="abrirAviso()">📣 Listas para enviar (pagantes, inadimplentes, cartões)</button>`;
+  let h=cardExclusoes()+cardDoisMeses()+mhead(m,'mesMens')+`<button class="btn block" style="margin-bottom:12px" onclick="abrirAviso()">📣 Listas para enviar (pagantes, inadimplentes, cartões)</button>`;
   h+=`<div class=stats><div class=stat><small>Esperado no mês</small><b>${brl(esp)}</b></div><div class="stat g"><small>Recebido (${np} de ${js.length})</small><b>${brl(rec)}</b></div>
   <div class=stat><small>Falta receber no mês</small><b>${brl(Math.max(0,esp-rec))}</b></div><div class="stat r"><small>Total em atraso (${atrJ.length} jog.)</small><b>${brl(atrTot)}</b></div></div>`;
   h+=`<div class=seg style="margin-bottom:10px">${[['todos','Todos'],['pend','Pendentes'],['pagos','Pagos']].map(([k,l])=>`<button class="${f===k?'on':''}" onclick="ui.filtroMens='${k}';render()">${l}</button>`).join('')}</div>`;
@@ -1219,7 +1240,7 @@ function importarBabas(d){if(restrito()){toast('Babas só são importados no apa
         :ev?{id:uid(),tipo:'e',cat:'Evento',caixa:ev.caixa||'Amistoso',desc:`${ev.nome} — ${nomeD(j)} (recebido por ${r.quem})`,valor:+r.valor,data:r.data,eventoId:ev.id,jogId:j.id}
         :{id:uid(),tipo:'e',cat:'Amistoso',caixa:'Amistoso',desc:`Amistoso — ${nomeD(j)} (recebido por ${r.quem})`,valor:+r.valor,data:r.data,jogId:j.id});tot+=+r.valor}
     else r.meses.forEach(m=>{if(pagoLanc(j,m))return;const v=r.valores?+r.valores[m]:+r.valor;if(!(v>0))return;const st=statusMes(j,m),dev=st.L.length?st.dev:valorPlano(j),ehParc=st.L.length>0||v<dev-0.005;S.lanc.push({id:uid(),tipo:'e',cat:'Mensalidade',...(ehParc?{devido:dev}:{}),desc:`Mensalidade ${nomeMes(m)}${ehParc?' (parcial)':''} — ${nomeD(j)} (recebido por ${r.quem})`,valor:v,data:r.data,jogId:j.id,mes:m});tot+=v})});
-  save();render();
+  save();render();setTimeout(avisaExpulsos,800);
   const partes=[];if(novos.length)partes.push(`${novos.length} baba${novos.length>1?'s':''} na frequência`);if(nc)partes.push(`${nc} cartão(ões) aplicado(s)`);if(nr)partes.push(`${nr} pagamento${nr>1?'s':''} (${brl(tot)}) recebido${nr>1?'s':''} por ${[...quem].join(', ')}`);
   if(nr||nc)abre(`<h2>Importado</h2><p>${partes.join(' e ')}.</p><p class=muted>Os pagamentos já entraram nas mensalidades e no caixa. Lembre de pegar o dinheiro com quem recebeu.</p><button class="btn block" onclick="fecha()">Ok</button>`);
   else toast(novos.length?partes[0]:'Esses babas já estavam aqui')}
@@ -1233,7 +1254,7 @@ function importar(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new 
     const df=defaults();delete d.app;delete d.exportadoEm;S=Object.assign(df,d,{config:Object.assign(df.config,d.config||{})});save();ui.porTime=S.config.porTime;render();toast('Backup restaurado')},'Restaurar')};
   r.readAsText(f);inp.value=''}
 
-if(temDOM&&document.getElementById('app')){render();
+if(temDOM&&document.getElementById('app')){render();setTimeout(avisaExpulsos,1200);setInterval(avisaExpulsos,60*60*1000);
   setTimeout(()=>{const sp=document.getElementById('splash');if(sp){sp.classList.add('fora');setTimeout(()=>sp.remove(),500)}},700);
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_instalar=e;if(tab==='mais')render()});
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
