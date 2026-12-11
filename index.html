@@ -125,7 +125,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <script>
 /* ===================== utilidades ===================== */
 const KEY='acp_controle_v1';
-const APP_VERSION='1.0.5';
+const APP_VERSION='1.0.6';
 const TIMES_BR=["Flamengo|RJ","Fluminense|RJ","Vasco da Gama|RJ","Botafogo|RJ","America-RJ|RJ","Bangu|RJ","Madureira|RJ","Volta Redonda|RJ","Nova Iguaçu|RJ","Portuguesa-RJ|RJ","Boavista|RJ","Olaria|RJ","Bonsucesso|RJ","São Cristóvão|RJ","Audax Rio|RJ","Sampaio Corrêa-RJ|RJ","Maricá|RJ","Corinthians|SP","Palmeiras|SP","São Paulo|SP","Santos|SP","Red Bull Bragantino|SP","Ponte Preta|SP","Guarani|SP","Portuguesa|SP","Mirassol|SP","Novorizontino|SP","Ituano|SP","Botafogo-SP|SP","Ferroviária|SP","Juventus-SP|SP","XV de Piracicaba|SP","São Bento|SP","Santo André|SP","São Caetano|SP","Oeste|SP","Inter de Limeira|SP","Água Santa|SP","Noroeste|SP","Comercial-SP|SP","América-SP|SP","Paulista|SP","Velo Clube|SP","Capivariano|SP","Primavera-SP|SP","Monte Azul|SP","Marília|SP","Taubaté|SP","Atlético Mineiro|MG","Cruzeiro|MG","América-MG|MG","Tombense|MG","Athletic Club|MG","Ipatinga|MG","Villa Nova|MG","Uberlândia|MG","URT|MG","Pouso Alegre|MG","Democrata-GV|MG","Caldense|MG","Boa Esporte|MG","Tupi|MG","Patrocinense|MG","Itabirito|MG","Grêmio|RS","Internacional|RS","Juventude|RS","Caxias|RS","Brasil de Pelotas|RS","Ypiranga-RS|RS","São José-RS|RS","Novo Hamburgo|RS","Esportivo|RS","Pelotas|RS","Aimoré|RS","Guarany de Bagé|RS","São Luiz|RS","Avenida|RS","Athletico Paranaense|PR","Coritiba|PR","Paraná Clube|PR","Operário Ferroviário|PR","Londrina|PR","Cascavel|PR","Maringá|PR","Cianorte|PR","Azuriz|PR","FC Cascavel|PR","Rio Branco-PR|PR","Avaí|SC","Figueirense|SC","Chapecoense|SC","Criciúma|SC","Joinville|SC","Brusque|SC","Hercílio Luz|SC","Marcílio Dias|SC","Barra-SC|SC","Concórdia|SC","Bahia|BA","Vitória|BA","Jacuipense|BA","Juazeirense|BA","Atlético de Alagoinhas|BA","Bahia de Feira|BA","Barcelona de Ilhéus|BA","Jequié|BA","Porto-BA|BA","Sport|PE","Náutico|PE","Santa Cruz|PE","Retrô|PE","Central|PE","Salgueiro|PE","Afogados|PE","Petrolina|PE","Maguary|PE","Sete de Setembro|PE","Vitória das Tabocas|PE","Decisão|PE","Íbis|PE","Porto-PE|PE","Belo Jardim|PE","Serra Talhada|PE","Flamengo de Arcoverde|PE","Ceará|CE","Fortaleza|CE","Ferroviário|CE","Floresta-CE|CE","Iguatu|CE","Icasa|CE","Caucaia|CE","Maracanã-CE|CE","Pacajus|CE","Atlético Cearense|CE","Barbalha|CE","Horizonte|CE","CRB|AL","CSA|AL","ASA|AL","Murici|AL","CSE|AL","Coruripe|AL","Sergipe|SE","Confiança|SE","Itabaiana|SE","Lagarto|SE","Treze|PB","Campinense|PB","Botafogo-PB|PB","Sousa|PB","Serra Branca|PB","Nacional de Patos|PB","ABC|RN","América-RN|RN","Potiguar de Mossoró|RN","Globo FC|RN","Santa Cruz de Natal|RN","Laguna|RN","Sampaio Corrêa|MA","Moto Club|MA","Maranhão|MA","IAPE|MA","Imperatriz|MA","Juventude Samas|MA","Altos|PI","River-PI|PI","Parnahyba|PI","Fluminense-PI|PI","Piauí|PI","4 de Julho|PI","Paysandu|PA","Remo|PA","Tuna Luso|PA","Águia de Marabá|PA","Cametá|PA","Castanhal|PA","Bragantino-PA|PA","São Francisco-PA|PA","Amazonas FC|AM","Manaus FC|AM","Nacional-AM|AM","São Raimundo-AM|AM","Princesa do Solimões|AM","Fast Clube|AM","Goiás|GO","Atlético Goianiense|GO","Vila Nova|GO","Aparecidense|GO","Anápolis|GO","Goiânia|GO","CRAC|GO","Iporá|GO","Inhumas|GO","Brasiliense|DF","Gama|DF","Ceilândia|DF","Real Brasília|DF","Capital-DF|DF","Brasília|DF","Cuiabá|MT","Mixto|MT","Operário-MT|MT","União Rondonópolis|MT","Luverdense|MT","Primavera-MT|MT","Nova Mutum|MT","Operário-MS|MS","Comercial-MS|MS","Costa Rica-MS|MS","Ivinhema|MS","Rio Branco-ES|ES","Desportiva Ferroviária|ES","Vitória-ES|ES","Real Noroeste|ES","Porto Vitória|ES","Nova Venécia|ES","Tocantinópolis|TO","Palmas|TO","Capital-TO|TO","Interporto|TO","Gurupi|TO","Rio Branco-AC|AC","Galvez|AC","Humaitá-AC|AC","Independência-AC|AC","Porto Velho|RO","Ji-Paraná|RO","Guaporé|RO","Real Ariquemes|RO","São Raimundo-RR|RR","Monte Roraima|RR","GAS|RR","Trem|AP","Ypiranga-AP|AP","Santana|AP","Oratório|AP"].map(x=>{const[n,u]=x.split('|');return{n,u}});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -172,13 +172,18 @@ if(!S.config.v4){const ix=S.config.criterios.indexOf('Idade');if(ix>=0){S.config
 if(!Array.isArray(S.eventos))S.eventos=[];
 if(!S.config.v5){S.config.saldosIniciais=S.config.saldosIniciais||{};if(+S.config.saldoInicial&&!+S.config.saldosIniciais['Associação'])S.config.saldosIniciais['Associação']=+S.config.saldoInicial;S.config.saldoInicial=0;S.config.v5=true}
 if(!Array.isArray(S.pendConv))S.pendConv=[];if(!Array.isArray(S.recebidos))S.recebidos=[];if(!Array.isArray(S.cartoes))S.cartoes=[];
+function separaApelido(j){if(j.apelido)return;const m=String(j.nome||'').match(/^(.*?)\s*\(([^()]+)\)\s*(.*)$/);if(!m)return;const ap=m[2].trim(),nm=(m[1]+' '+m[3]).replace(/\s+/g,' ').trim();if(ap&&nm){j.nome=nm;j.apelido=ap}else if(ap&&!nm){j.nome=ap}}
+if(!S.config.v7){S.jogadores.forEach(separaApelido);S.config.v7=true}
 if(!S.config.v2){if(S.config.horaSab==='19:00')S.config.horaSab='17:00';S.config.v2=true}
 const restrito=()=>S.modo==='sorteio';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));salvaOk=true}catch(e){salvaOk=false}}
 
 const getJ=id=>S.jogadores.find(j=>j.id===id);
-const nomeJ=id=>(getJ(id)||{}).nome||'(removido)';
-const byNome=(a,b)=>a.nome.localeCompare(b.nome,'pt-BR');
+const nomeD=j=>j?(String(j.apelido||'').trim()||j.nome||''):'';
+const nomeJ=id=>nomeD(getJ(id))||'(removido)';
+const nk=j=>esc(norm((j.nome||'')+' '+(j.apelido||'')));
+const nmH=j=>`<b>${esc(nomeD(j))}</b>${j.apelido&&String(j.apelido).trim()&&j.nome?` <span class=muted style="font-size:12px;font-weight:400">${esc(j.nome)}</span>`:''}`;
+const byNome=(a,b)=>nomeD(a).localeCompare(nomeD(b),'pt-BR');
 const valorPlano=j=>j.plano==='ambos'?+S.config.valorDois:+S.config.valorUm;
 function inicioJ(j){const a=S.config.inicioCobranca,b=j.inicio||a;return b>a?b:a}
 const pagoLanc=(j,m)=>S.lanc.find(l=>l.jogId===j.id&&l.mes===m);
@@ -198,10 +203,10 @@ function proxAniv(n){if(!n)return null;const h=hoje();const y=+h.slice(0,4);let 
   const diff=Math.round((new Date(d+'T12:00:00')-new Date(h+'T12:00:00'))/864e5);return{data:d,dias:diff,faz:idade(n,d)}}
 function aniversariantes(dias){return S.jogadores.filter(j=>j.ativo&&j.nasc).map(j=>({j,...proxAniv(j.nasc)})).filter(x=>x.dias<=dias).sort((a,b)=>a.dias-b.dias)}
 function cardAniv(){const L=aniversariantes(7);if(!L.length)return'';const hj=L.filter(x=>x.dias===0),sem=L.filter(x=>x.dias>0);
-  return`<div class=card style="border-color:var(--neon)"><h3 style="margin-bottom:4px">🎂 Aniversariantes</h3>${hj.map(x=>`<div style="font-size:16px;margin:4px 0"><b style="color:var(--neon)">Hoje!</b> ${esc(x.j.nome)} faz <b>${x.faz} anos</b> 🎉</div>`).join('')}
-  ${sem.map(x=>`<div class=muted style="margin:3px 0">${SEM[diaSemana(x.data)]} ${fmtData(x.data).slice(0,5)} · <span style="color:var(--tx)">${esc(x.j.nome)}</span> faz ${x.faz} anos${x.dias===1?' (amanhã)':''}</div>`).join('')}
+  return`<div class=card style="border-color:var(--neon)"><h3 style="margin-bottom:4px">🎂 Aniversariantes</h3>${hj.map(x=>`<div style="font-size:16px;margin:4px 0"><b style="color:var(--neon)">Hoje!</b> ${esc(nomeD(x.j))} faz <b>${x.faz} anos</b> 🎉</div>`).join('')}
+  ${sem.map(x=>`<div class=muted style="margin:3px 0">${SEM[diaSemana(x.data)]} ${fmtData(x.data).slice(0,5)} · <span style="color:var(--tx)">${esc(nomeD(x.j))}</span> faz ${x.faz} anos${x.dias===1?' (amanhã)':''}</div>`).join('')}
   ${hj.length?`<button class="btn sec sm" style="margin-top:8px" onclick="parabens()">Mandar parabéns no grupo</button>`:''}</div>`}
-function parabens(){const L=aniversariantes(0);compartilhar(`🎂 DEU BABA — ACP\n\nHoje é aniversário de ${L.map(x=>`*${x.j.nome}* (${x.faz} anos)`).join(' e ')}! 🎉⚽\nParabéns da família ACP!`)}
+function parabens(){const L=aniversariantes(0);compartilhar(`🎂 DEU BABA — ACP\n\nHoje é aniversário de ${L.map(x=>`*${nomeD(x.j)}* (${x.faz} anos)`).join(' e ')}! 🎉⚽\nParabéns da família ACP!`)}
 
 /* ===================== sorteio ===================== */
 function shuffle(a){for(let i=a.length-1;i>0;i--){const r=Math.floor(Math.random()*(i+1));[a[i],a[r]]=[a[r],a[i]]}return a}
@@ -209,23 +214,41 @@ function montarTimes(ids,k,bal){
   const n=ids.length,nf=Math.floor(n/k),r=n%k,nt=nf+(r?1:0);
   const caps=Array.from({length:nt},(_,i)=>i<nf?k:r);
   if(!bal){const a=shuffle([...ids]),out=[];let p=0;caps.forEach(c=>{out.push(a.slice(p,p+c));p+=c});return out}
+  /* faixas pela nota: bons (no máx. 2 por time), medianos e fracos; 50+ espalhados; depois acerta a média */
   const m={};ids.forEach(id=>m[id]=media(getJ(id)));
-  const avgAll=ids.reduce((s,id)=>s+m[id],0)/n;
+  const rank=[...ids].sort((a,b)=>m[b]-m[a]);
+  const nB=Math.min(Math.round(n/3),2*nt),resto=n-nB,nM=Math.ceil(resto/2);
+  const fx={};rank.forEach((id,i)=>fx[id]=i<nB?0:i<nB+nM?1:2);
+  const vel={};ids.forEach(id=>{const a=idade((getJ(id)||{}).nasc);vel[id]=a!=null&&a>=50?1:0});
   const pz={},posCount={};ids.forEach(id=>{const p=(getJ(id)||{}).posicao||'';pz[id]=p;if(p)posCount[p]=(posCount[p]||0)+1});
+  const avgAll=ids.reduce((s,id)=>s+m[id],0)/n;
+  const cnt=(t,f)=>t.reduce((s,x)=>s+f(x),0);
+  function score(T){const F=T.slice(0,nf);let sc=0;
+    const sums=F.map(t=>cnt(t,x=>m[x])),mean=sums.reduce((a,b)=>a+b,0)/sums.length;
+    sc+=Math.sqrt(sums.reduce((s,x)=>s+(x-mean)**2,0)/sums.length);
+    if(r){const ai=cnt(T[nt-1],x=>m[x])/r;sc+=Math.abs(ai-avgAll)*0.5*r}
+    for(const t of T)if(cnt(t,x=>fx[x]===0?1:0)>2)sc+=1000;
+    if(nf>1){for(const f of[0,1,2]){const c=F.map(t=>cnt(t,x=>fx[x]===f?1:0));const d=Math.max(...c)-Math.min(...c);if(d>1)sc+=60*(d-1)}
+      const v=F.map(t=>cnt(t,x=>vel[x]));const dv=Math.max(...v)-Math.min(...v);if(dv>1)sc+=60*(dv-1);
+      Object.keys(posCount).forEach(ps=>{const c=F.map(t=>t.filter(id=>pz[id]===ps).length);const d=Math.max(...c)-Math.min(...c);if(d>1)sc+=(d-1)*1.2})}
+    if(r&&nf){const vi=cnt(T[nt-1],x=>vel[x]),vmax=Math.max(...F.map(t=>cnt(t,x=>vel[x])));if(vi>vmax)sc+=60*(vi-vmax)}
+    return sc}
   const cands=[];
-  for(let it=0;it<500;it++){
-    const ord=ids.map(id=>({id,v:m[id]+(Math.random()-.5)*1.6})).sort((a,b)=>b.v-a.v);
-    const T=caps.map(()=>[]),tOrd=shuffle([...Array(nt).keys()]);let p=0,round=0;
-    while(p<ord.length){const sq=round%2?[...tOrd].reverse():tOrd;for(const t of sq){if(p>=ord.length)break;if(T[t].length<caps[t])T[t].push(ord[p++].id)}round++}
-    const sums=T.slice(0,nf).map(t=>t.reduce((s,id)=>s+m[id],0));
-    const mean=sums.reduce((a,b)=>a+b,0)/(sums.length||1);
-    let sc=Math.sqrt(sums.reduce((s,x)=>s+(x-mean)**2,0)/(sums.length||1));
-    if(r){const ai=T[nt-1].reduce((s,id)=>s+m[id],0)/r;sc+=Math.abs(ai-avgAll)*0.5*r}
-    if(nf>1)Object.keys(posCount).forEach(ps=>{const c=T.slice(0,nf).map(t=>t.filter(id=>pz[id]===ps).length);sc+=(Math.max(...c)-Math.min(...c)>1?(Math.max(...c)-Math.min(...c)-1)*1.2:0)});
-    cands.push({sc,T});
-  }
+  for(let it=0;it<250;it++){
+    const T=caps.map(()=>[]);
+    for(const f of[0,1,2]){const L=shuffle(ids.filter(id=>fx[id]===f)).sort((a,b)=>vel[b]-vel[a]);
+      for(const id of L){let best=-1,bs=1e9;
+        for(let t=0;t<nt;t++){if(T[t].length>=caps[t])continue;
+          const sc=cnt(T[t],x=>fx[x]===f?1:0)/caps[t]*10+(vel[id]?cnt(T[t],x=>vel[x])/caps[t]*10:0)+(f===0&&cnt(T[t],x=>fx[x]===0?1:0)>=2?100:0)+Math.random()*0.3;
+          if(sc<bs){bs=sc;best=t}}
+        T[best].push(id)}}
+    let sc=score(T);
+    for(let k2=0;k2<150;k2++){const a=Math.floor(Math.random()*nt),b=Math.floor(Math.random()*nt);if(a===b)continue;
+      const i=Math.floor(Math.random()*T[a].length),x=T[a][i];const js=T[b].map((y,j)=>j).filter(j=>fx[T[b][j]]===fx[x]&&vel[T[b][j]]===vel[x]);if(!js.length)continue;
+      const j=js[Math.floor(Math.random()*js.length)],y=T[b][j];T[a][i]=y;T[b][j]=x;const s2=score(T);if(s2<=sc)sc=s2;else{T[a][i]=x;T[b][j]=y}}
+    cands.push({sc,T:T.map(t=>[...t])})}
   const min=Math.min(...cands.map(c=>c.sc));
-  const bons=cands.filter(c=>c.sc<=min+0.6);
+  const bons=cands.filter(c=>c.sc<=min+0.25);
   return bons[Math.floor(Math.random()*bons.length)].T.map(t=>shuffle([...t]));
 }
 
@@ -327,9 +350,9 @@ function chegou(id){const A=S.atual,j=getJ(id);if(bloqueado(j)){toast(msgBloq(j)
   if(j.pos==='goleiro')A.filaGol.push(id);
   let msg=j.nome+' entrou no baba';if(!A.reservas)A.reservas=[];
   if(j.pos!=='goleiro'){const inc=ultimoIncompleto();
-    if(inc){inc.jog.push({id,seq:A.seqNext++});msg=`${j.nome} completou o Time ${inc.num}`}
-    else if(ui.passouTol){A.reservas.push(id);msg=`${j.nome} ficou na reserva (times completos)`}
-    else{A.fila.push({num:A.prox++,jog:[{id,seq:A.seqNext++}],gol:null});msg=`${j.nome} abriu o Time ${A.prox-1}`}}
+    if(inc){inc.jog.push({id,seq:A.seqNext++});msg=`${nomeD(j)} completou o Time ${inc.num}`}
+    else if(ui.passouTol){A.reservas.push(id);msg=`${nomeD(j)} ficou na reserva (times completos)`}
+    else{A.fila.push({num:A.prox++,jog:[{id,seq:A.seqNext++}],gol:null});msg=`${nomeD(j)} abriu o Time ${A.prox-1}`}}
   entra();fecha();sync();toast(msg)}
 // jogador sai/machuca: o jogador da vez (1º do time de trás) sobe e a numeração anda uma casa
 function sairComVez(id,noSnap){const A=S.atual;if(!A.reservas)A.reservas=[];
@@ -372,6 +395,7 @@ function mhead(m,key){return`<div class=mhead><button onclick="ui.${key}=addMes(
 function filtrar(q){const s=norm(q);document.querySelectorAll('[data-n]').forEach(e=>e.style.display=e.dataset.n.includes(s)?'':'none')}
 function compartilhar(txt){if(navigator.share){navigator.share({text:txt}).catch(()=>{})}
   else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast('Copiado! Cole no WhatsApp.'),()=>mostraTexto(txt))}else mostraTexto(txt)}
+function copiarTxt(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Copiado! Cole no WhatsApp.'),()=>mostraTexto(t));else mostraTexto(t)}
 function mostraTexto(t){abre(`<h2>Copie o texto</h2><textarea rows=12>${esc(t)}</textarea><button class="btn block" style="margin-top:10px" onclick="fecha()">Fechar</button>`)}
 function avisos(){let h='';if(!salvaOk)h+=`<div class=warn><b>Atenção:</b> este navegador não está conseguindo salvar os dados. Faça backup em <b>Mais › Backup</b> antes de fechar.</div>`;
   const ub=S.config.ultimoBackup;const dias=ub?Math.floor((Date.now()-new Date(ub))/864e5):null;
@@ -391,57 +415,68 @@ function render(){if(!temDOM)return;const y=window.scrollY;
   if(tab==='jog'&&ui.buscaJ)filtrar(ui.buscaJ);if(tab==='mens'&&ui.buscaM&&!restrito())filtrar(ui.buscaM);wakeSync()}
 
 /* ===================== aba BABA ===================== */
-/* ----- cartões ----- */
-const COR={amarelo:'🟨',vermelho:'🟥'};
-function babasDepois(c){if(restrito()){const t=S.pacoteEm?new Date(S.pacoteEm).getTime():0;return(+c.cumpridas||0)+S.babas.filter(b=>b.data>c.data&&(c.local||(b.criado||0)>t)).length}
-  return S.babas.filter(b=>b.data>c.data).length}
+/* ----- cartões e suspensões ----- */
+const COR={amarelo:'🟨',vermelho:'🟥',susp:'⛔'};
+const NOME_CT={amarelo:'Cartão amarelo',vermelho:'Cartão vermelho',susp:'Suspensão'};
+/* a suspensão só conta nos babas dos dias em que o jogador joga (terça, sábado ou os dois) */
+function contaPara(c,b){const j=getJ(c.jogId);if(!j||j.convidado)return true;const d=diaDe(b.data);if(!d)return false;return j.plano==='ambos'||j.plano===d}
+function babasDepois(c){if(restrito()){const t=S.pacoteEm?new Date(S.pacoteEm).getTime():0;return(+c.cumpridas||0)+S.babas.filter(b=>b.data>c.data&&(c.local||(b.criado||0)>t)&&contaPara(c,b)).length}
+  return S.babas.filter(b=>b.data>c.data&&contaPara(c,b)).length}
 const suspRest=c=>Math.max(0,(+c.susp||0)-babasDepois(c));
 const cartoesAbertos=j=>S.cartoes.filter(c=>c.jogId===j.id&&!c.cancelado&&(!c.pago||suspRest(c)>0));
 const bloqueado=j=>emAtraso(j).length>0||cartoesAbertos(j).length>0;
-function tagsCartao(j){return cartoesAbertos(j).map(c=>{const r=suspRest(c);return`<span class="tag red">${COR[c.tipo]} ${r?`Suspenso: falta${r>1?'m':''} ${r} baba${r>1?'s':''}`:''}${r&&!c.pago?' · ':''}${!c.pago?(restrito()?'cartão a pagar':'a pagar '+brl(c.valor)):''}</span>`}).join('')}
-function msgBloq(j){if(cartoesAbertos(j).some(c=>suspRest(c)>0))return'Jogador suspenso por cartão vermelho.';if(cartoesAbertos(j).length)return'Cartão em aberto: só joga depois de pagar.';
+const txtSusp=r=>`Suspenso: falta${r>1?'m':''} ${r} baba${r>1?'s':''}`;
+function tagsCartao(j){return cartoesAbertos(j).map(c=>{const r=suspRest(c);return`<span class="tag red">${COR[c.tipo]} ${r?txtSusp(r):''}${r&&!c.pago?' · ':''}${!c.pago?(restrito()?'cartão a pagar':'a pagar '+brl(c.valor)):''}</span>`}).join('')}
+function msgBloq(j){const ab=cartoesAbertos(j);if(ab.some(c=>c.tipo==='susp'&&suspRest(c)>0))return'Jogador suspenso pela diretoria.';if(ab.some(c=>suspRest(c)>0))return'Jogador suspenso por cartão vermelho.';if(ab.length)return'Cartão em aberto: só joga depois de pagar.';
   return restrito()?'Em atraso. Se pagou agora, toque em "Pagou agora" para liberar.':'Mensalidade em atraso. Toque em "Receber" para liberar.'}
 function btnBloq(j,ctx){if(S.modoBaba)return'';if(emAtraso(j).length)return btnReceber(j,ctx);const c=cartoesAbertos(j).find(c=>!c.pago);
   return c?`<button class="btn sm" onclick="event.stopPropagation();abrirCartaoPag('${c.id}','${ctx}')">${restrito()?'Pagou agora':'Receber'}</button>`:''}
-function criaCartao(jid,tipo,susp,origem){const c={id:uid(),jogId:jid,tipo,data:(babaAtual()||{}).data||hoje(),babaId:S.atual?S.atual.babaId:null,
-  valor:tipo==='vermelho'?+S.config.valorVermelho:+S.config.valorAmarelo,susp:tipo==='vermelho'?+susp:0,pago:false,origem,local:restrito()||undefined};S.cartoes.push(c);return c}
+function criaCartao(jid,tipo,susp,origem,data,motivo){const sp=tipo==='susp';const c={id:uid(),jogId:jid,tipo,data:data||(babaAtual()||{}).data||hoje(),babaId:S.atual&&!data?S.atual.babaId:null,
+  valor:sp?0:tipo==='vermelho'?+S.config.valorVermelho:+S.config.valorAmarelo,susp:sp||tipo==='vermelho'?+susp:0,pago:sp,origem,motivo:motivo||undefined,local:restrito()||undefined};S.cartoes.push(c);return c}
 function limpaCartoes(){const A=S.atual;if(!A)return;const refs=new Set();[...(A.jogo?A.jogo.eventos:[]),...A.log.flatMap(p=>p.ev||[])].forEach(e=>{if(e.cartaoId)refs.add(e.cartaoId)});
   S.cartoes=S.cartoes.filter(c=>!(c.babaId===A.babaId&&c.origem==='jogo'&&!c.pago&&!refs.has(c.id)))}
-function abrirCartao(jid,tipo){ui.ct={jid,tipo:tipo||'amarelo',susp:+S.config.suspVermelho||1,sai:true};modalCartao()}
-function modalCartao(){const C=ui.ct,j=getJ(C.jid),c=S.config,noJogo=S.atual&&idsTime&&[...S.atual.quadra,...S.atual.fila].some(t=>idsTime(t).includes(C.jid));
-  abre(`<h2>Cartão para ${esc(j.nome)}</h2><div class=chips>${chip('🟨 Amarelo · '+brl(c.valorAmarelo),C.tipo==='amarelo',`ui.ct.tipo='amarelo';modalCartao()`)}${chip('🟥 Vermelho · '+brl(c.valorVermelho),C.tipo==='vermelho',`ui.ct.tipo='vermelho';modalCartao()`)}</div>
-  ${C.tipo==='vermelho'?`<div class=muted>Suspensão (babas sem jogar)</div><div class=chips>${[0,1,2,3,4,5].map(n=>chip(n?n+' baba'+(n>1?'s':''):'Sem suspensão',C.susp===n,`ui.ct.susp=${n};modalCartao()`)).join('')}</div>
+const noJogoAgora=jid=>!!S.atual&&[...S.atual.quadra,...S.atual.fila].some(t=>idsTime(t).includes(jid));
+function abrirCartao(jid,tipo){ui.ct={jid,tipo:tipo||'amarelo',susp:tipo==='susp'?2:(+S.config.suspVermelho||1),sai:true,data:(babaAtual()||{}).data||hoje(),motivo:''};modalCartao()}
+function modalCartao(){const C=ui.ct,j=getJ(C.jid),c=S.config,noJogo=noJogoAgora(C.jid),sp=C.tipo==='susp';
+  const dias=j.convidado?'qualquer baba':j.plano==='ambos'?'terças e sábados':j.plano==='ter'?'só as terças':'só os sábados';
+  abre(`<h2>${sp?'Suspensão':'Cartão'} para ${esc(nomeD(j))}</h2><div class=chips>${chip('🟨 Amarelo · '+brl(c.valorAmarelo),C.tipo==='amarelo',`ui.ct.tipo='amarelo';modalCartao()`)}${chip('🟥 Vermelho · '+brl(c.valorVermelho),C.tipo==='vermelho',`ui.ct.tipo='vermelho';ui.ct.susp=${+c.suspVermelho||1};modalCartao()`)}${chip('⛔ Suspensão (sem pagamento)',sp,`ui.ct.tipo='susp';ui.ct.susp=2;modalCartao()`)}</div>
+  <label>${sp?'Data da punição':'Data em que levou o cartão'}<input type=date value="${C.data}" max="${hoje()}" onchange="ui.ct.data=this.value||hoje()"></label>
+  ${sp?`<label>Motivo<input value="${esc(C.motivo)}" placeholder="Ex.: briga no baba" oninput="ui.ct.motivo=this.value"></label>`:''}
+  ${C.tipo==='vermelho'||sp?`<div class=muted>Quantos babas sem jogar</div><div class=chips>${(sp?[1,2,3,4,5,6,8,10]:[0,1,2,3,4,5]).map(n=>chip(n?n+' baba'+(n>1?'s':''):'Sem suspensão',C.susp===n,`ui.ct.susp=${n};modalCartao()`)).join('')}</div>
+   <p class=muted style="margin-top:0">Conta ${dias} (os dias em que ele joga). Baba cancelado não conta.</p>
    ${noJogo?`<div class=muted>Sai do baba de hoje?</div><div class=chips>${chip('Sim, sai (entra o jogador da vez)',C.sai,`ui.ct.sai=true;modalCartao()`)}${chip('Não',!C.sai,`ui.ct.sai=false;modalCartao()`)}</div>`:''}`:''}
-  <p class=muted>Enquanto ${C.tipo==='vermelho'&&C.susp?'cumprir a suspensão ou ':''}não pagar o cartão, ele não entra no sorteio, mesmo com a mensalidade em dia.</p>
-  <div class=gap><button class="btn ${C.tipo==='vermelho'?'red':''}" onclick="confirmarCartao()">Aplicar cartão</button><button class="btn ghost" onclick="fecha()">Cancelar</button></div>`)}
-function confirmarCartao(){const C=ui.ct,j=getJ(C.jid);criaCartao(C.jid,C.tipo,C.susp,'manual');save();
-  const noJogo=S.atual&&[...S.atual.quadra,...S.atual.fila].some(t=>idsTime(t).includes(C.jid));
-  if(C.tipo==='vermelho'&&C.sai&&noJogo){j.pos==='goleiro'?removerDoBaba(C.jid):sairComVez(C.jid)}else{fecha();render()}
-  toast(`${COR[C.tipo]} Cartão ${C.tipo} para ${j.nome}`)}
-function abrirCartaoPag(cid,ctx){const c=S.cartoes.find(x=>x.id===cid),j=getJ(c.jogId)||{nome:'?'};const r=suspRest(c);ui.ctp={cid,ctx};
-  abre(`<h2>${COR[c.tipo]} Cartão ${c.tipo}</h2><p style="margin-top:0"><b>${esc(j.nome)}</b> · ${fmtData(c.data)}</p>
-  ${c.tipo==='vermelho'?`<p>${r?`<span class="tag red">Suspenso: falta${r>1?'m':''} ${r} baba${r>1?'s':''}</span>`:`<span class="tag grn">Suspensão cumprida</span>`} <span class=muted>(${c.susp} no total)</span></p>
-   ${restrito()?'':`<div class=muted>Alterar suspensão (decisão da diretoria)</div><div class=chips>${[0,1,2,3,4,5,6].map(n=>chip(String(n),+c.susp===n,`ajustaSusp('${cid}',${n})`)).join('')}</div>`}`:''}
-  ${c.pago?`<p><span class="tag grn">Pago</span> ${brl(c.valor)}</p>`:`<label>Valor recebido (R$)<input id=ctv type=number inputmode=decimal step="0.01" value="${c.valor}"></label>${restrito()?campoQuem():''}`}
+  <p class=muted>${sp?'Suspensão não tem pagamento: ele só volta ao sorteio quando cumprir os babas, mesmo com mensalidade e cartões em dia.':`Enquanto ${C.tipo==='vermelho'&&C.susp?'cumprir a suspensão ou ':''}não pagar o cartão, ele não entra no sorteio, mesmo com a mensalidade em dia.`}</p>
+  <div class=gap><button class="btn ${C.tipo!=='amarelo'?'red':''}" onclick="confirmarCartao()">${sp?'Aplicar suspensão':'Aplicar cartão'}</button><button class="btn ghost" onclick="fecha()">Cancelar</button></div>`)}
+function confirmarCartao(){const C=ui.ct,j=getJ(C.jid),sp=C.tipo==='susp';if(sp&&!(C.susp>0)){toast('Escolha quantos babas');return}
+  const hojeBaba=S.atual&&C.data===((babaAtual()||{}).data);
+  criaCartao(C.jid,C.tipo,C.susp,'manual',hojeBaba?null:C.data,sp?C.motivo.trim():'');save();
+  const noJogo=noJogoAgora(C.jid);
+  if((C.tipo==='vermelho'||sp)&&C.sai&&noJogo){j.pos==='goleiro'?removerDoBaba(C.jid):sairComVez(C.jid)}else{fecha();render()}
+  toast(sp?`⛔ ${nomeD(j)} suspenso por ${C.susp} baba${C.susp>1?'s':''}`:`${COR[C.tipo]} Cartão ${C.tipo} para ${nomeD(j)}`)}
+function abrirCartaoPag(cid,ctx){const c=S.cartoes.find(x=>x.id===cid),j=getJ(c.jogId)||{nome:'?'};const r=suspRest(c),sp=c.tipo==='susp';ui.ctp={cid,ctx};
+  abre(`<h2>${COR[c.tipo]} ${NOME_CT[c.tipo]}</h2><p style="margin-top:0">${nmH(j)} · ${fmtData(c.data)}${c.motivo?`<br><span class=muted>Motivo: ${esc(c.motivo)}</span>`:''}</p>
+  ${c.tipo==='vermelho'||sp?`<p>${r?`<span class="tag red">${txtSusp(r)}</span>`:`<span class="tag grn">Suspensão cumprida</span>`} <span class=muted>(${c.susp} no total)</span></p>
+   ${restrito()?'':`<div class=muted>Alterar suspensão (decisão da diretoria)</div><div class=chips>${(sp?[1,2,3,4,5,6,8,10]:[0,1,2,3,4,5,6]).map(n=>chip(String(n),+c.susp===n,`ajustaSusp('${cid}',${n})`)).join('')}</div>`}`:''}
+  ${sp?'<p class=muted>Suspensão sem pagamento.</p>':c.pago?`<p><span class="tag grn">Pago</span> ${brl(c.valor)}</p>`:`<label>Valor recebido (R$)<input id=ctv type=number inputmode=decimal step="0.01" value="${c.valor}"></label>${restrito()?campoQuem():''}`}
   <div class=gap>${c.pago?'':`<button class=btn onclick="pagarCartao()">${restrito()?'Recebi, registrar':'Receber'}</button>`}
-  ${restrito()?'':`${c.pago?`<button class="btn ghost" onclick="estornarCartao('${cid}')">Estornar pagamento</button>`:''}<button class="btn red" onclick="cancelarCartao('${cid}')">Cancelar cartão</button>`}<button class="btn ghost" onclick="fecha()">Fechar</button></div>`)}
+  ${restrito()?'':`${c.pago&&!sp?`<button class="btn ghost" onclick="estornarCartao('${cid}')">Estornar pagamento</button>`:''}<button class="btn red" onclick="cancelarCartao('${cid}')">${sp?'Cancelar suspensão':'Cancelar cartão'}</button>`}<button class="btn ghost" onclick="fecha()">Fechar</button></div>`)}
 function ajustaSusp(cid,n){const c=S.cartoes.find(x=>x.id===cid);c.susp=n;save();abrirCartaoPag(cid,ui.ctp.ctx);render()}
 function pagarCartao(){const{cid,ctx}=ui.ctp,c=S.cartoes.find(x=>x.id===cid),j=getJ(c.jogId);const v=parseFloat(document.getElementById('ctv').value)||0;
   if(restrito()){const q=document.getElementById('rrq').value.trim();if(!q){toast('Informe quem recebeu');return}S.config.meuNome=q;S.recebidos.push({id:uid(),tipo:'cartao',cartaoId:cid,cartao:{...c},jogId:c.jogId,nome:j.nome,valor:v,data:hoje(),quem:q})}
-  else S.lanc.push({id:uid(),tipo:'e',cat:'Cartões',desc:`Cartão ${c.tipo} — ${j.nome} (${fmtData(c.data).slice(0,5)})`,valor:v,data:hoje(),jogId:c.jogId,cartaoId:cid});
+  else S.lanc.push({id:uid(),tipo:'e',cat:'Cartões',desc:`Cartão ${c.tipo} — ${nomeD(j)} (${fmtData(c.data).slice(0,5)})`,valor:v,data:hoje(),jogId:c.jogId,cartaoId:cid});
   c.pago=true;save();fecha();toast(`Cartão pago${suspRest(c)?' · ainda cumpre suspensão':''}`);
   if(!bloqueado(j)){if(ctx==='chegou'&&S.atual){chegou(j.id);return}if(ctx==='presenca'){if(j.pos==='goleiro'){if(!ui.golOrdem.includes(j.id))ui.golOrdem.push(j.id)}else ui.sel.add(j.id)}}
   render()}
 function estornarCartao(cid){confirmar('Estornar o pagamento deste cartão?',()=>{const c=S.cartoes.find(x=>x.id===cid);c.pago=false;S.lanc=S.lanc.filter(l=>l.cartaoId!==cid);save();render()},'Estornar',true)}
-function cancelarCartao(cid){confirmar('Cancelar este cartão? Ele deixa de valer (sem multa e sem suspensão).',()=>{const c=S.cartoes.find(x=>x.id===cid);c.cancelado=true;S.lanc=S.lanc.filter(l=>l.cartaoId!==cid);save();render()},'Cancelar cartão',true)}
+function cancelarCartao(cid){confirmar('Cancelar? Deixa de valer (sem multa e sem suspensão).',()=>{const c=S.cartoes.find(x=>x.id===cid);c.cancelado=true;S.lanc=S.lanc.filter(l=>l.cartaoId!==cid);save();render()},'Cancelar cartão',true)}
 
 /* ----- 2 meses sem pagar ----- */
 const doisMeses=()=>restrito()?[]:S.jogadores.filter(j=>cobravel(j)&&emAtraso(j).length>=2).sort(byNome);
 function cardDoisMeses(){const L=doisMeses();if(!L.length)return'';
   return`<div class=card style="border-color:var(--r)"><h3 style="margin-bottom:4px;color:#ff7a7a">⚠️ 2 meses sem pagar</h3><p class=muted style="margin:0 0 6px">Pela regra, esses sócios devem ser notificados. Se não regularizarem, são desligados do grupo.</p>
-  ${L.map(j=>{const a=emAtraso(j);return`<div class=it style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd);cursor:pointer" onclick="abrirDoisMeses('${j.id}')"><div class=grow><b>${esc(j.nome)}</b><div class=muted>${a.map(m=>nomeMes(m).slice(0,3)).join(', ')} · ${brl(a.length*valorPlano(j))}</div></div>${j.notificado?`<span class="tag yel">Notificado ${fmtData(j.notificado).slice(0,5)}</span>`:'<span class="tag red">Notificar</span>'}</div>`}).join('')}</div>`}
+  ${L.map(j=>{const a=emAtraso(j);return`<div class=it style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd);cursor:pointer" onclick="abrirDoisMeses('${j.id}')"><div class=grow>${nmH(j)}<div class=muted>${a.map(m=>nomeMes(m).slice(0,3)).join(', ')} · ${brl(a.length*valorPlano(j))}</div></div>${j.notificado?`<span class="tag yel">Notificado ${fmtData(j.notificado).slice(0,5)}</span>`:'<span class="tag red">Notificar</span>'}</div>`}).join('')}</div>`}
 function abrirDoisMeses(id){const j=getJ(id),a=emAtraso(j);
-  abre(`<h2>${esc(j.nome)}</h2><p style="margin-top:0">${a.length} meses sem pagar: ${a.map(m=>nomeMes(m)).join(', ')} · <b>${brl(a.length*valorPlano(j))}</b></p>
+  abre(`<h2>${esc(nomeD(j))}</h2><p style="margin-top:0">${a.length} meses sem pagar: ${a.map(m=>nomeMes(m)).join(', ')} · <b>${brl(a.length*valorPlano(j))}</b></p>
   ${j.notificado?`<p><span class="tag yel">Notificado em ${fmtData(j.notificado)}</span></p>`:''}
   <div class=gap style="flex-direction:column;align-items:stretch">
    <button class=btn onclick="msgDoisMeses('${id}')">Mandar mensagem de notificação</button>
@@ -450,10 +485,10 @@ function abrirDoisMeses(id){const j=getJ(id),a=emAtraso(j);
    <button class="btn red" onclick="desligar('${id}')">Não regularizou: desligar do grupo</button>
    <button class="btn ghost" onclick="fecha()">Fechar</button></div>`)}
 function msgDoisMeses(id){const j=getJ(id),a=emAtraso(j);
-  compartilhar(`Olá, ${j.nome}! Aqui é da diretoria da ACP ⚽\n\nConsta em aberto a sua mensalidade de ${a.map(m=>nomeMes(m)).join(' e ')}, total de ${brl(a.length*valorPlano(j))}.\n\nPela regra da associação, sócio com 2 meses sem pagar é desligado do grupo. Conseguimos regularizar? Qualquer dúvida, é só falar com a gente.\n\nDiretoria ACP · Deu Baba`);
+  compartilhar(`Olá, ${nomeD(j)}! Aqui é da diretoria da ACP ⚽\n\nConsta em aberto a sua mensalidade de ${a.map(m=>nomeMes(m)).join(' e ')}, total de ${brl(a.length*valorPlano(j))}.\n\nPela regra da associação, sócio com 2 meses sem pagar é desligado do grupo. Conseguimos regularizar? Qualquer dúvida, é só falar com a gente.\n\nDiretoria ACP · Deu Baba`);
   if(!j.notificado){j.notificado=hoje();save();render()}}
 function marcarNotificado(id){getJ(id).notificado=hoje();save();fecha();render();toast('Marcado como notificado')}
-function desligar(id){const j=getJ(id);confirmar(`Desligar <b>${esc(j.nome)}</b> do grupo? Ele fica inativo: sai das cobranças e do sorteio. O histórico continua guardado e dá para reativar no cadastro.`,()=>{j.ativo=false;j.desligadoEm=hoje();ui.sel.delete(id);save();render();toast(j.nome+' desligado')},'Desligar',true)}
+function desligar(id){const j=getJ(id);confirmar(`Desligar ${nmH(j)} do grupo? Ele fica inativo: sai das cobranças e do sorteio. O histórico continua guardado e dá para reativar no cadastro.`,()=>{j.ativo=false;j.desligadoEm=hoje();ui.sel.delete(id);save();render();toast(nomeD(j)+' desligado')},'Desligar',true)}
 
 /* ----- convidados ----- */
 const socios=()=>S.jogadores.filter(j=>!j.convidado);
@@ -461,14 +496,14 @@ function txtAtraso(j,atr){if(j.convidado)return`Diária pendente${restrito()?'':
   return`Em atraso: ${atr.length} ${atr.length>1?'meses':'mês'}${restrito()?'':' · '+brl(atr.length*valorPlano(j))}`}
 function registrarDiaria(j,pago,data){const b=babaAtual();if(b){b.conv=b.conv||{};b.conv[j.id]={nome:j.nome,pago}}
   if(restrito())return;const v=+S.config.valorConvidado;
-  if(pago)S.lanc.push({id:uid(),tipo:'e',cat:'Convidado',desc:`Convidado — ${j.nome} (${fmtData(data).slice(0,5)})`,valor:v,data,jogId:j.id});
+  if(pago)S.lanc.push({id:uid(),tipo:'e',cat:'Convidado',desc:`Convidado — ${nomeD(j)} (${fmtData(data).slice(0,5)})`,valor:v,data,jogId:j.id});
   else S.pendConv.push({id:uid(),jogId:j.id,data,valor:v})}
 function abrirConvidado(ctx){ui.cv={ctx,id:null,pago:true,gol:false};modalConv()}
 function modalConv(){const C=ui.cv,v=+S.config.valorConvidado;const A=S.atual;
   const ja=new Set(C.ctx==='chegou'?A.presentes:[...ui.sel,...ui.golOrdem]);
   const ant=S.jogadores.filter(j=>j.convidado&&!ja.has(j.id)).sort(byNome);const sel=C.id&&getJ(C.id);const pend=sel?emAtraso(sel):[];
   abre(`<h2>Convidado</h2><p class=muted style="margin-top:0">Convidado paga ${brl(v)} por baba.</p>
-  ${ant.length?`<div class=muted>Já veio antes</div><div class=chips>${ant.map(j=>chip(j.nome,C.id===j.id,`ui.cv.id='${j.id}';ui.cv.gol=getJ('${j.id}').pos==='goleiro';modalConv()`)).join('')}</div>`:''}
+  ${ant.length?`<div class=muted>Já veio antes</div><div class=chips>${ant.map(j=>chip(nomeD(j),C.id===j.id,`ui.cv.id='${j.id}';ui.cv.gol=getJ('${j.id}').pos==='goleiro';modalConv()`)).join('')}</div>`:''}
   ${sel?'':`<label>${ant.length?'Ou novo convidado':'Nome do convidado'}<input id=cvn placeholder="Ex.: Primo do Zé"></label>`}
   <div class=chips>${chip('Linha',!C.gol,`ui.cv.gol=false;modalConv()`)}${chip('Goleiro',C.gol,`ui.cv.gol=true;modalConv()`)}</div>
   ${pend.length?`<div class=warn style="margin-bottom:10px">Tem ${pend.length} diária${pend.length>1?'s':''} pendente${pend.length>1?'s':''} (${pend.map(d=>fmtData(d).slice(0,5)).join(', ')}). Só joga se acertar${restrito()?'.':': ao marcar "Pagou agora", as pendentes também são quitadas'}.${restrito()?`<br><button class="btn sm" style="margin-top:8px" onclick="abrirReceberR('${sel.id}','')">Pagou agora, liberar</button>`:''}</div>`:''}
@@ -484,20 +519,20 @@ function confirmarConv(){const C=ui.cv;let j=C.id&&getJ(C.id);
   const pend=emAtraso(j);
   if(pend.length&&(!C.pago||restrito())){toast('Diária pendente: só joga depois de acertar.');return}
   if(cartoesAbertos(j).length){toast(msgBloq(j));return}
-  if(pend.length&&C.pago){const ps=S.pendConv.filter(p=>p.jogId===j.id&&p.data<hoje());ps.forEach(p=>S.lanc.push({id:uid(),tipo:'e',cat:'Convidado',desc:`Convidado — ${j.nome} (${fmtData(p.data).slice(0,5)})`,valor:p.valor,data:hoje(),jogId:j.id}));S.pendConv=S.pendConv.filter(p=>!ps.includes(p))}
+  if(pend.length&&C.pago){const ps=S.pendConv.filter(p=>p.jogId===j.id&&p.data<hoje());ps.forEach(p=>S.lanc.push({id:uid(),tipo:'e',cat:'Convidado',desc:`Convidado — ${nomeD(j)} (${fmtData(p.data).slice(0,5)})`,valor:p.valor,data:hoje(),jogId:j.id}));S.pendConv=S.pendConv.filter(p=>!ps.includes(p))}
   if(C.ctx==='chegou'){registrarDiaria(j,C.pago,(babaAtual()||{}).data||hoje());save();chegou(j.id);return}
   ui.conv=ui.conv||{};ui.conv[j.id]=C.pago;if(j.pos==='goleiro'){if(!ui.golOrdem.includes(j.id))ui.golOrdem.push(j.id)}else ui.sel.add(j.id);
-  save();fecha();render();toast(`${j.nome} entrou como convidado`)}
+  save();fecha();render();toast(`${nomeD(j)} entrou como convidado`)}
 function btnReceber(j,ctx){if(S.modoBaba)return'';const fn=j.convidado?(restrito()?`abrirReceberR('${j.id}','${ctx}')`:`abrirReceberConv('${j.id}')`):(restrito()?`abrirReceberR('${j.id}','${ctx}')`:`abrirReceber('${j.id}',null,'${ctx}')`);
   return`<button class="btn sm" onclick="event.stopPropagation();${fn}">${restrito()?'Pagou agora':'Receber'}</button>`}
 function abrirReceberR(id,ctx){const j=getJ(id),c=S.config;ui.recR={id,ctx};
   if(j.convidado){const v=+c.valorConvidado||10;
-    abre(`<h2>Liberar ${esc(j.nome)}</h2><p>Convidado com diária pendente. Receba <b style="color:var(--neon)">${brl(v)}</b> (ou o que ele devia) para liberar.</p>
+    abre(`<h2>Liberar ${esc(nomeD(j))}</h2><p>Convidado com diária pendente. Receba <b style="color:var(--neon)">${brl(v)}</b> (ou o que ele devia) para liberar.</p>
     <label>Valor recebido (R$)<input id=rrv type=number inputmode=decimal step="0.01" value="${v}"></label>${campoQuem()}
     <div class=gap><button class=btn onclick="confirmarReceberR()">Recebi, liberar</button><button class="btn ghost" onclick="fecha()">Cancelar</button></div>`);return}
   const cur=mesAtual();let ms=[],m=j.pagoAte?addMes(j.pagoAte,1):cur,g=0;while(m<=addMes(cur,1)&&g++<36){ms.push(m);m=addMes(m,1)}
   const val=j.plano==='ambos'?+c.valorDois:+c.valorUm;
-  abre(`<h2>Liberar ${esc(j.nome)}</h2><p class=muted style="margin-top:0">${DIAS[j.plano]}${val?' · '+brl(val)+'/mês':''}. Marque os meses que ele pagou agora.</p>
+  abre(`<h2>Liberar ${esc(nomeD(j))}</h2><p class=muted style="margin-top:0">${DIAS[j.plano]}${val?' · '+brl(val)+'/mês':''}. Marque os meses que ele pagou agora.</p>
   <div id=rrMeses>${ms.map(x=>`<label class=ck><input type=checkbox value="${x}" ${vencido(x)?'checked':''} onchange="rrTotal()"><span class=grow>${nomeMes(x)}</span>${vencido(x)?'<span class="tag red">atrasado</span>':x>cur?'<span class="tag gray">adiantado</span>':''}</label>`).join('')}</div>
   <label style="margin-top:10px">Valor por mês (R$)<input id=rrv type=number inputmode=decimal step="0.01" value="${val||''}" oninput="rrTotal()"></label>
   <div class=row style="margin:0 0 12px"><span class=grow>Total recebido</span><b id=rrTot style="font-size:18px"></b></div>${campoQuem()}
@@ -512,25 +547,25 @@ function campoQuem(){const ds=S.jogadores.filter(j=>j.diretor&&j.ativo).sort(byN
 function rrTotal(){const e=document.getElementById('rrTot');if(!e)return;const n=document.querySelectorAll('#rrMeses input:checked').length;e.textContent=brl(n*(parseFloat(document.getElementById('rrv').value)||0))}
 function confirmarReceberR(){const{id,ctx}=ui.recR,j=getJ(id);const quem=document.getElementById('rrq').value.trim();if(!quem){toast('Informe quem recebeu');return}
   S.config.meuNome=quem;const v=parseFloat(document.getElementById('rrv').value)||0;
-  if(j.convidado){S.recebidos.push({id:uid(),tipo:'convidado',jogId:id,nome:j.nome,valor:v,data:hoje(),quem});j.devendo=false}
+  if(j.convidado){S.recebidos.push({id:uid(),tipo:'convidado',jogId:id,nome:nomeD(j),valor:v,data:hoje(),quem});j.devendo=false}
   else{const chk=[...document.querySelectorAll('#rrMeses input:checked')].map(i=>i.value);if(!chk.length){toast('Marque pelo menos um mês');return}
     let m=j.pagoAte?addMes(j.pagoAte,1):chk[0],last=null;while(chk.includes(m)){last=m;m=addMes(m,1)}
     if(!last){toast('Marque a partir do primeiro mês em aberto');return}
-    S.recebidos.push({id:uid(),tipo:'mensalidade',jogId:id,nome:j.nome,meses:chk,valor:v,data:hoje(),quem,prev:j.pagoAte||null});j.pagoAte=last}
-  save();fecha();toast(`${j.nome} liberado`);
+    S.recebidos.push({id:uid(),tipo:'mensalidade',jogId:id,nome:nomeD(j),meses:chk,valor:v,data:hoje(),quem,prev:j.pagoAte||null});j.pagoAte=last}
+  save();fecha();toast(`${nomeD(j)} liberado`);
   if(ctx==='chegou'&&S.atual){chegou(id);return}
   if(ctx==='presenca'&&!emAtraso(j).length){if(j.pos==='goleiro'){if(!ui.golOrdem.includes(id))ui.golOrdem.push(id)}else ui.sel.add(id)}
   render()}
 function abrirReceberConv(id){const j=getJ(id);const ps=S.pendConv.filter(p=>p.jogId===id);if(!ps.length)return;
-  confirmar(`Receber ${brl(ps.reduce((t,p)=>t+ +p.valor,0))} de <b>${esc(j.nome)}</b> (diária${ps.length>1?'s':''} de ${ps.map(p=>fmtData(p.data).slice(0,5)).join(', ')})?`,()=>{
-    ps.forEach(p=>S.lanc.push({id:uid(),tipo:'e',cat:'Convidado',desc:`Convidado — ${j.nome} (${fmtData(p.data).slice(0,5)})`,valor:p.valor,data:hoje(),jogId:id}));S.pendConv=S.pendConv.filter(p=>!ps.includes(p));save();render();toast('Diária recebida')},'Receber')}
+  confirmar(`Receber ${brl(ps.reduce((t,p)=>t+ +p.valor,0))} de ${nmH(j)} (diária${ps.length>1?'s':''} de ${ps.map(p=>fmtData(p.data).slice(0,5)).join(', ')})?`,()=>{
+    ps.forEach(p=>S.lanc.push({id:uid(),tipo:'e',cat:'Convidado',desc:`Convidado — ${nomeD(j)} (${fmtData(p.data).slice(0,5)})`,valor:p.valor,data:hoje(),jogId:id}));S.pendConv=S.pendConv.filter(p=>!ps.includes(p));save();render();toast('Diária recebida')},'Receber')}
 function itemPres(j,dia){const atr=emAtraso(j),bloq=bloqueado(j),gk=j.pos==='goleiro';
   const sel=gk?ui.golOrdem.includes(j.id):ui.sel.has(j.id);const fora=dia&&j.plano!=='ambos'&&j.plano!==dia;
-  return`<div class="pres ${sel?'on':''} ${bloq?'bloq':''}" data-n="${esc(norm(j.nome))}" onclick="togPres('${j.id}')">
+  return`<div class="pres ${sel?'on':''} ${bloq?'bloq':''}" data-n="${nk(j)}" onclick="togPres('${j.id}')">
   <div class=chk>${sel?(gk?ui.golOrdem.indexOf(j.id)+1:'✓'):(bloq?'🔒':'')}</div>
-  <div class=grow><b>${esc(j.nome)}</b>${!gk&&j.posicao?` <span class=muted>· ${esc(j.posicao)}</span>`:''}${bloq||fora||j.isento||j.convidado?`<div class=sub>${j.convidado?`<span class="tag gray">Convidado</span>${ui.conv&&ui.conv[j.id]===false?'<span class="tag yel">Paga depois</span>':ui.conv&&ui.conv[j.id]?`<span class="tag grn">Pagou ${brl(S.config.valorConvidado)}</span>`:''}`:''}${atr.length?`<span class="tag red">${txtAtraso(j,atr)}</span>`:''}${tagsCartao(j)}${fora&&!j.convidado?`<span class="tag yel">Plano: ${DIAS[j.plano].toLowerCase()}</span>`:''}${j.isento?'<span class="tag gray">Isento</span>':''}</div>`:''}</div>
+  <div class=grow>${nmH(j)}${!gk&&j.posicao?` <span class=muted>· ${esc(j.posicao)}</span>`:''}${bloq||fora||j.isento||j.convidado?`<div class=sub>${j.convidado?`<span class="tag gray">Convidado</span>${ui.conv&&ui.conv[j.id]===false?'<span class="tag yel">Paga depois</span>':ui.conv&&ui.conv[j.id]?`<span class="tag grn">Pagou ${brl(S.config.valorConvidado)}</span>`:''}`:''}${atr.length?`<span class="tag red">${txtAtraso(j,atr)}</span>`:''}${tagsCartao(j)}${fora&&!j.convidado?`<span class="tag yel">Plano: ${DIAS[j.plano].toLowerCase()}</span>`:''}${j.isento?'<span class="tag gray">Isento</span>':''}</div>`:''}</div>
   ${bloq?btnBloq(j,'presenca'):''}</div>`}
-function togPres(id){const j=getJ(id);if(j.convidado&&(ui.sel.has(id)||ui.golOrdem.includes(id))){ui.sel.delete(id);ui.golOrdem=ui.golOrdem.filter(x=>x!==id);if(ui.conv)delete ui.conv[id];render();toast(j.nome+' saiu da lista');return}
+function togPres(id){const j=getJ(id);if(j.convidado&&(ui.sel.has(id)||ui.golOrdem.includes(id))){ui.sel.delete(id);ui.golOrdem=ui.golOrdem.filter(x=>x!==id);if(ui.conv)delete ui.conv[id];render();toast(nomeD(j)+' saiu da lista');return}
   if(bloqueado(j)){toast(msgBloq(j));return}
   if(j.pos==='goleiro'){const i=ui.golOrdem.indexOf(id);i>=0?ui.golOrdem.splice(i,1):ui.golOrdem.push(id)}else ui.sel.has(id)?ui.sel.delete(id):ui.sel.add(id);render()}
 function rBaba(){
@@ -545,9 +580,11 @@ function rBaba(){
   let h=(S.modoBaba?'':cardAluguel()+cardDoisMeses())+aniv+`<div class=card><div class=row><div class=grow><h2 style="margin:0">Novo baba</h2><div class=muted>${dia?(dia==='ter'?'Terça':'Sábado'):'Atenção: não é terça nem sábado'}${nAtr?` · <span style="color:var(--r)">${nAtr} bloqueado${nAtr>1?'s':''}</span>`:''}</div></div><input type=date style="width:auto" value="${ui.dataBaba}" onchange="ui.dataBaba=this.value||hoje();render()"></div></div>`;
   h+=`<input placeholder="🔎 Buscar jogador..." value="${esc(ui.busca)}" oninput="ui.busca=this.value;filtrar(this.value)" style="margin-bottom:10px">`;
   h+=`<div class=row style="margin:4px 2px 8px"><h3 class=grow style="margin:0">Jogadores de linha <span class=muted>(${ui.sel.size} marcados)</span></h3>${ui.sel.size?`<button class="btn ghost sm" onclick="ui.sel.clear();render()">Limpar</button>`:''}</div>`;
-  h+=L.map(j=>itemPres(j,dia)).join('')||'<p class=muted>Nenhum jogador de linha cadastrado.</p>';
+  {const doDia=j=>!dia||j.plano==='ambos'||j.plano===dia;const L1=L.filter(doDia),L2=L.filter(j=>!doDia(j));
+   h+=L1.map(j=>itemPres(j,dia)).join('')||(L2.length?'':'<p class=muted>Nenhum jogador de linha cadastrado.</p>');
+   if(L2.length)h+=`<h3 style="margin:16px 2px 2px">Jogadores ${dia==='sab'?'da terça':'do sábado'} <span class=muted>(${L2.length})</span></h3><p class=muted style="margin:0 2px 8px">São de outro dia, mas podem jogar hoje: é só marcar.</p><div style="opacity:.8">`+L2.map(j=>itemPres(j,dia)).join('')+'</div>'}
   h+=`<h3 style="margin:16px 2px 2px">Goleiros <span class=muted>(${ui.golOrdem.length})</span></h3><p class=muted style="margin:0 2px 8px">Toque na ordem de chegada: o 1º vai para o Time 1, o 2º para o Time 2…</p>`;
-  h+=G.map(j=>itemPres(j,dia)).join('')||'<p class=muted>Nenhum goleiro cadastrado.</p>';
+  h+=G.slice().sort((a,b)=>((!dia||b.plano==='ambos'||b.plano===dia)-(!dia||a.plano==='ambos'||a.plano===dia))||byNome(a,b)).map(j=>itemPres(j,dia)).join('')||'<p class=muted>Nenhum goleiro cadastrado.</p>';
   h+=`<div class=row style="margin:16px 2px 8px"><h3 class=grow style="margin:0">Convidados <span class=muted>(${cv.length})</span></h3><button class="btn sec sm" onclick="abrirConvidado('presenca')">+ Convidado</button></div>`;
   h+=cv.map(j=>itemPres(j,dia)).join('')||`<p class=muted style="margin:0 2px">Convidado paga ${brl(S.config.valorConvidado)} por baba. Toque num convidado marcado para tirar da lista.</p>`;
   ui.porTime=linhaDoDia(ui.dataBaba);const diaCfg=diaDe(ui.dataBaba)==='sab'?'sábado':'terça';
@@ -576,7 +613,7 @@ function teamHTML(t,q,prox){const k=S.atual.porTime,f=k-t.jog.length;
   ${S.config.mostrarMedias&&!restrito()&&ms.length?`<div class=avg>Média ${avg.toFixed(1)}</div>`:''}</div>`}
 function rJogo(){const A=S.atual,b=babaAtual()||{data:hoje()};
   let h=`<div class=card><div class=row><div class=grow><h2 style="margin:0">Baba de ${fmtData(b.data)}</h2><div class=muted>${A.presentes.length} presentes · ${A.log.length} partida${A.log.length!==1?'s':''} · ${A.porTime} na linha</div></div><div class=gap style="flex-direction:column;gap:6px"><button class="btn ghost sm" onclick="compartilharTimes()">Enviar times</button>${S.modoBaba?'':`<button class="btn sec sm" onclick="ativarModoBaba()">🔒 Modo baba</button>`}</div></div></div>`;
-  {const hj=aniversariantes(0).filter(x=>A.presentes.includes(x.j.id));if(hj.length)h+=`<div class=card style="border-color:var(--neon);padding:10px 14px">🎂 Hoje é aniversário de <b>${hj.map(x=>esc(x.j.nome)).join(' e ')}</b>! <a href="#" onclick="parabens();return false" style="color:var(--neon)">Mandar parabéns</a></div>`}
+  {const hj=aniversariantes(0).filter(x=>A.presentes.includes(x.j.id));if(hj.length)h+=`<div class=card style="border-color:var(--neon);padding:10px 14px">🎂 Hoje é aniversário de <b>${hj.map(x=>esc(nomeD(x.j))).join(' e ')}</b>! <a href="#" onclick="parabens();return false" style="color:var(--neon)">Mandar parabéns</a></div>`}
   if(A.quadra.length===2){const[t1,t2]=A.quadra;
     if(A.jogo&&(A.jogo.ta!==t1.num||A.jogo.tb!==t2.num))A.jogo=null;
     const J=A.jogo;
@@ -608,11 +645,11 @@ function opJog(id){const A=S.atual,j=getJ(id),gk=j&&j.pos==='goleiro',res=(A.res
   else if(gk)b=`<button class="btn red" onclick="removerDoBaba('${id}')">Saiu ou machucou (entra o próximo goleiro)</button>`;
   else{b=`<button class="btn red block" onclick="sairComVez('${id}')">Saiu ou machucou (entra o jogador da vez)</button>`;
     if(R.length)b+=`<p style="margin:14px 0 6px"><b>Ou deu a vaga para um reserva:</b></p>`+R.map(r=>`<button class="btn sec" style="margin:0 6px 6px 0" onclick="darVaga('${id}','${r}')">${esc(nomeJ(r))}</button>`).join('')}
-  if(!res)b+=`<div class=gap style="margin-top:10px;width:100%"><button class="btn sec" style="flex:1" onclick="abrirCartao('${id}','amarelo')">🟨 Amarelo</button><button class="btn sec" style="flex:1" onclick="abrirCartao('${id}','vermelho')">🟥 Vermelho</button></div>`;
+  if(!res)b+=`<div class=gap style="margin-top:10px;width:100%"><button class="btn sec" style="flex:1" onclick="abrirCartao('${id}','amarelo')">🟨 Amarelo</button><button class="btn sec" style="flex:1" onclick="abrirCartao('${id}','vermelho')">🟥 Vermelho</button><button class="btn sec" style="flex:1" onclick="abrirCartao('${id}','susp')">⛔ Suspensão</button></div>`;
   abre(`<h2>${esc(nomeJ(id))}</h2><p class=muted>${res?'Reserva (esperando vaga)':gk?'Goleiro':'Jogador de linha'}${j&&!restrito()?' · média '+media(j).toFixed(1):''}</p>
   <div class=gap>${b}</div><button class="btn ghost block" style="margin-top:10px" onclick="fecha()">Cancelar</button><p class=muted style="margin-top:12px">A presença dele continua registrada neste baba.</p>`)}
 function abrirChegou(manter){const A=S.atual;if(!manter)ui.passouTol=atrasadoAgora();const fora=S.jogadores.filter(j=>j.ativo&&!j.convidado&&!isOrg(j)&&!A.presentes.includes(j.id)).sort(byNome);
-  const it=j=>{const atr=emAtraso(j),bl=bloqueado(j);return`<div class="pres ${bl?'bloq':''}" onclick="chegou('${j.id}')"><div class=chk>${bl?'🔒':'+'}</div><div class=grow><b>${esc(j.nome)}</b>${bl?`<div class=sub>${atr.length?`<span class="tag red">${txtAtraso(j,atr)}</span>`:''}${tagsCartao(j)}</div>`:''}</div>${bl?btnBloq(j,'chegou'):''}</div>`};
+  const it=j=>{const atr=emAtraso(j),bl=bloqueado(j);return`<div class="pres ${bl?'bloq':''}" onclick="chegou('${j.id}')"><div class=chk>${bl?'🔒':'+'}</div><div class=grow>${nmH(j)}${bl?`<div class=sub>${atr.length?`<span class="tag red">${txtAtraso(j,atr)}</span>`:''}${tagsCartao(j)}</div>`:''}</div>${bl?btnBloq(j,'chegou'):''}</div>`};
   const L=fora.filter(j=>j.pos!=='goleiro'),G=fora.filter(j=>j.pos==='goleiro');
   const tol=S.config.tolerancia;
   abre(`<h2>Quem chegou?</h2>
@@ -638,7 +675,7 @@ function abrirReceber(id,mesFoco,ctx){const j=getJ(id),cur=mesAtual();const ate=
   if(!cobravel(j)){toast(j.isento?'Jogador isento':'Jogador inativo');return}
   let pre=ms.filter(m=>vencido(m)||m===mesFoco);if(!pre.length&&ms.includes(cur))pre=[cur];if(!pre.length&&ms.length)pre=[ms[0]];
   ui.rec={id,ctx};
-  abre(`<h2>Receber mensalidade</h2><p style="margin-top:0"><b>${esc(j.nome)}</b><br><span class=muted>${DIAS[j.plano]} · ${brl(valorPlano(j))}/mês</span></p>
+  abre(`<h2>Receber mensalidade</h2><p style="margin-top:0">${nmH(j)}<br><span class=muted>${DIAS[j.plano]} · ${brl(valorPlano(j))}/mês</span></p>
   <div id=recMeses>${ms.map(m=>`<label class=ck><input type=checkbox value="${m}" ${pre.includes(m)?'checked':''} onchange="recTotal()"><span class=grow>${nomeMes(m)}</span>${vencido(m)?'<span class="tag red">atrasado</span>':m>cur?'<span class="tag gray">adiantado</span>':''}</label>`).join('')}</div>
   <div class=row style="margin-top:10px"><label class=grow>Valor por mês<input id=recValor type=number inputmode=decimal step="0.01" value="${valorPlano(j)}" oninput="recTotal()"></label><label class=grow>Data do pagamento<input id=recData type=date value="${hoje()}"></label></div>
   <div class=row style="margin:2px 0 10px"><span class=grow>Total</span><b id=recTot style="font-size:18px"></b></div>
@@ -650,9 +687,9 @@ function confirmarReceber(){const{id,ctx}=ui.rec,j=getJ(id);const ms=[...documen
   const v=parseFloat(document.getElementById('recValor').value)||0,d=document.getElementById('recData').value||hoje();
   if(j.notificado)delete j.notificado;
   const cred=document.getElementById('recCred')&&document.getElementById('recCred').checked;
-  ms.forEach(m=>S.lanc.push(cred?{id:uid(),tipo:'t',cat:'Mensalidade',de:'Amistoso',para:'Associação',desc:`Mensalidade ${nomeMes(m)} — ${j.nome} (crédito do amistoso)`,valor:v,data:d,jogId:j.id,mes:m}
-    :{id:uid(),tipo:'e',cat:'Mensalidade',caixa:'Associação',desc:`Mensalidade ${nomeMes(m)} — ${j.nome}`,valor:v,data:d,jogId:j.id,mes:m}));
-  save();fecha();toast(`${brl(v*ms.length)} recebido de ${j.nome}`);
+  ms.forEach(m=>S.lanc.push(cred?{id:uid(),tipo:'t',cat:'Mensalidade',de:'Amistoso',para:'Associação',desc:`Mensalidade ${nomeMes(m)} — ${nomeD(j)} (crédito do amistoso)`,valor:v,data:d,jogId:j.id,mes:m}
+    :{id:uid(),tipo:'e',cat:'Mensalidade',caixa:'Associação',desc:`Mensalidade ${nomeMes(m)} — ${nomeD(j)}`,valor:v,data:d,jogId:j.id,mes:m}));
+  save();fecha();toast(`${brl(v*ms.length)} recebido de ${nomeD(j)}`);
   if(ctx==='presenca'&&!emAtraso(j).length){if(j.pos==='goleiro'){if(!ui.golOrdem.includes(id))ui.golOrdem.push(id)}else ui.sel.add(id)}
   if(ctx==='chegou'&&S.atual&&!emAtraso(j).length){chegou(id);return}
   render()}
@@ -664,7 +701,7 @@ function rJog(){if(ui.jogView==='export')return rExport();const f=ui.filtroJog;l
   let h=`<div class=row style="margin-bottom:10px"><div class=grow><h2 style="margin:0">Jogadores</h2><div class=muted>${nA} ativos</div></div><div class=gap style="flex-direction:column;gap:6px;align-items:stretch"><button class=btn onclick="abrirJog()">+ Novo</button><button class="btn sec sm" onclick="abrirExport()">📄 Exportar</button></div></div>`;
   h+=`<input placeholder="🔎 Buscar..." value="${esc(ui.buscaJ)}" oninput="ui.buscaJ=this.value;filtrar(this.value)" style="margin-bottom:10px">`;
   h+=`<div class=seg style="margin-bottom:10px">${[['todos','Todos'],['linha','Linha'],['goleiro','Goleiros'],['org','Organização'],['convidados','Convidados'],['inativos','Inativos']].map(([k,l])=>`<button class="${f===k?'on':''}" onclick="ui.filtroJog='${k}';render()">${l}</button>`).join('')}</div>`;
-  h+=`<div class="card list" style="padding:4px 12px">${js.map(j=>{const atr=emAtraso(j);return`<div class=it data-n="${esc(norm(j.nome))}" onclick="abrirFicha('${j.id}')"><div class=grow><b>${esc(j.nome)}</b>${j.time?` <span class=muted style="font-size:12px">❤️ ${esc(j.time)}</span>`:''}<div class=sub>${j.diretor?'<span class="tag grn">Diretor</span>':''}${j.convidado?'<span class="tag gray">Convidado</span>':''}${j.pos==='goleiro'?'<span class="tag yel">Goleiro</span>':j.posicao?`<span class="tag grn">${esc(j.posicao)}</span>`:''}${j.convidado?'':`<span class="tag gray">${DIAS[j.plano]}</span>`}${j.isento?'<span class="tag gray">Isento</span>':''}${idade(j.nasc)!=null?`<span class="tag gray">${idade(j.nasc)} anos</span>`:''}${atr.length?`<span class="tag red">${atr.length} em atraso</span>`:''}</div></div><div class=badge>${media(j).toFixed(1)}</div></div>`}).join('')||'<p class=muted>Nenhum jogador aqui.</p>'}</div>`;
+  h+=`<div class="card list" style="padding:4px 12px">${js.map(j=>{const atr=emAtraso(j);return`<div class=it data-n="${nk(j)}" onclick="abrirFicha('${j.id}')"><div class=grow>${nmH(j)}${j.time?` <span class=muted style="font-size:12px">❤️ ${esc(j.time)}</span>`:''}<div class=sub>${j.diretor?'<span class="tag grn">Diretor</span>':''}${j.convidado?'<span class="tag gray">Convidado</span>':''}${j.pos==='goleiro'?'<span class="tag yel">Goleiro</span>':j.posicao?`<span class="tag grn">${esc(j.posicao)}</span>`:''}${j.convidado?'':`<span class="tag gray">${DIAS[j.plano]}</span>`}${j.isento?'<span class="tag gray">Isento</span>':''}${idade(j.nasc)!=null?`<span class="tag gray">${idade(j.nasc)} anos</span>`:''}${atr.length?`<span class="tag red">${atr.length} em atraso</span>`:''}</div></div><div class=badge>${media(j).toFixed(1)}</div></div>`}).join('')||'<p class=muted>Nenhum jogador aqui.</p>'}</div>`;
   if(js.length)h+=`<p class=muted style="text-align:center">O número à direita é o nível (média da avaliação da diretoria). Toque no jogador para ver a ficha.</p>`;
   return h}
 /* ----- imagens (foto e logo) ----- */
@@ -691,7 +728,7 @@ function rExport(){const E=ui.exp;const js=S.jogadores.filter(j=>j.ativo).sort((
   <div class=chips>${[['ter','Baba de terça'],['sab','Baba de sábado'],['todos','Todos os sócios']].map(([k,l])=>chip(l,E.baba===k,`ui.exp.baba='${k}';ui.exp.sel=padraoExp('${k}');render()`)).join('')}</div>
   <div class=row><b class=grow>${E.sel.size} selecionado${E.sel.size!==1?'s':''}</b><button class="btn ghost sm" onclick="ui.exp.sel=new Set();render()">Desmarcar todos</button></div></div>
   <input placeholder="🔎 Buscar para incluir ou tirar..." value="${esc(E.busca)}" oninput="ui.exp.busca=this.value;filtrar(this.value)" style="margin-bottom:10px">`;
-  h+=js.map(j=>{const on=E.sel.has(j.id);return`<div class="pres ${on?'on':''}" data-n="${esc(norm(j.nome))}" onclick="togExp('${j.id}')"><div class=chk>${on?'✓':''}</div><div class=grow><b>${esc(j.nome)}</b><div class=sub>${isOrg(j)?'<span class="tag gray">Organização</span>':j.convidado?'<span class="tag gray">Convidado</span>':`<span class="tag gray">${DIAS[j.plano]}</span>`}${j.foto?'':'<span class="tag yel">sem foto</span>'}</div></div></div>`}).join('');
+  h+=js.map(j=>{const on=E.sel.has(j.id);return`<div class="pres ${on?'on':''}" data-n="${nk(j)}" onclick="togExp('${j.id}')"><div class=chk>${on?'✓':''}</div><div class=grow>${nmH(j)}<div class=sub>${isOrg(j)?'<span class="tag gray">Organização</span>':j.convidado?'<span class="tag gray">Convidado</span>':`<span class="tag gray">${DIAS[j.plano]}</span>`}${j.foto?'':'<span class="tag yel">sem foto</span>'}</div></div></div>`}).join('');
   h+=`<div style="height:110px"></div><div class=foot><div class=in><button class="btn block" onclick="gerarPDF()" ${E.sel.size?'':'disabled'}>Gerar PDF (${E.sel.size} página${E.sel.size!==1?'s':''})</button></div></div>`;
   return h}
 function togExp(id){const S2=ui.exp.sel;S2.has(id)?S2.delete(id):S2.add(id);const y=window.scrollY;render();window.scrollTo(0,y);if(ui.exp.busca)filtrar(ui.exp.busca)}
@@ -702,7 +739,7 @@ function fichaHTML(j,i,tot){const C=S.config.corAssoc||'#1f5f3a',st=statsJog(j.i
   return`<section class=ficha style="--c:${C}">
   <header>${S.config.logo?`<img class=flogo src="${S.config.logo}">`:''}<div class=ftit><div class=fa>ASSOCIAÇÃO DOS 50 ANOS DE PETROLÂNDIA</div><div class=fb>FICHA DO JOGADOR</div></div><div class=fnum>${String(i+1).padStart(2,'0')}<small>/${String(tot).padStart(2,'0')}</small></div></header>
   <div class=ftop><div class=ffoto>${j.foto?`<img src="${j.foto}">`:'<span>FOTO<br>3x4</span>'}</div>
-   <div class=fid><div class=fnome>${esc(j.nome)}</div><div class=ftags><span>${esc(pos)}</span>${j.convidado?'<span>Convidado</span>':`<span>Baba: ${DIAS[j.plano].replace('Só ','')}</span>`}${j.diretor?'<span>Diretor</span>':''}</div>
+   <div class=fid><div class=fnome>${esc(nomeD(j))}</div><div class=ftags><span>${esc(pos)}</span>${j.convidado?'<span>Convidado</span>':`<span>Baba: ${DIAS[j.plano].replace('Só ','')}</span>`}${j.diretor?'<span>Diretor</span>':''}</div>
    <div class=fnivel><b>${media(j).toFixed(1)}</b><small>NÍVEL</small></div></div></div>
   <h3>Dados</h3><div class=fgrid>${campo('Data de nascimento',j.nasc?fmtData(j.nasc):'')}${campo('Idade',a!=null?a+' anos':'')}${campo('Telefone',j.tel)}${campo('Time do coração',j.time)}${campo('Sócio desde',j.inicio?nomeMes(j.inicio):'')}${campo('Situação',j.ativo?'Ativo':'Inativo')}</div>
   <div class=fmeio><div class=fradar><h3>Avaliação técnica</h3>${radarSVG(j.notas,{grid:'#cfcfcf',fill:hexRgba(C,.22),stroke:C,label:'#333',val:C,fs:12})}</div>
@@ -734,18 +771,19 @@ function statsJog(id){let gols=0,ast=0,jg=0,vit=0,def=0;S.babas.forEach(b=>(b.pa
   const ct=S.cartoes.filter(c=>c.jogId===id&&!c.cancelado);return{gols,ast,jg,vit,def,am:ct.filter(c=>c.tipo==='amarelo').length,ve:ct.filter(c=>c.tipo==='vermelho').length}}
 function abrirFicha(id){const j=getJ(id),st=statsJog(id),a=idade(j.nasc);
   const box=(l,v)=>`<div class=stat style="padding:8px 6px;text-align:center"><small>${l}</small><b style="font-size:24px">${v}</b></div>`;
-  abre(`<div class=row style="align-items:flex-start">${j.foto?`<img src="${j.foto}" style="width:64px;height:85px;object-fit:cover;border-radius:10px;border:1px solid #333;flex:none">`:''}<div class=grow><h2 style="margin:0;font-size:32px">${esc(j.nome)}</h2>
+  abre(`<div class=row style="align-items:flex-start">${j.foto?`<img src="${j.foto}" style="width:64px;height:85px;object-fit:cover;border-radius:10px;border:1px solid #333;flex:none">`:''}<div class=grow><h2 style="margin:0;font-size:32px">${esc(nomeD(j))}</h2>${j.apelido&&j.nome?`<div class=muted>${esc(j.nome)}</div>`:''}
    <div class=sub style="margin-top:6px">${j.pos==='goleiro'?'<span class="tag yel">Goleiro</span>':j.posicao?`<span class="tag grn">${esc(j.posicao)}</span>`:''}${j.diretor?'<span class="tag grn">Diretor</span>':''}${j.convidado?'<span class="tag gray">Convidado</span>':`<span class="tag gray">${DIAS[j.plano]}</span>`}${a!=null?`<span class="tag gray">${a} anos</span>`:''}</div>
    ${j.time?`<div class=muted style="margin-top:6px">❤️ ${esc(j.time)}</div>`:''}</div>
    <div style="text-align:center"><div class=badge style="font-size:34px;padding:6px 10px 2px;min-width:64px">${media(j).toFixed(1)}</div><div class=muted style="font-size:11px;margin-top:3px">NÍVEL</div></div></div>
   <div style="margin:10px -6px 4px">${radarSVG(j.notas)}</div>
   <div class=stats style="grid-template-columns:repeat(4,1fr);gap:6px">${box('Jogos',st.jg)}${box('Vitórias',st.vit)}${box('Gols',st.gols)}${box(j.pos==='goleiro'?'Defesas':'Assist.',j.pos==='goleiro'?st.def:st.ast)}</div>
   ${st.am||st.ve?`<p class=muted style="margin:0 0 10px">Cartões: ${st.am?'🟨 '+st.am:''} ${st.ve?'🟥 '+st.ve:''}</p>`:''}
-  <div class=gap>${S.modoBaba?'':`<button class=btn style="flex:1" onclick="abrirJog('${id}')">Editar</button>`}<button class="btn ghost" onclick="fecha()">Fechar</button></div>`)}
+  ${(()=>{const ab=cartoesAbertos(j);return ab.length?`<div class=sub style="margin:0 0 10px">${ab.map(c=>`<span class="tag red" style="cursor:pointer" onclick="abrirCartaoPag('${c.id}','')">${COR[c.tipo]} ${suspRest(c)?txtSusp(suspRest(c)):''}${suspRest(c)&&!c.pago?' · ':''}${!c.pago?'a pagar':''}</span>`).join('')}</div>`:''})()}
+  <div class=gap>${S.modoBaba?'':`<button class=btn style="flex:1" onclick="abrirJog('${id}')">Editar</button>`}<button class="btn sec" onclick="abrirCartao('${id}','amarelo')">🟨 Cartão</button><button class="btn ghost" onclick="fecha()">Fechar</button></div>`)}
 function abrirJog(id){_fotoNova=undefined;const j=id?getJ(id):{nome:'',pos:'linha',posicao:'',plano:'sab',ativo:true,isento:false,inicio:mesAtual(),tel:'',notas:{}};
   const cs=S.config.criterios;const o=(v,l,cur)=>`<option value="${v}" ${cur===v?'selected':''}>${l}</option>`;
   abre(`<h2>${id?'Editar':'Novo'} jogador</h2>
-  <label>Nome ou apelido<input id=jn value="${esc(j.nome)}" placeholder="Ex.: Zé do Bar"></label>
+  <div class=row><label class=grow>Nome<input id=jn value="${esc(j.nome)}" placeholder="Ex.: José da Silva"></label><label class=grow>Apelido<input id=japl value="${esc(j.apelido||'')}" placeholder="Ex.: Zé do Bar"></label></div>
   <div class=row><label class=grow>Posição<select id=jp>${(()=>{const ps=posicoes(),cur=j.posicao!=null?j.posicao:(j.pos==='goleiro'?'Goleiro':'');const extra=cur&&!ps.includes(cur)?[cur]:[];
     return`<option value="" ${cur===''?'selected':''}>Linha (sem posição)</option>`+[...ps,...extra].map(x=>`<option value="${esc(x)}" ${x===cur?'selected':''}>${esc(x)}</option>`).join('')})()}</select></label>
   <label class=grow>Plano<select id=jpl>${o('ter',`Terça (R$${S.config.valorUm})`,j.plano)}${o('sab',`Sábado (R$${S.config.valorUm})`,j.plano)}${o('ambos',`Ter+Sáb (R$${S.config.valorDois})`,j.plano)}</select></label></div>
@@ -768,42 +806,54 @@ function abrirJog(id){_fotoNova=undefined;const j=id?getJ(id):{nome:'',pos:'linh
 function medEd(){const notas={};document.querySelectorAll('#sheet input[type=range]').forEach(r=>notas[r.dataset.c]=+r.value);const nz=document.getElementById('jnasc');const e=document.getElementById('jmed');if(e)e.textContent=mediaDe(notas,nz?nz.value:'').toFixed(1)}
 function salvarJog(id){const v=x=>document.getElementById(x);const nome=v('jn').value.trim();if(!nome){toast('Informe o nome');return}
   const notas={};document.querySelectorAll('#sheet input[type=range]').forEach(r=>notas[r.dataset.c]=+r.value);
-  const posicao=v('jp').value;const d={...(_fotoNova!==undefined?{foto:_fotoNova||''}:{}),time:v('jtime').value.trim(),diretor:v('jdir').checked,convidado:v('jcv').checked,nasc:v('jnasc').value||'',nome,posicao,pos:norm(posicao)==='goleiro'?'goleiro':norm(posicao)==='organizacao'?'org':'linha',plano:v('jpl').value,inicio:/^\d{4}-\d{2}$/.test(v('ji').value)?v('ji').value:mesAtual(),tel:v('jt').value.trim(),isento:v('jis').checked,ativo:v('ja').checked};
+  const posicao=v('jp').value;const d={apelido:v('japl').value.trim(),...(_fotoNova!==undefined?{foto:_fotoNova||''}:{}),time:v('jtime').value.trim(),diretor:v('jdir').checked,convidado:v('jcv').checked,nasc:v('jnasc').value||'',nome,posicao,pos:norm(posicao)==='goleiro'?'goleiro':norm(posicao)==='organizacao'?'org':'linha',plano:v('jpl').value,inicio:/^\d{4}-\d{2}$/.test(v('ji').value)?v('ji').value:mesAtual(),tel:v('jt').value.trim(),isento:v('jis').checked,ativo:v('ja').checked};
   if(id){const j=getJ(id);Object.assign(j,d);j.notas=Object.assign(j.notas||{},notas)}else S.jogadores.push({id:uid(),...d,notas});
   save();fecha();render();toast('Jogador salvo')}
 function excluirJog(id){confirmar('Excluir este jogador? Os pagamentos já lançados continuam no caixa.<br><br><span class=muted>Se ele só parou de vir, prefira desmarcar "Ativo".</span>',()=>{S.jogadores=S.jogadores.filter(j=>j.id!==id);ui.sel.delete(id);save();render()},'Excluir',true)}
 
 /* ===================== aba MENSALIDADES ===================== */
-function abrirAviso(){ui.av=ui.av||{dia:'ter'};modalAviso()}
-function textoAviso(){const A=ui.av,m=ui.mesMens,c=S.config;
-  const L=S.jogadores.filter(j=>j.ativo&&!j.convidado&&(j.plano==='ambos'||j.plano===A.dia)&&cobravel(j)&&pagoLanc(j,m)).sort(byNome);
-  const mes=MESES[+m.slice(5)-1].toUpperCase(),baba=A.dia==='ter'?'TERÇA':'SÁBADO',d=+c.vencimento;
-  return{L,txt:`📣 *PAGANTES DO MÊS DE ${mes} — BABA DE ${baba}*\n\n${L.map(j=>'✅ '+j.nome).join('\n')||'(ninguém ainda)'}\n\n⚠️ *Atenção!* Quem não estiver em dia até o dia ${d} não jogará a partir do próximo baba depois do dia ${d}. Para jogar, os cartões também devem estar quitados, independente da mensalidade estar paga.\n\n_Deu Baba · ACP_`}}
-function modalAviso(){const A=ui.av,{L,txt}=textoAviso();
-  abre(`<h2>📣 Aviso de pagantes</h2><p class=muted style="margin-top:0">${nomeMes(ui.mesMens)} · ${L.length} na lista. Para outro mês, mude o mês na tela de Mensalidades.</p>
-  <div class=chips>${chip('Baba de terça',A.dia==='ter',"ui.av.dia='ter';modalAviso()")}${chip('Baba de sábado',A.dia==='sab',"ui.av.dia='sab';modalAviso()")}</div>
+function abrirAviso(tipo){ui.av=ui.av||{dia:'ter'};ui.av.tipo=tipo||ui.av.tipo||'pag';if(!ui.av.min)ui.av.min=1;modalAviso()}
+const doDiaJ=(j,d)=>d==='todos'||j.plano==='ambos'||j.plano===d;
+const nomeBaba=d=>d==='ter'?'TERÇA':d==='sab'?'SÁBADO':'TERÇA E SÁBADO';
+function textoAviso(){const A=ui.av,m=ui.mesMens,c=S.config,dia=A.tipo==='pag'&&A.dia==='todos'?'ter':A.dia;
+  if(A.tipo==='inad'){const L=S.jogadores.filter(j=>cobravel(j)&&doDiaJ(j,dia)).map(j=>({j,a:emAtraso(j)})).filter(x=>x.a.length>=A.min).sort((x,y)=>y.a.length-x.a.length||byNome(x.j,y.j));
+    const tot=L.reduce((t,x)=>t+x.a.length*valorPlano(x.j),0);
+    return{L,txt:`⚠️ *INADIMPLENTES — BABA DE ${nomeBaba(dia)}*\n_Devendo ${A.min} ${A.min>1?'meses':'mês'} ou mais · posição em ${fmtData(hoje())}_\n\n${L.map(x=>`❌ ${nomeD(x.j)} — ${x.a.length} ${x.a.length>1?'meses':'mês'} (${x.a.map(mm=>MESES[+mm.slice(5)-1].slice(0,3)).join(', ')}) · ${brl(x.a.length*valorPlano(x.j))}`).join('\n')||'(ninguém nessa situação 👏)'}\n\n${L.length?`Total em aberto: *${brl(tot)}*\n\n`:''}Quem não estiver em dia não entra no sorteio. Procure a diretoria para acertar.\n\n_Deu Baba · ACP_`}}
+  if(A.tipo==='cart'){const L=S.cartoes.filter(x=>!x.cancelado&&!x.pago&&x.tipo!=='susp').filter(x=>{const j=getJ(x.jogId);return j&&(j.convidado||doDiaJ(j,dia))}).sort((x,y)=>x.data.localeCompare(y.data));
+    const tot=soma(L);
+    return{L,txt:`🟨🟥 *CARTÕES PENDENTES — BABA DE ${nomeBaba(dia)}*\n_Posição em ${fmtData(hoje())}_\n\n${L.map(x=>`${COR[x.tipo]} ${nomeJ(x.jogId)} — ${x.tipo} de ${fmtData(x.data).slice(0,5)} · ${brl(x.valor)}`).join('\n')||'(nenhum cartão pendente 👏)'}\n\n${L.length?`Total: *${brl(tot)}*\n\n`:''}Cartão em aberto não joga, independente da mensalidade estar paga.\n\n_Deu Baba · ACP_`}}
+  const L=S.jogadores.filter(j=>j.ativo&&!j.convidado&&(j.plano==='ambos'||j.plano===dia)&&cobravel(j)&&pagoLanc(j,m)).sort(byNome);
+  const mes=MESES[+m.slice(5)-1].toUpperCase(),baba=dia==='ter'?'TERÇA':'SÁBADO',d=+c.vencimento;
+  return{L,txt:`📣 *PAGANTES DO MÊS DE ${mes} — BABA DE ${baba}*\n\n${L.map(j=>'✅ '+nomeD(j)).join('\n')||'(ninguém ainda)'}\n\n⚠️ *Atenção!* Quem não estiver em dia até o dia ${d} não jogará a partir do próximo baba depois do dia ${d}. Para jogar, os cartões também devem estar quitados, independente da mensalidade estar paga.\n\n_Deu Baba · ACP_`}}
+function modalAviso(){const A=ui.av;if(A.tipo==='pag'&&A.dia==='todos')A.dia='ter';const{L,txt}=textoAviso();
+  const info=A.tipo==='pag'?`${nomeMes(ui.mesMens)} · ${L.length} na lista. Para outro mês, mude o mês na tela de Mensalidades.`:A.tipo==='inad'?`${L.length} jogador${L.length!==1?'es':''} devendo ${A.min} ${A.min>1?'meses':'mês'} ou mais (diretores e isentos ficam de fora).`:`${L.length} cartão(ões) sem pagamento.`;
+  abre(`<h2>📣 Listas para enviar</h2>
+  <div class=seg style="margin-bottom:10px">${[['pag','Pagantes'],['inad','Inadimplentes'],['cart','Cartões']].map(([k,l])=>`<button class="${A.tipo===k?'on':''}" onclick="ui.av.tipo='${k}';modalAviso()">${l}</button>`).join('')}</div>
+  <div class=chips>${chip('Terça',A.dia==='ter',"ui.av.dia='ter';modalAviso()")}${chip('Sábado',A.dia==='sab',"ui.av.dia='sab';modalAviso()")}${A.tipo!=='pag'?chip('Os dois',A.dia==='todos',"ui.av.dia='todos';modalAviso()"):''}</div>
+  ${A.tipo==='inad'?`<div class=muted>Devendo pelo menos</div><div class=chips>${[1,2,3,4,6].map(n=>chip(n+(n>1?' meses':' mês'),A.min===n,`ui.av.min=${n};modalAviso()`)).join('')}</div>`:''}
+  <p class=muted style="margin-top:0">${info}</p>
   <div style="background:#0b0b0b;border:1px solid var(--bd);border-radius:12px;padding:12px;white-space:pre-wrap;font-size:14px;max-height:40vh;overflow:auto">${esc(txt)}</div>
-  <div class=gap style="margin-top:12px"><button class=btn style="flex:1" onclick="compartilhar(textoAviso().txt)">Enviar no WhatsApp</button><button class="btn ghost" onclick="fecha()">Fechar</button></div>`)}
+  <div class=gap style="margin-top:12px"><button class=btn style="flex:1" onclick="compartilhar(textoAviso().txt)">Enviar no WhatsApp</button><button class="btn sec" onclick="copiarTxt(textoAviso().txt)">Copiar</button><button class="btn ghost" onclick="fecha()">Fechar</button></div>`)}
 function rMens(){const m=ui.mesMens,f=ui.filtroMens;
   const js=S.jogadores.filter(j=>cobravel(j)&&inicioJ(j)<=m).sort(byNome);
   let esp=0,rec=0,np=0;const rows=js.map(j=>{const l=pagoLanc(j,m);esp+=valorPlano(j);if(l){rec+=+l.valor;np++}return{j,l}});
   const atrJ=S.jogadores.filter(j=>!j.convidado&&emAtraso(j).length);const atrTot=atrJ.reduce((s,j)=>s+emAtraso(j).length*valorPlano(j),0);
-  let h=cardDoisMeses()+mhead(m,'mesMens')+`<button class="btn block" style="margin-bottom:12px" onclick="abrirAviso()">📣 Aviso de pagantes</button>`;
+  let h=cardDoisMeses()+mhead(m,'mesMens')+`<button class="btn block" style="margin-bottom:12px" onclick="abrirAviso()">📣 Listas para enviar (pagantes, inadimplentes, cartões)</button>`;
   h+=`<div class=stats><div class=stat><small>Esperado no mês</small><b>${brl(esp)}</b></div><div class="stat g"><small>Recebido (${np} de ${js.length})</small><b>${brl(rec)}</b></div>
   <div class=stat><small>Falta receber no mês</small><b>${brl(Math.max(0,esp-rec))}</b></div><div class="stat r"><small>Total em atraso (${atrJ.length} jog.)</small><b>${brl(atrTot)}</b></div></div>`;
   h+=`<div class=seg style="margin-bottom:10px">${[['todos','Todos'],['pend','Pendentes'],['pagos','Pagos']].map(([k,l])=>`<button class="${f===k?'on':''}" onclick="ui.filtroMens='${k}';render()">${l}</button>`).join('')}</div>`;
   const vis=rows.filter(r=>f==='todos'||(f==='pagos'?r.l:!r.l));
   h+=`<input placeholder="🔎 Buscar jogador..." value="${esc(ui.buscaM||'')}" oninput="ui.buscaM=this.value;filtrar(this.value)" style="margin-bottom:10px">`;
-  h+=`<div class="card list" style="padding:4px 12px">${vis.map(({j,l})=>`<div class=it data-n="${esc(norm(j.nome))}" onclick="${l?`verPag('${l.id}')`:`abrirReceber('${j.id}','${m}')`}"><div class=grow><b>${esc(j.nome)}</b><div class=muted>${DIAS[j.plano]} · ${brl(valorPlano(j))}</div></div>${l?`<span class="tag grn">Pago ${fmtData(l.data).slice(0,5)}</span>`:vencido(m)?'<span class="tag red">Atrasado</span>':'<span class="tag yel">Em aberto</span>'}</div>`).join('')||'<p class=muted>Ninguém nesta lista.</p>'}</div>`;
+  h+=`<div class="card list" style="padding:4px 12px">${vis.map(({j,l})=>`<div class=it data-n="${nk(j)}" onclick="${l?`verPag('${l.id}')`:`abrirReceber('${j.id}','${m}')`}"><div class=grow>${nmH(j)}<div class=muted>${DIAS[j.plano]} · ${brl(valorPlano(j))}</div></div>${l?`<span class="tag grn">Pago ${fmtData(l.data).slice(0,5)}</span>`:vencido(m)?'<span class="tag red">Atrasado</span>':'<span class="tag yel">Em aberto</span>'}</div>`).join('')||'<p class=muted>Ninguém nesta lista.</p>'}</div>`;
   {const pc={};S.pendConv.forEach(p=>{(pc[p.jogId]=pc[p.jogId]||[]).push(p)});const ks=Object.keys(pc);
    if(ks.length)h+=`<div class="card list" style="padding:4px 12px;margin-top:4px"><h3 style="margin:10px 0 2px">Diárias de convidados pendentes</h3>${ks.map(id=>`<div class=it onclick="abrirReceberConv('${id}')"><div class=grow><b>${esc(nomeJ(id))}</b><div class=muted>${pc[id].map(p=>fmtData(p.data).slice(0,5)).join(', ')}</div></div><span class="tag red">${brl(pc[id].reduce((t,p)=>t+ +p.valor,0))}</span></div>`).join('')}</div>`}
   {const ab=S.cartoes.filter(c=>!c.cancelado&&(!c.pago||suspRest(c)>0)).sort((a,b)=>b.data.localeCompare(a.data));
-   h+=`<div class="card list" style="padding:4px 12px;margin-top:4px"><div class=row style="margin:10px 0 2px"><h3 class=grow style="margin:0">Cartões em aberto</h3><button class="btn sec sm" onclick="escolherCartao()">+ Cartão</button></div>
-   ${ab.map(c=>`<div class=it onclick="abrirCartaoPag('${c.id}','')"><div class=grow><b>${COR[c.tipo]} ${esc(nomeJ(c.jogId))}</b><div class=muted>${fmtData(c.data)}${suspRest(c)?` · suspenso: falta${suspRest(c)>1?'m':''} ${suspRest(c)}`:''}</div></div>${c.pago?'<span class="tag grn">Pago</span>':`<span class="tag red">${brl(c.valor)}</span>`}</div>`).join('')||'<p class=muted>Nenhum cartão em aberto.</p>'}</div>`}
+   h+=`<div class="card list" style="padding:4px 12px;margin-top:4px"><div class=row style="margin:10px 0 2px"><h3 class=grow style="margin:0">Cartões e suspensões</h3><button class="btn sec sm" onclick="escolherCartao()">+ Cartão / suspensão</button></div>
+   ${ab.map(c=>`<div class=it onclick="abrirCartaoPag('${c.id}','')"><div class=grow><b>${COR[c.tipo]} ${esc(nomeJ(c.jogId))}</b><div class=muted>${fmtData(c.data)}${suspRest(c)?` · suspenso: falta${suspRest(c)>1?'m':''} ${suspRest(c)}`:''}</div></div>${c.tipo==='susp'?'<span class="tag red">Suspensão</span>':c.pago?'<span class="tag grn">Pago</span>':`<span class="tag red">${brl(c.valor)}</span>`}</div>`).join('')||'<p class=muted>Nenhum cartão ou suspensão em aberto.</p>'}</div>`}
   h+=`<p class=muted>Vencimento todo dia ${S.config.vencimento}. Depois disso, quem não pagou fica bloqueado no sorteio. Toque no nome para receber.</p>`;
   return h}
 function escolherCartao(){const js=S.jogadores.filter(j=>j.ativo).sort(byNome);
-  abre(`<h2>Aplicar cartão</h2><input placeholder="🔎 Buscar..." oninput="filtrar(this.value)" style="margin-bottom:10px"><div class=chips>${js.map(j=>`<button class=chip data-n="${esc(norm(j.nome))}" onclick="abrirCartao('${j.id}')">${esc(j.nome)}</button>`).join('')}</div><button class="btn ghost block" onclick="fecha()">Cancelar</button>`)}
+  abre(`<h2>Cartão ou suspensão</h2><p class=muted style="margin-top:0">Escolha o jogador. Dá para lançar com a data em que aconteceu.</p><input placeholder="🔎 Buscar..." oninput="filtrar(this.value)" style="margin-bottom:10px"><div class=chips>${js.map(j=>`<button class=chip data-n="${nk(j)}" onclick="abrirCartao('${j.id}')">${esc(nomeD(j))}</button>`).join('')}</div><button class="btn ghost block" onclick="fecha()">Cancelar</button>`)}
 function verPag(lid){const l=S.lanc.find(x=>x.id===lid);abre(`<h2>Pagamento</h2><p>${esc(l.desc)}<br><b>${brl(l.valor)}</b> · pago em ${fmtData(l.data)}</p><div class=gap><button class="btn red" onclick="estornar('${lid}')">Estornar (apagar)</button><button class="btn ghost" onclick="fecha()">Fechar</button></div>`)}
 function estornar(lid){confirmar('Apagar este pagamento? Ele sai do caixa e o mês volta a ficar em aberto.',()=>{S.lanc=S.lanc.filter(x=>x.id!==lid);save();render();toast('Pagamento estornado')},'Apagar',true)}
 
@@ -826,9 +876,9 @@ function rEvento(){const ev=S.eventos.find(e=>e.id===ui.evento);if(!ev){ui.event
   ${meta?`<div class=bar style="margin-top:10px;height:8px"><i style="width:${Math.min(100,r.arr/meta*100)}%"></i></div><div class=muted style="margin-top:5px">Meta ${brl(meta)} (${r.part} pessoas) · falta ${brl(Math.max(0,meta-r.arr))}</div>`:''}
   <div class=gap style="margin-top:12px"><button class="btn red" onclick="abrirLanc('s',null,'${ev.id}')">+ Gasto</button><button class="btn sec" onclick="abrirLanc('e',null,'${ev.id}')">+ Outra entrada</button><button class="btn ghost" onclick="cobrarEvento('${ev.id}')">Enviar cobrança</button></div></div>`;
   h+=`<div class="card list" style="padding:4px 12px"><h3 style="margin:10px 0 2px">Contribuições <span class=muted style="font-family:inherit;font-size:13px">(${r.pagos} de ${r.part})</span></h3>${r.P.map(j=>{const v=soma(r.L.filter(l=>l.tipo==='e'&&l.jogId===j.id));
-    return`<div class=it data-n="${esc(norm(j.nome))}" onclick="opPartEv('${ev.id}','${j.id}')"><div class=grow><b>${esc(j.nome)}</b></div>${v?`<span class="tag grn">Pagou ${brl(v)}</span>`:'<span class="tag yel">Pendente</span>'}</div>`}).join('')||'<p class=muted>Ninguém.</p>'}</div>`;
+    return`<div class=it data-n="${nk(j)}" onclick="opPartEv('${ev.id}','${j.id}')"><div class=grow>${nmH(j)}</div>${v?`<span class="tag grn">Pagou ${brl(v)}</span>`:'<span class="tag yel">Pendente</span>'}</div>`}).join('')||'<p class=muted>Ninguém.</p>'}</div>`;
   const fora=(ev.fora||[]).map(getJ).filter(Boolean);
-  if(fora.length)h+=`<div class=card><h3>Não participam</h3><div class=gap>${fora.map(j=>`<button class="btn ghost sm" onclick="voltaEv('${ev.id}','${j.id}')">${esc(j.nome)} ↺</button>`).join('')}</div><p class=muted style="margin-bottom:0">Toque para incluir de novo.</p></div>`;
+  if(fora.length)h+=`<div class=card><h3>Não participam</h3><div class=gap>${fora.map(j=>`<button class="btn ghost sm" onclick="voltaEv('${ev.id}','${j.id}')">${esc(nomeD(j))} ↺</button>`).join('')}</div><p class=muted style="margin-bottom:0">Toque para incluir de novo.</p></div>`;
   const outros=r.L.filter(l=>!l.jogId).sort((a,b)=>b.data.localeCompare(a.data));
   h+=`<div class="card list" style="padding:4px 12px"><h3 style="margin:10px 0 2px">Gastos e outras entradas</h3>${outros.map(l=>`<div class=it onclick="abrirLanc('${l.tipo}','${l.id}')"><div class=grow><b>${esc(l.desc)}</b><div class=muted>${fmtData(l.data)}</div></div><span class="${l.tipo==='e'?'v-e':'v-s'}">${l.tipo==='e'?'+':'−'} ${brl(l.valor)}</span></div>`).join('')||'<p class=muted>Nenhum gasto lançado.</p>'}</div>`;
   return h}
@@ -846,16 +896,29 @@ function salvarEvento(id){const g=x=>document.getElementById(x);const nome=g('en
 function excluirEvento(id){if(S.lanc.some(l=>l.eventoId===id)){toast('Apague os pagamentos e gastos deste evento antes');return}
   confirmar('Excluir este evento?',()=>{S.eventos=S.eventos.filter(e=>e.id!==id);ui.evento=null;save();render()},'Excluir',true)}
 function opPartEv(eid,jid){const ev=S.eventos.find(e=>e.id===eid),j=getJ(jid);const pg=S.lanc.filter(l=>l.eventoId===eid&&l.jogId===jid&&l.tipo==='e');
-  abre(`<h2>${esc(j.nome)}</h2><p class=muted style="margin-top:0">${esc(ev.nome)}</p>${pg.length?`<p>Já contribuiu: <b style="color:var(--neon)">${brl(soma(pg))}</b> <span class=muted>(${pg.map(l=>fmtData(l.data)).join(', ')})</span></p>`:''}
+  abre(`<h2>${esc(nomeD(j))}</h2><p class=muted style="margin-top:0">${esc(ev.nome)}</p>${pg.length?`<p>Já contribuiu: <b style="color:var(--neon)">${brl(soma(pg))}</b> <span class=muted>(${pg.map(l=>fmtData(l.data)).join(', ')})</span></p>`:''}
   <div class=row><label class=grow>${pg.length?'Mais um pagamento':'Valor'} (R$)<input id=evv type=number inputmode=decimal step="0.01" value="${pg.length?'':(ev.valor||'')}"></label><label class=grow>Data<input id=evd type=date value="${hoje()}"></label></div>
   <div class=gap><button class=btn onclick="receberEv('${eid}','${jid}')">Registrar pagamento</button>${pg.length?`<button class="btn red" onclick="estornarEv('${eid}','${jid}')">Estornar</button>`:`<button class="btn ghost" onclick="foraEv('${eid}','${jid}')">Não participa</button>`}<button class="btn ghost" onclick="fecha()">Cancelar</button></div>`)}
 function receberEv(eid,jid){const ev=S.eventos.find(e=>e.id===eid),j=getJ(jid);const v=parseFloat(document.getElementById('evv').value);if(!(v>0)){toast('Informe o valor');return}
-  S.lanc.push({id:uid(),tipo:'e',cat:'Evento',caixa:ev.caixa||'Associação',desc:`${ev.nome} — ${j.nome}`,valor:v,data:document.getElementById('evd').value||hoje(),eventoId:eid,jogId:jid});save();fecha();render();toast(`${brl(v)} de ${j.nome}`)}
+  S.lanc.push({id:uid(),tipo:'e',cat:'Evento',caixa:ev.caixa||'Associação',desc:`${ev.nome} — ${nomeD(j)}`,valor:v,data:document.getElementById('evd').value||hoje(),eventoId:eid,jogId:jid});save();fecha();render();toast(`${brl(v)} de ${nomeD(j)}`)}
 function estornarEv(eid,jid){confirmar('Apagar a contribuição deste sócio neste evento?',()=>{S.lanc=S.lanc.filter(l=>!(l.eventoId===eid&&l.jogId===jid&&l.tipo==='e'));save();render()},'Apagar',true)}
 function foraEv(eid,jid){const ev=S.eventos.find(e=>e.id===eid);ev.fora=[...(ev.fora||[]),jid];save();fecha();render()}
 function voltaEv(eid,jid){const ev=S.eventos.find(e=>e.id===eid);ev.fora=(ev.fora||[]).filter(x=>x!==jid);save();render()}
 function cobrarEvento(eid){const ev=S.eventos.find(e=>e.id===eid),r=resumoEv(ev);const pg=r.P.filter(j=>r.L.some(l=>l.tipo==='e'&&l.jogId===j.id)),pe=r.P.filter(j=>!pg.includes(j));
-  compartilhar(`📣 DEU BABA — ACP\n*${ev.nome}* · ${fmtData(ev.data)}\n${ev.valor?`Valor: ${brl(ev.valor)} por pessoa`:'Contribuição livre'}${ev.obs?'\n'+ev.obs:''}\n\nArrecadado até agora: ${brl(r.arr)}${ev.valor?` de ${brl(ev.valor*r.part)}`:''}\n\n✅ Já contribuíram (${pg.length}):\n${pg.map(j=>j.nome).join(', ')||'—'}\n\n⏳ Faltam (${pe.length}):\n${pe.map(j=>j.nome).join(', ')||'—'}`)}
+  compartilhar(`📣 DEU BABA — ACP\n*${ev.nome}* · ${fmtData(ev.data)}\n${ev.valor?`Valor: ${brl(ev.valor)} por pessoa`:'Contribuição livre'}${ev.obs?'\n'+ev.obs:''}\n\nArrecadado até agora: ${brl(r.arr)}${ev.valor?` de ${brl(ev.valor*r.part)}`:''}\n\n✅ Já contribuíram (${pg.length}):\n${pg.map(j=>nomeD(j)).join(', ')||'—'}\n\n⏳ Faltam (${pe.length}):\n${pe.map(j=>j.nome).join(', ')||'—'}`)}
+function itemLanc(l){return l.tipo==='t'?
+    `<div class=it onclick="abrirTransf('${l.id}')"><div class=grow><b>${esc(l.desc||'Transferência')}</b><div class=muted>${fmtData(l.data)} · ${l.de} → ${l.para}</div></div><span style="color:var(--y);font-weight:700;white-space:nowrap">⇄ ${brl(l.valor)}</span></div>`:
+    `<div class=it onclick="abrirLanc('${l.tipo}','${l.id}')"><div class=grow><b>${esc(l.desc||l.cat)}</b><div class=muted>${fmtData(l.data)} · ${esc(l.cat)} · ${CAIXA_ICON[caixaDe(l)]} ${caixaDe(l)}</div></div><span class="${l.tipo==='e'?'v-e':'v-s'}">${l.tipo==='e'?'+':'−'} ${brl(l.valor)}</span></div>`}
+function textoLanc(l){const j=l.jogId&&getJ(l.jogId),v=+l.valor||0;return norm([l.desc,l.cat,l.tipo==='e'?'entrada':l.tipo==='s'?'saida':'transferencia',l.tipo==='t'?l.de+' '+l.para:caixaDe(l),fmtData(l.data),nomeMes(ymOf(l.data)),v.toFixed(2).replace('.',','),String(v),j?j.nome+' '+(j.apelido||''):''].join(' '))}
+function listaCaixa(){const q=norm(ui.buscaCx||'').trim(),tp=ui.cxTipo||'',fc=ui.caixaFiltro||'',m=ui.mesCaixa;const busca=!!(q||tp);const todos=busca&&ui.cxTodos!==false;
+  let L=S.lanc.filter(l=>todos||ymOf(l.data)===m);
+  if(fc)L=L.filter(l=>l.tipo==='t'?(l.de===fc||l.para===fc):caixaDe(l)===fc);
+  if(tp)L=L.filter(l=>l.tipo===tp);
+  if(q){const ws=q.split(/\s+/);L=L.filter(l=>{const t=textoLanc(l);return ws.every(w=>t.includes(w))})}
+  L.sort((a,b)=>b.data.localeCompare(a.data));
+  let h='';if(busca){const e=soma(L.filter(l=>l.tipo==='e')),sd=soma(L.filter(l=>l.tipo==='s')),t=soma(L.filter(l=>l.tipo==='t'));
+    h+=`<div class=muted style="margin:4px 0 6px">${L.length} encontrado${L.length!==1?'s':''} ${todos?'em todos os meses':'em '+nomeMes(m)}${fc?' · '+fc:''}<br>${e?`<span class=v-e>Entradas ${brl(e)}</span> `:''}${sd?`<span class=v-s>Saídas ${brl(sd)}</span> `:''}${t?`<span style="color:var(--y)">Transf. ${brl(t)}</span>`:''}</div>`}
+  return h+(L.map(itemLanc).join('')||`<p class=muted>${busca?'Nada encontrado.':'Nenhum lançamento neste mês.'}</p>`)}
 function rCaixa(){if(ui.caixaView==='eventos')return ui.evento?rEvento():rEventos();const m=ui.mesCaixa,fim=m+'-31',fc=ui.caixaFiltro||'';
   const L0=S.lanc.filter(l=>ymOf(l.data)===m).sort((a,b)=>b.data.localeCompare(a.data));
   const L=fc?L0.filter(l=>l.tipo==='t'?(l.de===fc||l.para===fc):caixaDe(l)===fc):L0;
@@ -869,9 +932,10 @@ function rCaixa(){if(ui.caixaView==='eventos')return ui.evento?rEvento():rEvento
   h+=`<div class=gap style="margin-bottom:12px"><button class=btn onclick="abrirReceberSocio()">Receber de sócio</button><button class="btn sec" onclick="abrirLanc('e')">+ Entrada</button><button class="btn red" onclick="abrirLanc('s')">+ Saída</button><button class="btn sec" onclick="abrirTransf()">⇄ Transferir</button><button class="btn sec" onclick="lancarAluguel()">Lançar aluguel</button><button class="btn ghost" onclick="resumoCaixa()">Enviar resumo</button></div>`;
   const cats={};L.filter(l=>l.tipo!=='t').forEach(l=>{const k=(l.tipo==='e'?'＋ ':'－ ')+l.cat;cats[k]=(cats[k]||0)+ +l.valor});
   if(Object.keys(cats).length)h+=`<div class=card><h3>Por categoria</h3>${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class=row style="padding:4px 0"><span class=grow>${esc(k)}</span><span class="${k[0]==='＋'?'v-e':'v-s'}">${brl(v)}</span></div>`).join('')}</div>`;
-  h+=`<div class="card list" style="padding:4px 12px"><h3 style="margin:10px 0 2px">Lançamentos</h3>${L.map(l=>l.tipo==='t'?
-    `<div class=it onclick="abrirTransf('${l.id}')"><div class=grow><b>${esc(l.desc||'Transferência')}</b><div class=muted>${fmtData(l.data)} · ${l.de} → ${l.para}</div></div><span style="color:var(--y);font-weight:700;white-space:nowrap">⇄ ${brl(l.valor)}</span></div>`:
-    `<div class=it onclick="abrirLanc('${l.tipo}','${l.id}')"><div class=grow><b>${esc(l.desc||l.cat)}</b><div class=muted>${fmtData(l.data)} · ${esc(l.cat)} · ${CAIXA_ICON[caixaDe(l)]} ${caixaDe(l)}</div></div><span class="${l.tipo==='e'?'v-e':'v-s'}">${l.tipo==='e'?'+':'−'} ${brl(l.valor)}</span></div>`).join('')||'<p class=muted>Nenhum lançamento neste mês.</p>'}</div>`;
+  h+=`<div class="card list" style="padding:4px 12px"><h3 style="margin:10px 0 8px">Lançamentos</h3>
+  <input placeholder="🔎 Pesquisar: nome, aluguel, mensalidade, valor..." value="${esc(ui.buscaCx||'')}" oninput="ui.buscaCx=this.value;document.getElementById('cxres').innerHTML=listaCaixa()" style="margin-bottom:8px">
+  <div class=chips style="margin-bottom:4px">${[['','Tudo'],['e','Entradas'],['s','Saídas'],['t','Transferências']].map(([k,l])=>chip(l,(ui.cxTipo||'')===k,`ui.cxTipo='${k}';render()`)).join('')}${chip(ui.cxTodos===false?'Só '+nomeMes(m).split(' ')[0]:'Todos os meses',true,`ui.cxTodos=ui.cxTodos===false;render()`)}</div>
+  <div id=cxres>${listaCaixa()}</div></div>`;
   if(S.config.dataAbertura)h+=`<p class=muted>Saldos de abertura em ${fmtData(S.config.dataAbertura)}: ${CAIXAS.map(c=>`${c} ${brl((S.config.saldosIniciais||{})[c]||0)}`).join(' · ')}.</p>`;
   return h}
 function abrirTransf(id){const l=id?S.lanc.find(x=>x.id===id):{de:'Amistoso',para:'Associação',valor:'',data:hoje(),desc:''};
@@ -887,20 +951,20 @@ function salvarTransf(id){const g=x=>document.getElementById(x);const v=parseFlo
 /* ----- receber de sócio (aparelho principal) ----- */
 function abrirReceberSocio(jid){ui.rs={jid:jid||null,tipo:null};modalRS()}
 function modalRS(){const R=ui.rs,j=R.jid&&getJ(R.jid);
-  if(!j){const js=S.jogadores.filter(x=>x.ativo).sort(byNome);abre(`<h2>Receber de quem?</h2><input placeholder="🔎 Buscar..." oninput="filtrar(this.value)" style="margin-bottom:10px"><div class=chips>${js.map(x=>`<button class=chip data-n="${esc(norm(x.nome))}" onclick="ui.rs.jid='${x.id}';modalRS()">${esc(x.nome)}</button>`).join('')}</div><button class="btn ghost block" onclick="fecha()">Cancelar</button>`);return}
+  if(!j){const js=S.jogadores.filter(x=>x.ativo).sort(byNome);abre(`<h2>Receber de quem?</h2><input placeholder="🔎 Buscar..." oninput="filtrar(this.value)" style="margin-bottom:10px"><div class=chips>${js.map(x=>`<button class=chip data-n="${nk(x)}" onclick="ui.rs.jid='${x.id}';modalRS()">${esc(x.nome)}</button>`).join('')}</div><button class="btn ghost block" onclick="fecha()">Cancelar</button>`);return}
   const cts=S.cartoes.filter(c=>c.jogId===j.id&&!c.cancelado&&!c.pago);
   const ams=S.eventos.filter(e=>(e.caixa||'Associação')==='Amistoso'&&e.data>=addMes(mesAtual(),-3)+'-01');
-  abre(`<h2>Receber de ${esc(j.nome)}</h2><div class=muted>O que ele está pagando?</div><div class=chips>
+  abre(`<h2>Receber de ${esc(nomeD(j))}</h2><div class=muted>O que ele está pagando?</div><div class=chips>
   ${cobravel(j)?chip('🏠 Mensalidade',R.tipo==='mens',`ui.rs.tipo='mens';fecha();abrirReceber('${j.id}')`):''}${chip('🤝 Amistoso',R.tipo==='amistoso',`ui.rs.tipo='amistoso';modalRS()`)}${chip('👕 Padrão (uniforme)',R.tipo==='padrao',`ui.rs.tipo='padrao';modalRS()`)}${cts.length?chip('🟨 Cartão',R.tipo==='cartao',`ui.rs.tipo='cartao';fecha();abrirCartaoPag('${cts[0].id}','')`):''}</div>
   ${R.tipo==='amistoso'||R.tipo==='padrao'?`<div class=row><label class=grow>Valor (R$)<input id=rsv type=number inputmode=decimal step="0.01"></label><label class=grow>Data<input id=rsd type=date value="${hoje()}"></label></div>
    ${R.tipo==='amistoso'&&ams.length?`<label>Para qual amistoso?<select id=rse><option value="">Avulso (sem evento)</option>${ams.map(e=>`<option value="${e.id}">${esc(e.nome)} · ${fmtData(e.data).slice(0,5)}</option>`).join('')}</select></label>`:''}
    <p class=muted>Vai para a caixinha <b style="color:var(--tx)">${R.tipo==='amistoso'?'🤝 Amistoso':'👕 Padrão'}</b>.</p>
    <div class=gap><button class=btn onclick="confirmarRS()">Confirmar</button><button class="btn ghost" onclick="fecha()">Cancelar</button></div>`:`<button class="btn ghost block" onclick="ui.rs.jid=null;modalRS()">‹ Outro sócio</button>`}`)}
 function confirmarRS(){const R=ui.rs,j=getJ(R.jid),g=x=>document.getElementById(x);const v=parseFloat(g('rsv').value);if(!(v>0)){toast('Informe o valor');return}const d=g('rsd').value||hoje();
-  if(R.tipo==='padrao')S.lanc.push({id:uid(),tipo:'e',cat:'Uniforme',caixa:'Padrão',desc:`Uniforme — ${j.nome}`,valor:v,data:d,jogId:j.id});
+  if(R.tipo==='padrao')S.lanc.push({id:uid(),tipo:'e',cat:'Uniforme',caixa:'Padrão',desc:`Uniforme — ${nomeD(j)}`,valor:v,data:d,jogId:j.id});
   else{const eid=g('rse')?g('rse').value:'';const ev=eid&&S.eventos.find(e=>e.id===eid);
-    S.lanc.push(ev?{id:uid(),tipo:'e',cat:'Evento',caixa:'Amistoso',desc:`${ev.nome} — ${j.nome}`,valor:v,data:d,eventoId:eid,jogId:j.id}:{id:uid(),tipo:'e',cat:'Amistoso',caixa:'Amistoso',desc:`Amistoso — ${j.nome}`,valor:v,data:d,jogId:j.id})}
-  save();fecha();render();toast(`${brl(v)} de ${j.nome}`)}
+    S.lanc.push(ev?{id:uid(),tipo:'e',cat:'Evento',caixa:'Amistoso',desc:`${ev.nome} — ${nomeD(j)}`,valor:v,data:d,eventoId:eid,jogId:j.id}:{id:uid(),tipo:'e',cat:'Amistoso',caixa:'Amistoso',desc:`Amistoso — ${nomeD(j)}`,valor:v,data:d,jogId:j.id})}
+  save();fecha();render();toast(`${brl(v)} de ${nomeD(j)}`)}
 function abrirLanc(tipo,id,evId){const l=id?S.lanc.find(x=>x.id===id):null;if(l)tipo=l.tipo;const cats=tipo==='e'?CAT_E:CAT_S;
   if(l&&l.eventoId)evId=l.eventoId;const ev=evId&&S.eventos.find(e=>e.id===evId);
   const dd=ev||ui.mesCaixa===mesAtual()?hoje():ui.mesCaixa+'-01';const mens=l&&l.jogId;
@@ -941,14 +1005,14 @@ function voltar(){return`<button class="btn ghost sm" style="margin-bottom:12px"
 const valorRec=r=>r.tipo==='mensalidade'?r.valor*r.meses.length:+r.valor;
 const descRec=r=>r.tipo==='mensalidade'?r.meses.map(m=>nomeMes(m).slice(0,3)).join(', '):({cartao:'cartão',convidado:'diária',amistoso:'amistoso',padrao:'uniforme'})[r.tipo]||r.tipo;
 function abrirOutroR(id,tipo){const j=getJ(id);ui.orR={id,tipo};const ams=(S.eventosPac||[]).filter(e=>(e.caixa||'Associação')==='Amistoso');
-  abre(`<h2>${tipo==='amistoso'?'🤝 Amistoso':'👕 Padrão (uniforme)'}</h2><p style="margin-top:0"><b>${esc(j.nome)}</b></p>
+  abre(`<h2>${tipo==='amistoso'?'🤝 Amistoso':'👕 Padrão (uniforme)'}</h2><p style="margin-top:0">${nmH(j)}</p>
   <label>Valor recebido (R$)<input id=orv type=number inputmode=decimal step="0.01"></label>
   ${tipo==='amistoso'&&ams.length?`<label>Para qual amistoso?<select id=ore><option value="">Avulso (sem evento)</option>${ams.map(e=>`<option value="${e.id}">${esc(e.nome)} · ${fmtData(e.data).slice(0,5)}</option>`).join('')}</select></label>`:''}
   ${campoQuem()}<p class=muted>Vai para a caixinha ${tipo==='amistoso'?'Amistoso':'Padrão'} quando o diretor financeiro receber o arquivo.</p>
   <div class=gap><button class=btn onclick="confirmarOutroR()">Registrar</button><button class="btn ghost" onclick="fecha()">Cancelar</button></div>`)}
 function confirmarOutroR(){const{id,tipo}=ui.orR,j=getJ(id),g=x=>document.getElementById(x);const v=parseFloat(g('orv').value);if(!(v>0)){toast('Informe o valor');return}
   const q=g('rrq').value.trim();if(!q){toast('Informe quem recebeu');return}S.config.meuNome=q;
-  S.recebidos.push({id:uid(),tipo,jogId:id,nome:j.nome,valor:v,data:hoje(),quem:q,eventoId:g('ore')?g('ore').value:''});save();fecha();render();toast(`${brl(v)} de ${j.nome} registrado`)}
+  S.recebidos.push({id:uid(),tipo,jogId:id,nome:nomeD(j),valor:v,data:hoje(),quem:q,eventoId:g('ore')?g('ore').value:''});save();fecha();render();toast(`${brl(v)} de ${nomeD(j)} registrado`)}
 let _instalar=null;
 function blocoApp(){const inst=window.matchMedia&&matchMedia('(display-mode: standalone)').matches;
   if(inst||!('serviceWorker'in navigator)||location.protocol==='file:')return'';
@@ -963,7 +1027,7 @@ function rReceber(){const pend=(S.recebidos||[]).filter(r=>!r.enviado);const tot
     <p class=muted style="margin:6px 0 10px">Toque num pagamento para desfazer.</p><button class="btn block" onclick="exportarBabas(true)">Enviar ao diretor</button></div>`;
   h+=`<input placeholder="🔎 Buscar jogador..." oninput="filtrar(this.value)" style="margin-bottom:10px"><div class="card list" style="padding:4px 12px">${js.map(j=>{const atr=emAtraso(j),ct=cartoesAbertos(j).find(c=>!c.pago);
     const st=j.diretor?'<span class="tag grn">diretor</span>':j.convidado?'<span class="tag red">diária pendente</span>':atr.length?`<span class="tag red">${atr.length} ${atr.length>1?'meses':'mês'} em atraso</span>`:`<span class="tag grn">em dia${j.pagoAte?' até '+nomeMes(j.pagoAte).slice(0,3):''}</span>`;
-    return`<div class=it data-n="${esc(norm(j.nome))}" style="cursor:default;flex-wrap:wrap"><div class=grow><b>${esc(j.nome)}</b><div class=sub>${st}${ct?`<span class="tag red">${COR[ct.tipo]} cartão</span>`:''}</div></div>
+    return`<div class=it data-n="${nk(j)}" style="cursor:default;flex-wrap:wrap"><div class=grow>${nmH(j)}<div class=sub>${st}${ct?`<span class="tag red">${COR[ct.tipo]} cartão</span>`:''}</div></div>
     <div class=gap style="flex-basis:100%;margin-top:8px">${!j.convidado&&!j.isento&&!j.diretor?`<button class="btn sm sec" onclick="abrirReceberR('${j.id}','')">Mensalidade</button>`:''}${j.convidado&&j.devendo?`<button class="btn sm sec" onclick="abrirReceberR('${j.id}','')">Diária</button>`:''}${ct?`<button class="btn sm sec" onclick="abrirCartaoPag('${ct.id}','')">Cartão</button>`:''}${!j.convidado?`<button class="btn sm sec" onclick="abrirOutroR('${j.id}','amistoso')">Amistoso</button><button class="btn sm sec" onclick="abrirOutroR('${j.id}','padrao')">Padrão</button>`:''}</div></div>`}).join('')}</div>`;
   return h}
 function desfazerRec(rid){const r=S.recebidos.find(x=>x.id===rid);confirmar(`Desfazer o pagamento de <b>${esc(r.nome)}</b>?`,()=>{const j=getJ(r.jogId);
@@ -983,7 +1047,7 @@ function rMaisRestrito(){const ga=S.pacoteEm;const nb=S.babas.filter(b=>!b.envia
   <div class=gap><button class=btn onclick="exportarBabas(true)" ${S.babas.length||S.recebidos.length?'':'disabled'}>Enviar</button><button class="btn ghost" onclick="exportarBabas(false)" ${S.babas.length||S.recebidos.length?'':'disabled'}>Baixar arquivo</button></div></div>
   ${blocoApp()}<p class=muted style="text-align:center"><span class=bb style="font-size:20px;color:var(--tx)">DEU <span style="color:var(--neon)">BABA</span></span><br>ACP — Associação dos 50 Anos de Petrolândia<br>Versão ${APP_VERSION}</p>`}
 function rAniv(){const L=S.jogadores.filter(j=>j.ativo&&j.nasc).map(j=>({j,...proxAniv(j.nasc)})).sort((a,b)=>a.dias-b.dias);const sem=S.jogadores.filter(j=>j.ativo&&!j.nasc).length;
-  return voltar()+`<div class="card list" style="padding:4px 12px"><h3 style="margin:10px 0 2px">🎂 Próximos aniversários</h3>${L.map(x=>`<div class=it style="cursor:default"><div class=grow><b>${esc(x.j.nome)}</b><div class=muted>${SEM[diaSemana(x.data)]}, ${fmtData(x.data)} · faz ${x.faz} anos</div></div>${x.dias===0?'<span class="tag grn">Hoje!</span>':x.dias<=7?`<span class="tag yel">em ${x.dias} dia${x.dias>1?'s':''}</span>`:`<span class=muted>${x.dias} dias</span>`}</div>`).join('')||'<p class=muted>Ninguém com data de nascimento cadastrada.</p>'}</div>
+  return voltar()+`<div class="card list" style="padding:4px 12px"><h3 style="margin:10px 0 2px">🎂 Próximos aniversários</h3>${L.map(x=>`<div class=it style="cursor:default"><div class=grow><b>${esc(nomeD(x.j))}</b><div class=muted>${SEM[diaSemana(x.data)]}, ${fmtData(x.data)} · faz ${x.faz} anos</div></div>${x.dias===0?'<span class="tag grn">Hoje!</span>':x.dias<=7?`<span class="tag yel">em ${x.dias} dia${x.dias>1?'s':''}</span>`:`<span class=muted>${x.dias} dias</span>`}</div>`).join('')||'<p class=muted>Ninguém com data de nascimento cadastrada.</p>'}</div>
   ${sem?`<p class=muted>${sem} jogador${sem>1?'es':''} sem data de nascimento.</p>`:''}`}
 function rMaisModoBaba(){return`<div class=card style="border-color:var(--neon)"><h2 style="margin-bottom:4px">🔒 Modo baba ativo</h2><p class=muted style="margin-top:0">As abas de jogadores, mensalidades, caixa e as configurações estão escondidas. Só quem tem o PIN volta ao modo completo.</p><button class="btn block" onclick="sairModoBaba()">Sair do modo baba</button></div>
   <div class="card list menu" style="padding:4px 12px"><div class=it onclick="ui.mais='stats';render()"><span class=i>🏆</span><div class=grow><b>Estatísticas</b><div class=muted>Artilharia, assistências, defesas</div></div>›</div>
@@ -1049,7 +1113,7 @@ function rFreq(){const m=ui.mesFreq;const bs=S.babas.filter(b=>ymOf(b.data)===m)
   const med=N?(bs.reduce((s,b)=>s+b.presentes.length,0)/N).toFixed(1):'0';
   let h=voltar()+mhead(m,'mesFreq');
   h+=`<div class=stats><div class=stat><small>Babas no mês</small><b>${N}</b><small>${nt} terça · ${ns} sábado</small></div><div class=stat><small>Média de presentes</small><b>${med}</b></div></div>`;
-  h+=`<div class="card list" style="padding:4px 12px">${rows.map(({j,c,u})=>`<div class=it style="cursor:default"><div class=grow><b>${esc(j.nome)}</b> ${!c&&N?'<span class="tag red">não veio no mês</span>':''}<div class=bar><i style="width:${N?c/N*100:0}%"></i></div><div class=muted style="margin-top:3px">${u?'Última vez: '+fmtData(u):'Nunca veio'}</div></div><b>${c}/${N}</b></div>`).join('')||'<p class=muted>Sem jogadores.</p>'}</div>`;
+  h+=`<div class="card list" style="padding:4px 12px">${rows.map(({j,c,u})=>`<div class=it style="cursor:default"><div class=grow>${nmH(j)} ${!c&&N?'<span class="tag red">não veio no mês</span>':''}<div class=bar><i style="width:${N?c/N*100:0}%"></i></div><div class=muted style="margin-top:3px">${u?'Última vez: '+fmtData(u):'Nunca veio'}</div></div><b>${c}/${N}</b></div>`).join('')||'<p class=muted>Sem jogadores.</p>'}</div>`;
   return h}
 function rHist(){const bs=S.babas.slice().sort((a,b)=>b.data.localeCompare(a.data));
   return voltar()+`<div class="card list" style="padding:4px 12px">${bs.map(b=>`<div class=it onclick="verBaba('${b.id}')"><div class=grow><b>${SEM[diaSemana(b.data)]}, ${fmtData(b.data)}</b>${S.atual&&S.atual.babaId===b.id?' <span class="tag grn">em andamento</span>':''}<div class=muted>${b.presentes.length} presentes · ${b.partidas.length} partidas</div></div>›</div>`).join('')||'<p class=muted>Nenhum baba registrado ainda.</p>'}</div>`}
@@ -1096,7 +1160,7 @@ function salvarArquivo(obj,name,share,okMsg,depois){const blob=new Blob([JSON.st
   if(share&&navigator.canShare){try{const file=new File([blob],name,{type:'application/json'});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).then(()=>{depois&&depois();toast(okMsg)}).catch(()=>{});return}}catch(e){}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);depois&&depois();toast('Arquivo salvo: '+name)}
 function exportarPacote(share){const c=S.config;
-  const jog=S.jogadores.filter(j=>j.ativo).map(j=>({id:j.id,nome:j.nome,pos:j.pos,plano:j.plano,time:j.time||'',posicao:j.posicao||'',nasc:j.nasc||'',ativo:true,diretor:!!j.diretor,isento:!!j.isento,notas:j.notas||{},pagoAte:j.convidado?null:pagoAteJ(j),convidado:!!j.convidado,devendo:j.convidado?S.pendConv.some(p=>p.jogId===j.id):undefined}));
+  const jog=S.jogadores.filter(j=>j.ativo).map(j=>({id:j.id,nome:j.nome,apelido:j.apelido||'',pos:j.pos,plano:j.plano,time:j.time||'',posicao:j.posicao||'',nasc:j.nasc||'',ativo:true,diretor:!!j.diretor,isento:!!j.isento,notas:j.notas||{},pagoAte:j.convidado?null:pagoAteJ(j),convidado:!!j.convidado,devendo:j.convidado?S.pendConv.some(p=>p.jogId===j.id):undefined}));
   salvarArquivo({tipo:'acp-pacote-baba',geradoEm:new Date().toISOString(),config:{linhaTer:c.linhaTer,linhaSab:c.linhaSab,pesoIdade:c.pesoIdade,valorConvidado:c.valorConvidado,valorUm:c.valorUm,valorDois:c.valorDois,valorAmarelo:c.valorAmarelo,valorVermelho:c.valorVermelho,suspVermelho:c.suspVermelho,posicoes:c.posicoes,vencimento:c.vencimento,horaTer:c.horaTer,horaSab:c.horaSab,tolerancia:c.tolerancia,duracao:c.duracao,criterios:c.criterios},jogadores:jog,eventos:S.eventos.filter(e=>e.data>=addMes(mesAtual(),-3)+'-01').map(e=>({id:e.id,nome:e.nome,data:e.data,valor:e.valor,caixa:e.caixa||'Associação'})),cartoes:S.cartoes.filter(x=>!x.cancelado&&(!x.pago||suspRest(x)>0)).map(x=>({...x,cumpridas:babasDepois(x),local:undefined}))},
     `acp-pacote-baba-${hoje()}.json`,share,'Pacote enviado')}
 function exportarBabas(share){const bs=S.babas.filter(b=>!(S.atual&&S.atual.babaId===b.id));const rc=S.recebidos||[];if(!bs.length&&!rc.length&&!(S.cartoes||[]).some(c=>c.local)){toast('Nada para enviar ainda');return}
@@ -1118,17 +1182,17 @@ function importarBabas(d){if(restrito()){toast('Babas só são importados no apa
   const ids=new Set(S.babas.map(b=>b.id));const novos=(d.babas||[]).filter(b=>b&&b.id&&!ids.has(b.id));
   novos.forEach(b=>{S.babas.push({id:b.id,data:b.data,presentes:b.presentes||[],partidas:b.partidas||[],conv:b.conv||{},origem:'outro celular'});
     Object.entries(b.conv||{}).forEach(([id,c])=>{let j=getJ(id);if(!j){j={id,nome:c.nome,convidado:true,pos:'linha',posicao:'',plano:'sab',ativo:true,isento:false,notas:{},inicio:mesAtual()};S.jogadores.push(j)}
-      const v=+S.config.valorConvidado;if(c.pago)S.lanc.push({id:uid(),tipo:'e',cat:'Convidado',desc:`Convidado — ${j.nome} (${fmtData(b.data).slice(0,5)}, outro celular)`,valor:v,data:b.data,jogId:id});else S.pendConv.push({id:uid(),jogId:id,data:b.data,valor:v})})});
+      const v=+S.config.valorConvidado;if(c.pago)S.lanc.push({id:uid(),tipo:'e',cat:'Convidado',desc:`Convidado — ${nomeD(j)} (${fmtData(b.data).slice(0,5)}, outro celular)`,valor:v,data:b.data,jogId:id});else S.pendConv.push({id:uid(),jogId:id,data:b.data,valor:v})})});
   let nc=0;(d.cartoes||[]).forEach(c=>{if(!c||!c.id||S.cartoes.some(x=>x.id===c.id))return;S.cartoes.push({...c,local:undefined,origem:(c.origem||'')+' (outro celular)'});nc++});
   S.recImport=S.recImport||[];let nr=0,tot=0;const quem=new Set();
   (d.recebidos||[]).forEach(r=>{if(!r||!r.id||S.recImport.includes(r.id))return;S.recImport.push(r.id);const j=getJ(r.jogId);if(!j)return;nr++;quem.add(r.quem);
-    if(r.tipo==='cartao'){let c=S.cartoes.find(x=>x.id===r.cartaoId);if(!c&&r.cartao){c={...r.cartao,local:undefined};S.cartoes.push(c)}if(c&&!c.pago){c.pago=true;S.lanc.push({id:uid(),tipo:'e',cat:'Cartões',desc:`Cartão ${c.tipo} — ${j.nome} (recebido por ${r.quem})`,valor:+r.valor,data:r.data,jogId:j.id,cartaoId:c.id});tot+=+r.valor}}
-    else if(r.tipo==='convidado'){const ps=S.pendConv.filter(p=>p.jogId===j.id&&p.data<=r.data);S.lanc.push({id:uid(),tipo:'e',cat:'Convidado',desc:`Convidado — ${j.nome} (diária pendente, recebido por ${r.quem})`,valor:+r.valor,data:r.data,jogId:j.id});tot+=+r.valor;S.pendConv=S.pendConv.filter(p=>!ps.includes(p))}
+    if(r.tipo==='cartao'){let c=S.cartoes.find(x=>x.id===r.cartaoId);if(!c&&r.cartao){c={...r.cartao,local:undefined};S.cartoes.push(c)}if(c&&!c.pago){c.pago=true;S.lanc.push({id:uid(),tipo:'e',cat:'Cartões',desc:`Cartão ${c.tipo} — ${nomeD(j)} (recebido por ${r.quem})`,valor:+r.valor,data:r.data,jogId:j.id,cartaoId:c.id});tot+=+r.valor}}
+    else if(r.tipo==='convidado'){const ps=S.pendConv.filter(p=>p.jogId===j.id&&p.data<=r.data);S.lanc.push({id:uid(),tipo:'e',cat:'Convidado',desc:`Convidado — ${nomeD(j)} (diária pendente, recebido por ${r.quem})`,valor:+r.valor,data:r.data,jogId:j.id});tot+=+r.valor;S.pendConv=S.pendConv.filter(p=>!ps.includes(p))}
     else if(r.tipo==='amistoso'||r.tipo==='padrao'){const ev=r.eventoId&&S.eventos.find(e=>e.id===r.eventoId);
-      S.lanc.push(r.tipo==='padrao'?{id:uid(),tipo:'e',cat:'Uniforme',caixa:'Padrão',desc:`Uniforme — ${j.nome} (recebido por ${r.quem})`,valor:+r.valor,data:r.data,jogId:j.id}
-        :ev?{id:uid(),tipo:'e',cat:'Evento',caixa:ev.caixa||'Amistoso',desc:`${ev.nome} — ${j.nome} (recebido por ${r.quem})`,valor:+r.valor,data:r.data,eventoId:ev.id,jogId:j.id}
-        :{id:uid(),tipo:'e',cat:'Amistoso',caixa:'Amistoso',desc:`Amistoso — ${j.nome} (recebido por ${r.quem})`,valor:+r.valor,data:r.data,jogId:j.id});tot+=+r.valor}
-    else r.meses.forEach(m=>{if(pagoLanc(j,m))return;S.lanc.push({id:uid(),tipo:'e',cat:'Mensalidade',desc:`Mensalidade ${nomeMes(m)} — ${j.nome} (recebido por ${r.quem})`,valor:+r.valor,data:r.data,jogId:j.id,mes:m});tot+=+r.valor})});
+      S.lanc.push(r.tipo==='padrao'?{id:uid(),tipo:'e',cat:'Uniforme',caixa:'Padrão',desc:`Uniforme — ${nomeD(j)} (recebido por ${r.quem})`,valor:+r.valor,data:r.data,jogId:j.id}
+        :ev?{id:uid(),tipo:'e',cat:'Evento',caixa:ev.caixa||'Amistoso',desc:`${ev.nome} — ${nomeD(j)} (recebido por ${r.quem})`,valor:+r.valor,data:r.data,eventoId:ev.id,jogId:j.id}
+        :{id:uid(),tipo:'e',cat:'Amistoso',caixa:'Amistoso',desc:`Amistoso — ${nomeD(j)} (recebido por ${r.quem})`,valor:+r.valor,data:r.data,jogId:j.id});tot+=+r.valor}
+    else r.meses.forEach(m=>{if(pagoLanc(j,m))return;S.lanc.push({id:uid(),tipo:'e',cat:'Mensalidade',desc:`Mensalidade ${nomeMes(m)} — ${nomeD(j)} (recebido por ${r.quem})`,valor:+r.valor,data:r.data,jogId:j.id,mes:m});tot+=+r.valor})});
   save();render();
   const partes=[];if(novos.length)partes.push(`${novos.length} baba${novos.length>1?'s':''} na frequência`);if(nc)partes.push(`${nc} cartão(ões) aplicado(s)`);if(nr)partes.push(`${nr} pagamento${nr>1?'s':''} (${brl(tot)}) recebido${nr>1?'s':''} por ${[...quem].join(', ')}`);
   if(nr||nc)abre(`<h2>Importado</h2><p>${partes.join(' e ')}.</p><p class=muted>Os pagamentos já entraram nas mensalidades e no caixa. Lembre de pegar o dinheiro com quem recebeu.</p><button class="btn block" onclick="fecha()">Ok</button>`);
