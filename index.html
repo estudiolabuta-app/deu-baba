@@ -132,7 +132,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <script>
 /* ===================== utilidades ===================== */
 const KEY='acp_controle_v1';
-const APP_VERSION='1.1.0';
+const APP_VERSION='1.1.1';
 const TIMES_BR=["Flamengo|RJ","Fluminense|RJ","Vasco da Gama|RJ","Botafogo|RJ","America-RJ|RJ","Bangu|RJ","Madureira|RJ","Volta Redonda|RJ","Nova Iguaçu|RJ","Portuguesa-RJ|RJ","Boavista|RJ","Olaria|RJ","Bonsucesso|RJ","São Cristóvão|RJ","Audax Rio|RJ","Sampaio Corrêa-RJ|RJ","Maricá|RJ","Corinthians|SP","Palmeiras|SP","São Paulo|SP","Santos|SP","Red Bull Bragantino|SP","Ponte Preta|SP","Guarani|SP","Portuguesa|SP","Mirassol|SP","Novorizontino|SP","Ituano|SP","Botafogo-SP|SP","Ferroviária|SP","Juventus-SP|SP","XV de Piracicaba|SP","São Bento|SP","Santo André|SP","São Caetano|SP","Oeste|SP","Inter de Limeira|SP","Água Santa|SP","Noroeste|SP","Comercial-SP|SP","América-SP|SP","Paulista|SP","Velo Clube|SP","Capivariano|SP","Primavera-SP|SP","Monte Azul|SP","Marília|SP","Taubaté|SP","Atlético Mineiro|MG","Cruzeiro|MG","América-MG|MG","Tombense|MG","Athletic Club|MG","Ipatinga|MG","Villa Nova|MG","Uberlândia|MG","URT|MG","Pouso Alegre|MG","Democrata-GV|MG","Caldense|MG","Boa Esporte|MG","Tupi|MG","Patrocinense|MG","Itabirito|MG","Grêmio|RS","Internacional|RS","Juventude|RS","Caxias|RS","Brasil de Pelotas|RS","Ypiranga-RS|RS","São José-RS|RS","Novo Hamburgo|RS","Esportivo|RS","Pelotas|RS","Aimoré|RS","Guarany de Bagé|RS","São Luiz|RS","Avenida|RS","Athletico Paranaense|PR","Coritiba|PR","Paraná Clube|PR","Operário Ferroviário|PR","Londrina|PR","Cascavel|PR","Maringá|PR","Cianorte|PR","Azuriz|PR","FC Cascavel|PR","Rio Branco-PR|PR","Avaí|SC","Figueirense|SC","Chapecoense|SC","Criciúma|SC","Joinville|SC","Brusque|SC","Hercílio Luz|SC","Marcílio Dias|SC","Barra-SC|SC","Concórdia|SC","Bahia|BA","Vitória|BA","Jacuipense|BA","Juazeirense|BA","Atlético de Alagoinhas|BA","Bahia de Feira|BA","Barcelona de Ilhéus|BA","Jequié|BA","Porto-BA|BA","Sport|PE","Náutico|PE","Santa Cruz|PE","Retrô|PE","Central|PE","Salgueiro|PE","Afogados|PE","Petrolina|PE","Maguary|PE","Sete de Setembro|PE","Vitória das Tabocas|PE","Decisão|PE","Íbis|PE","Porto-PE|PE","Belo Jardim|PE","Serra Talhada|PE","Flamengo de Arcoverde|PE","Ceará|CE","Fortaleza|CE","Ferroviário|CE","Floresta-CE|CE","Iguatu|CE","Icasa|CE","Caucaia|CE","Maracanã-CE|CE","Pacajus|CE","Atlético Cearense|CE","Barbalha|CE","Horizonte|CE","CRB|AL","CSA|AL","ASA|AL","Murici|AL","CSE|AL","Coruripe|AL","Sergipe|SE","Confiança|SE","Itabaiana|SE","Lagarto|SE","Treze|PB","Campinense|PB","Botafogo-PB|PB","Sousa|PB","Serra Branca|PB","Nacional de Patos|PB","ABC|RN","América-RN|RN","Potiguar de Mossoró|RN","Globo FC|RN","Santa Cruz de Natal|RN","Laguna|RN","Sampaio Corrêa|MA","Moto Club|MA","Maranhão|MA","IAPE|MA","Imperatriz|MA","Juventude Samas|MA","Altos|PI","River-PI|PI","Parnahyba|PI","Fluminense-PI|PI","Piauí|PI","4 de Julho|PI","Paysandu|PA","Remo|PA","Tuna Luso|PA","Águia de Marabá|PA","Cametá|PA","Castanhal|PA","Bragantino-PA|PA","São Francisco-PA|PA","Amazonas FC|AM","Manaus FC|AM","Nacional-AM|AM","São Raimundo-AM|AM","Princesa do Solimões|AM","Fast Clube|AM","Goiás|GO","Atlético Goianiense|GO","Vila Nova|GO","Aparecidense|GO","Anápolis|GO","Goiânia|GO","CRAC|GO","Iporá|GO","Inhumas|GO","Brasiliense|DF","Gama|DF","Ceilândia|DF","Real Brasília|DF","Capital-DF|DF","Brasília|DF","Cuiabá|MT","Mixto|MT","Operário-MT|MT","União Rondonópolis|MT","Luverdense|MT","Primavera-MT|MT","Nova Mutum|MT","Operário-MS|MS","Comercial-MS|MS","Costa Rica-MS|MS","Ivinhema|MS","Rio Branco-ES|ES","Desportiva Ferroviária|ES","Vitória-ES|ES","Real Noroeste|ES","Porto Vitória|ES","Nova Venécia|ES","Tocantinópolis|TO","Palmas|TO","Capital-TO|TO","Interporto|TO","Gurupi|TO","Rio Branco-AC|AC","Galvez|AC","Humaitá-AC|AC","Independência-AC|AC","Porto Velho|RO","Ji-Paraná|RO","Guaporé|RO","Real Ariquemes|RO","São Raimundo-RR|RR","Monte Roraima|RR","GAS|RR","Trem|AP","Ypiranga-AP|AP","Santana|AP","Oratório|AP"].map(x=>{const[n,u]=x.split('|');return{n,u}});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -316,7 +316,7 @@ const fmtT=s=>pad(Math.floor(s/60))+':'+pad(s%60);
 const idsTime=t=>t?[...(t.gol?[t.gol]:[]),...t.jog.map(p=>p.id)]:[];
 function tempoJogo(){const J=S.atual&&S.atual.jogo;if(!J)return 0;return Math.max(0,Math.floor(((J.pausadoEm||Date.now())-J.inicio-J.pausa)/1000))}
 function placar(i){const A=S.atual,J=A.jogo,t=A.quadra[i];return J&&t?J.eventos.filter(e=>e.tipo==='gol'&&e.time===t.num).length:0}
-function fechaJogo(e){const A=S.atual;e.ja=idsTime(A.quadra[0]);e.jb=idsTime(A.quadra[1]);e.ga=A.quadra[0].gol||null;e.gb=A.quadra[1].gol||null;
+function fechaJogo(e){const A=S.atual;e.ja=idsTime(A.quadra[0]);e.jb=idsTime(A.quadra[1]);e.ga=A.quadra[0].gol||null;e.gb=A.quadra[1].gol||null;A.quadra.forEach(t=>{if(t.golTemp){t.gol=null;t.golTemp=false}});
   if(A.jogo){e.pa=placar(0);e.pb=placar(1);e.ev=A.jogo.eventos;e.dur=tempoJogo();A.jogo=null}return e}
 const regraDia=d=>diaDe(d)==='ter'?(S.config.regraTer||'tempo'):(S.config.regraSab||'tempo');
 const golsLim=()=>Math.max(1,+S.config.golsLimite||2);
@@ -672,7 +672,7 @@ function sortearBaba(){const k=linhaDoDia(ui.dataBaba),ids=[...ui.sel].filter(id
 function teamHTML(t,q,prox){const k=S.atual.porTime,f=k-t.jog.length;
   const ms=t.jog.map(p=>media(getJ(p.id)));const avg=ms.length?ms.reduce((a,b)=>a+b,0)/ms.length:0;
   return`<div class="team ${q?'quadra':''}"><h4>Time ${t.num} ${prox?'<span class="tag grn">Próximo</span>':''}${f>0?`<span class="tag yel">faltam ${f}</span>`:''}</h4>
-  ${t.gol?`<div class="pl gk" onclick="opJog('${t.gol}')"><span class=n>GOL</span>${esc(nomeJ(t.gol))}</div>`:`<div class="pl gk muted" onclick="escolherGol(${t.num})" style="cursor:pointer"><span class=n>GOL</span>sem goleiro · <u>escolher</u></div>`}
+  ${t.gol?`<div class="pl gk" onclick="opJog('${t.gol}')"><span class=n>GOL</span>${esc(nomeJ(t.gol))}${t.golTemp?' <span class="tag gray" style="font-size:10px">ajudando</span>':''}</div>`:`<div class="pl gk muted" onclick="escolherGol(${t.num})" style="cursor:pointer"><span class=n>GOL</span>sem goleiro · <u>escolher</u></div>`}
   ${t.jog.map(p=>`<div class=pl onclick="opJog('${p.id}')" ${ehAus(p.id)?'style="opacity:.55"':''}><span class=n>${p.seq}</span>${esc(nomeJ(p.id))}${ehAus(p.id)?' <span class="tag red" style="font-size:10px">ausente</span>':''}</div>`).join('')}
   ${S.config.mostrarMedias&&!restrito()&&ms.length?`<div class=avg>Média ${avg.toFixed(1)}</div>`:''}</div>`}
 function rJogo(){const A=S.atual,b=babaAtual()||{data:hoje()};
@@ -709,10 +709,11 @@ function abrirEmpate(){const[t1,t2]=S.atual.quadra;abre(`<h2>Empate!</h2><p clas
 const golDe=id=>S.atual&&[...S.atual.quadra,...S.atual.fila].find(t=>t.gol===id);
 function escolherGol(num){const A=S.atual,T=[...A.quadra,...A.fila].find(t=>t.num===num);if(!T){toast('Time não encontrado');return}
   const ondeEsta=id=>{const g=golDe(id);if(g)return g.num===num?'no gol deste time':'no gol do Time '+g.num;if(A.filaGol.includes(id))return'fila de goleiros';const t=[...A.quadra,...A.fila].find(t=>t.jog.some(p=>p.id===id));return t?'linha do Time '+t.num:'fora dos times'};
-  const pres=A.presentes.filter(id=>getJ(id)&&!ehAus(id));const G=pres.filter(id=>getJ(id).pos==='goleiro'),L=pres.filter(id=>getJ(id).pos!=='goleiro').sort((a,b)=>nomeJ(a).localeCompare(nomeJ(b),'pt-BR'));
+  const pres=A.presentes.filter(id=>getJ(id)&&!ehAus(id));const naQuadra=new Set(A.quadra.flatMap(t=>t.jog.map(p=>p.id)));
+  const G=pres.filter(id=>getJ(id).pos==='goleiro'),L=pres.filter(id=>getJ(id).pos!=='goleiro'&&!naQuadra.has(id)&&A.fila.some(t=>t.jog.some(p=>p.id===id))).sort((a,b)=>nomeJ(a).localeCompare(nomeJ(b),'pt-BR'));
   const it=id=>`<div class=pres onclick="definirGol(${num},'${id}')"><div class=chk>🧤</div><div class=grow><b>${esc(nomeJ(id))}</b><div class=muted>${ondeEsta(id)}</div></div></div>`;
-  abre(`<h2>Goleiro do Time ${num}</h2><p class=muted style="margin-top:0">Só quem está no baba. Se escolher um jogador de linha, o jogador da vez sobe para a vaga dele.</p>
-  ${G.length?'<h3>Goleiros</h3>'+G.map(it).join(''):''}<h3 style="margin-top:10px">Jogadores de linha</h3>${L.map(it).join('')}
+  abre(`<h2>Goleiro do Time ${num}</h2><p class=muted style="margin-top:0">Só quem está no baba. Jogador de linha que vai para o gol <b>não perde a vez</b>: ajuda só nesta partida e depois volta para o time dele.</p>
+  ${G.length?'<h3>Goleiros</h3>'+G.map(it).join(''):''}<h3 style="margin-top:10px">Jogadores de linha (times da fila)</h3>${L.map(it).join('')||'<p class=muted>Nenhum jogador esperando na fila.</p>'}
   <div class=gap style="margin-top:10px">${T.gol?`<button class="btn ghost" onclick="definirGol(${num},'')">Deixar sem goleiro</button>`:''}<button class="btn ghost" onclick="fecha()">Cancelar</button></div>`)}
 function tiraDaLinha(id){const A=S.atual;let team=null,idx=-1,naQ=false;
   A.quadra.forEach(t=>{const i=t.jog.findIndex(p=>p.id===id);if(i>=0){team=t;idx=i;naQ=true}});
@@ -723,15 +724,16 @@ function tiraDaLinha(id){const A=S.atual;let team=null,idx=-1,naQ=false;
   let nova=velho.slice(1);if(cadeia.length>1||!naQ)A.seqNext=Math.max(1,A.seqNext-1);nova=nova.map((p,i)=>({id:p.id,seq:velho[i].seq}));
   let q=0;cadeia.forEach((t,i)=>{const pega=nova.slice(q,q+tam[i]);q+=tam[i];t.jog=i===0?antes.concat(pega):pega});
   A.fila=A.fila.filter(t=>t.jog.length)}
-function definirGol(num,id){const A=S.atual;snap();const T=[...A.quadra,...A.fila].find(t=>t.num===num);const old=T.gol;
-  if(id){const g=golDe(id);if(g&&g!==T)g.gol=null;A.filaGol=A.filaGol.filter(x=>x!==id);if(getJ(id).pos!=='goleiro')tiraDaLinha(id)}
-  T.gol=id||null;
-  if(old&&old!==id){if(getJ(old)&&getJ(old).pos==='goleiro')A.filaGol.unshift(old);else{A.reservas=A.reservas||[];A.reservas.push(old)}}
+function definirGol(num,id){const A=S.atual;snap();const T=[...A.quadra,...A.fila].find(t=>t.num===num);const old=T.gol,oldTemp=T.golTemp;
+  if(id){const g=golDe(id);if(g&&g!==T){g.gol=null;g.golTemp=false}A.filaGol=A.filaGol.filter(x=>x!==id)}
+  T.gol=id||null;T.golTemp=!!(id&&getJ(id).pos!=='goleiro');
+  if(old&&old!==id&&!oldTemp&&getJ(old)&&getJ(old).pos==='goleiro')A.filaGol.unshift(old);
   puxaReservas();atribuiGolExceto(T);fecha();sync();toast(id?`🧤 ${nomeJ(id)} no gol do Time ${num}`:`Time ${num} sem goleiro`)}
 function atribuiGolExceto(T){const A=S.atual;for(const t of[...A.quadra,...A.fila]){if(t!==T&&!t.gol&&A.filaGol.length)t.gol=A.filaGol.shift()}}
 function opJog(id){const A=S.atual,j=getJ(id),gk=j&&j.pos==='goleiro',res=(A.reservas||[]).includes(id);const R=A.reservas||[];
   let b='';
   if(res)b=`<button class="btn red" onclick="removerDoBaba('${id}')">Foi embora</button>`;
+  else if(golDe(id)&&golDe(id).golTemp&&!gk)b=`<button class="btn sec block" style="margin-bottom:8px" onclick="escolherGol(${golDe(id).num})">🧤 Trocar goleiro deste time</button><button class="btn ghost block" onclick="definirGol(${golDe(id).num},'')">Sair do gol (volta só para o time dele)</button>`;
   else if(gk||golDe(id))b=`<button class="btn sec block" style="margin-bottom:8px" onclick="escolherGol(${(golDe(id)||{}).num||0})">🧤 Trocar goleiro deste time</button><button class="btn red" onclick="removerDoBaba('${id}')">Saiu ou machucou${gk?' (entra o próximo goleiro)':''}</button>`;
   else if(ehAus(id))b=`<button class="btn block" onclick="marcarChegouAus('${id}')">✅ Chegou (joga na posição atual)</button>`;
   else{b=`<button class="btn sec block" style="margin-bottom:8px" onclick="marcarAusente('${id}')">🚫 Ausente (nome na lista, não chegou)</button><button class="btn red block" onclick="sairComVez('${id}')">Saiu ou machucou (${R.length?'entra o reserva '+esc(nomeJ(R[0])):'entra o jogador da vez'})</button>`;
