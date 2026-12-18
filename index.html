@@ -132,7 +132,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <script>
 /* ===================== utilidades ===================== */
 const KEY='acp_controle_v1';
-const APP_VERSION='1.1.8';
+const APP_VERSION='1.2.4';
 const TIMES_BR=["Flamengo|RJ","Fluminense|RJ","Vasco da Gama|RJ","Botafogo|RJ","America-RJ|RJ","Bangu|RJ","Madureira|RJ","Volta Redonda|RJ","Nova Iguaçu|RJ","Portuguesa-RJ|RJ","Boavista|RJ","Olaria|RJ","Bonsucesso|RJ","São Cristóvão|RJ","Audax Rio|RJ","Sampaio Corrêa-RJ|RJ","Maricá|RJ","Corinthians|SP","Palmeiras|SP","São Paulo|SP","Santos|SP","Red Bull Bragantino|SP","Ponte Preta|SP","Guarani|SP","Portuguesa|SP","Mirassol|SP","Novorizontino|SP","Ituano|SP","Botafogo-SP|SP","Ferroviária|SP","Juventus-SP|SP","XV de Piracicaba|SP","São Bento|SP","Santo André|SP","São Caetano|SP","Oeste|SP","Inter de Limeira|SP","Água Santa|SP","Noroeste|SP","Comercial-SP|SP","América-SP|SP","Paulista|SP","Velo Clube|SP","Capivariano|SP","Primavera-SP|SP","Monte Azul|SP","Marília|SP","Taubaté|SP","Atlético Mineiro|MG","Cruzeiro|MG","América-MG|MG","Tombense|MG","Athletic Club|MG","Ipatinga|MG","Villa Nova|MG","Uberlândia|MG","URT|MG","Pouso Alegre|MG","Democrata-GV|MG","Caldense|MG","Boa Esporte|MG","Tupi|MG","Patrocinense|MG","Itabirito|MG","Grêmio|RS","Internacional|RS","Juventude|RS","Caxias|RS","Brasil de Pelotas|RS","Ypiranga-RS|RS","São José-RS|RS","Novo Hamburgo|RS","Esportivo|RS","Pelotas|RS","Aimoré|RS","Guarany de Bagé|RS","São Luiz|RS","Avenida|RS","Athletico Paranaense|PR","Coritiba|PR","Paraná Clube|PR","Operário Ferroviário|PR","Londrina|PR","Cascavel|PR","Maringá|PR","Cianorte|PR","Azuriz|PR","FC Cascavel|PR","Rio Branco-PR|PR","Avaí|SC","Figueirense|SC","Chapecoense|SC","Criciúma|SC","Joinville|SC","Brusque|SC","Hercílio Luz|SC","Marcílio Dias|SC","Barra-SC|SC","Concórdia|SC","Bahia|BA","Vitória|BA","Jacuipense|BA","Juazeirense|BA","Atlético de Alagoinhas|BA","Bahia de Feira|BA","Barcelona de Ilhéus|BA","Jequié|BA","Porto-BA|BA","Sport|PE","Náutico|PE","Santa Cruz|PE","Retrô|PE","Central|PE","Salgueiro|PE","Afogados|PE","Petrolina|PE","Maguary|PE","Sete de Setembro|PE","Vitória das Tabocas|PE","Decisão|PE","Íbis|PE","Porto-PE|PE","Belo Jardim|PE","Serra Talhada|PE","Flamengo de Arcoverde|PE","Ceará|CE","Fortaleza|CE","Ferroviário|CE","Floresta-CE|CE","Iguatu|CE","Icasa|CE","Caucaia|CE","Maracanã-CE|CE","Pacajus|CE","Atlético Cearense|CE","Barbalha|CE","Horizonte|CE","CRB|AL","CSA|AL","ASA|AL","Murici|AL","CSE|AL","Coruripe|AL","Sergipe|SE","Confiança|SE","Itabaiana|SE","Lagarto|SE","Treze|PB","Campinense|PB","Botafogo-PB|PB","Sousa|PB","Serra Branca|PB","Nacional de Patos|PB","ABC|RN","América-RN|RN","Potiguar de Mossoró|RN","Globo FC|RN","Santa Cruz de Natal|RN","Laguna|RN","Sampaio Corrêa|MA","Moto Club|MA","Maranhão|MA","IAPE|MA","Imperatriz|MA","Juventude Samas|MA","Altos|PI","River-PI|PI","Parnahyba|PI","Fluminense-PI|PI","Piauí|PI","4 de Julho|PI","Paysandu|PA","Remo|PA","Tuna Luso|PA","Águia de Marabá|PA","Cametá|PA","Castanhal|PA","Bragantino-PA|PA","São Francisco-PA|PA","Amazonas FC|AM","Manaus FC|AM","Nacional-AM|AM","São Raimundo-AM|AM","Princesa do Solimões|AM","Fast Clube|AM","Goiás|GO","Atlético Goianiense|GO","Vila Nova|GO","Aparecidense|GO","Anápolis|GO","Goiânia|GO","CRAC|GO","Iporá|GO","Inhumas|GO","Brasiliense|DF","Gama|DF","Ceilândia|DF","Real Brasília|DF","Capital-DF|DF","Brasília|DF","Cuiabá|MT","Mixto|MT","Operário-MT|MT","União Rondonópolis|MT","Luverdense|MT","Primavera-MT|MT","Nova Mutum|MT","Operário-MS|MS","Comercial-MS|MS","Costa Rica-MS|MS","Ivinhema|MS","Rio Branco-ES|ES","Desportiva Ferroviária|ES","Vitória-ES|ES","Real Noroeste|ES","Porto Vitória|ES","Nova Venécia|ES","Tocantinópolis|TO","Palmas|TO","Capital-TO|TO","Interporto|TO","Gurupi|TO","Rio Branco-AC|AC","Galvez|AC","Humaitá-AC|AC","Independência-AC|AC","Porto Velho|RO","Ji-Paraná|RO","Guaporé|RO","Real Ariquemes|RO","São Raimundo-RR|RR","Monte Roraima|RR","GAS|RR","Trem|AP","Ypiranga-AP|AP","Santana|AP","Oratório|AP"].map(x=>{const[n,u]=x.split('|');return{n,u}});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -271,12 +271,23 @@ function babaAtual(){return S.atual&&S.babas.find(b=>b.id===S.atual.babaId)}
 function snap(){const{hist,...r}=S.atual;S.atual.hist.push(JSON.stringify(r));if(S.atual.hist.length>80)S.atual.hist.shift()}
 function atribuiGol(){const A=S.atual;for(const t of[...A.quadra,...A.fila]){if(!t.gol&&A.filaGol.length)t.gol=A.filaGol.shift()}}
 function ultimoIncompleto(){const A=S.atual,k=A.porTime;const last=A.fila[A.fila.length-1];if(last)return last.jog.length<k?last:null;return A.quadra.find(t=>t.jog.length<k)||null}
+/* depois do 1º jogo: ausente sai da fila na hora (jogador da vez sobe); se chegar antes do time dele jogar, volta para o lugar dele */
+const foraDaFila=id=>ehAus(id)&&!![...S.atual.quadra,...S.atual.fila].every(t=>!t.jog.some(p=>p.id===id));
+function tiraSemReserva(id){const A=S.atual;let team=null,idx=-1,naQ=false;
+  A.quadra.forEach(t=>{const i=t.jog.findIndex(p=>p.id===id);if(i>=0){team=t;idx=i;naQ=true}});
+  A.fila.forEach(t=>{const i=t.jog.findIndex(p=>p.id===id);if(i>=0){team=t;idx=i}});if(!team)return null;
+  const info={num:team.num,idx};const cadeia=cadeiaDe(team,naQ),antes=team.jog.slice(0,idx);
+  const tam=cadeia.map((t,i)=>i===0?t.jog.length-idx:t.jog.length),velho=[...team.jog.slice(idx),...cadeia.slice(1).flatMap(t=>t.jog)];
+  const nova=velho.slice(1).map((p,i)=>({id:p.id,seq:velho[i].seq}));A.seqNext=Math.max(1,A.seqNext-1);
+  let q=0;cadeia.forEach((t,i)=>{const pega=nova.slice(q,q+tam[i]);q+=tam[i];t.jog=i===0?antes.concat(pega):pega});
+  A.fila=A.fila.filter(t=>t.jog.length);return info}
+function perdeVez(){const A=S.atual,nums=A.quadra.map(t=>t.num);Object.values(A.ausInfo||{}).forEach(o=>{if(nums.includes(o.num))o.perdeu=true})}
 function puxaReservas(){const A=S.atual;if(!A.reservas)A.reservas=[];let t;
   while(A.reservas.length){t=ultimoIncompleto();if(t)t.jog.push({id:A.reservas.shift(),seq:A.seqNext++});
     else if(A.quadra.length+A.fila.length<2)A.fila.push({num:A.prox++,jog:[{id:A.reservas.shift(),seq:A.seqNext++}],gol:null});else break}}
 /* presentes sempre na frente dos ausentes na sequência (sem mexer na partida em andamento) */
-function ordenaAusentes(){const A=S.atual;if(!(A.ausentes||[]).length)return;if(!antesJogo()&&(A.reservas||[]).length)return;
-  const pos=seqPos(),ids=pos.map(o=>o.t.jog[o.i].id);aplicaSeq(pos,[...ids.filter(x=>!ehAus(x)),...ids.filter(x=>ehAus(x))])}
+function ordenaAusentes(){const A=S.atual;if(!(A.ausentes||[]).length)return;const fim=x=>ehAus(x)&&(antesJogo()||ehDesl(x));
+  const pos=seqPos(),ids=pos.map(o=>o.t.jog[o.i].id);aplicaSeq(pos,[...ids.filter(x=>!fim(x)),...ids.filter(x=>fim(x))])}
 function entra(){const A=S.atual;ordenaAusentes();preencheAusentes();puxaReservas();ordenaAusentes();while(A.quadra.length<2&&A.fila.length)A.quadra.push(A.fila.shift());atribuiGol();if(A.ausentes&&A.ausentes.length)checaAusentes()}
 const ehAus=id=>!!(S.atual&&(S.atual.ausentes||[]).includes(id));
 /* ausente: vai para o último lugar do último time; o jogador da vez sobe e todos andam uma casa */
@@ -300,31 +311,33 @@ function seqPos(){const A=S.atual,teams=A.jogo?A.fila:[...A.quadra,...A.fila];co
 function aplicaSeq(pos,ids){pos.forEach((o,k)=>{if(k<ids.length)o.t.jog[o.i].id=ids[k];else o.t.jog[o.i]=null});
   const A=S.atual;[...A.quadra,...A.fila].forEach(t=>t.jog=t.jog.filter(Boolean));A.fila=A.fila.filter(t=>t.jog.length)}
 /* depois que o baba começou: o reserva cobre a vaga do ausente só quando o time dele vai jogar */
+const ehDesl=id=>lst('desloc').includes(id);
 function preencheAusentes(){const A=S.atual;if(antesJogo()||A.jogo||!(A.reservas||[]).length||!(A.ausentes||[]).length)return 0;let n=0,g=0;
   while(A.reservas.length&&g++<40){let slot=null;for(const t of A.quadra){const i=t.jog.findIndex(p=>ehAus(p.id));if(i>=0){slot={t,i};break}}if(!slot)break;
-    const aus=slot.t.jog[slot.i].id,rid=A.reservas.shift();slot.t.jog[slot.i].id=rid;lst('temp').push(rid);if(!lst('desloc').includes(aus))lst('desloc').push(aus);fimDaFila(aus);n++}
+    const aus=slot.t.jog[slot.i].id,rid=A.reservas.shift();slot.t.jog[slot.i].id=rid;if(!ehDesl(aus))lst('desloc').push(aus);fimDaFila(aus);n++}
   return n}
 function checaAusentes(){preencheAusentes();const A=S.atual;if(A.jogo)return;let g=0;
   while(g++<60){const em=A.quadra.flatMap(t=>t.jog.map(p=>p.id)).find(id=>ehAus(id));if(!em)break;
     const tot=[...A.quadra,...A.fila].flatMap(t=>t.jog).length,aus=A.ausentes.length;if(tot-aus<=0)break;
-    const antes=JSON.stringify([A.quadra,A.fila]);rodaAusente(em);if(JSON.stringify([A.quadra,A.fila])===antes)break}}
+    const antes=JSON.stringify([A.quadra,A.fila]);rodaAusente(em);if(!antesJogo()&&!ehDesl(em))lst('desloc').push(em);if(JSON.stringify([A.quadra,A.fila])===antes)break}}
 function marcarAusente(id){const A=S.atual;snap();A.ausentes=A.ausentes||[];if(!A.ausentes.includes(id))A.ausentes.push(id);
-  const espera=!antesJogo()&&(A.reservas||[]).length;
-  if(!espera)rodaAusente(id);checaAusentes();fecha();sync();
-  toast(espera?`${nomeJ(id)} ausente: se não chegar até o time dele jogar, o reserva entra na vaga`:`${nomeJ(id)} ausente: foi para o fim da fila`)}
+  if(antesJogo()){rodaAusente(id);checaAusentes();fecha();sync();toast(`${nomeJ(id)} ausente: foi para o fim da fila`);return}
+  const emJogo=A.jogo&&A.quadra.some(t=>t.jog.some(p=>p.id===id));if(emJogo){toast('Ele está na partida em andamento');return}
+  const info=tiraSemReserva(id);A.ausInfo=A.ausInfo||{};if(info){info.perdeu=A.quadra.some(t=>t.num===info.num);A.ausInfo[id]=info}
+  puxaReservas();fecha();sync();toast(`${nomeJ(id)} ausente: foi para o fim da fila (o jogador da vez subiu). Se chegar antes do time dele jogar, volta para o lugar dele.`)}
 function marcarChegouAus(id){const A=S.atual;snap();A.ausentes=(A.ausentes||[]).filter(x=>x!==id);
   /* antes do 1º jogo: volta para a posição do sorteio e todos voltam à ordem original */
   if(antesJogo()&&(A.ordem||[]).includes(id)){const pos=seqPos(),ids=pos.map(o=>o.t.jog[o.i].id);const ord=A.ordem.filter(x=>ids.includes(x)&&!ehAus(x));
     const nova=[...ord,...ids.filter(x=>!ord.includes(x)&&!ehAus(x)),...ids.filter(x=>ehAus(x))];aplicaSeq(pos,nova);
     A.desloc=lst('desloc').filter(x=>x!==id);const o=seqPos().find(o=>o.t.jog[o.i].id===id);checaAusentes();fecha();sync();toast(`${nomeJ(id)} chegou: voltou para a vaga dele (Time ${o?o.t.num:'?'})`);return}
-  const desl=lst('desloc').includes(id);A.desloc=lst('desloc').filter(x=>x!==id);
-  /* volta como último da lista do sorteio: na frente de ausentes, reservas temporários e (antes do 1º jogo) de quem não estava na lista */
-  const pos=seqPos();let ids=pos.map(o=>o.t.jog[o.i].id);const msg0=`${nomeJ(id)} chegou`;let msg=msg0;
-  if(ids.includes(id)){ids=ids.filter(x=>x!==id);
-    const fim=x=>ehAus(x)||ehTemp(x)||(antesJogo()&&lst('resPre').includes(x));let k=ids.findIndex(fim);if(k<0)k=ids.length;ids.splice(k,0,id);
-    if(desl&&lst('temp').length){let li=-1;ids.forEach((x,i)=>{if(ehTemp(x))li=i});if(li>=0){const t=ids.splice(li,1)[0];A.temp=lst('temp').filter(x=>x!==t);lst('reservas').unshift(t);msg+=` · ${nomeJ(t)} voltou para a reserva`}}
-    aplicaSeq(pos,ids);const o=seqPos().find(o=>o.t.jog[o.i].id===id);if(o&&msg===msg0)msg+=`: Time ${o.t.num}, nº ${o.t.jog[o.i].seq}`}
-  checaAusentes();fecha();sync();toast(msg)}
+  const info=(A.ausInfo||{})[id];if(A.ausInfo)delete A.ausInfo[id];A.desloc=lst('desloc').filter(x=>x!==id);
+  const naFila=![...A.quadra,...A.fila].every(t=>!t.jog.some(p=>p.id===id));
+  if(naFila){ordenaAusentes();fecha();sync();toast(`${nomeJ(id)} chegou`);return}
+  const ord=A.jogo?A.fila:[...A.quadra,...A.fila];const T=info&&!info.perdeu?ord.find(t=>t.num===info.num):null;
+  if(T){const ti=ord.indexOf(T),pos=[];ord.slice(ti).filter(t=>t===T||A.fila.includes(t)).forEach(t=>t.jog.forEach((p,i)=>pos.push({t,i})));
+    const ids=pos.map(o=>o.t.jog[o.i].id);ids.splice(Math.min(info.idx,T.jog.length),0,id);const extra=ids.pop();aplicaSeq(pos,ids);fimDaFila(extra);
+    fecha();sync();toast(`${nomeJ(id)} chegou a tempo: voltou para o lugar dele no Time ${T.num}`);return}
+  fimDaFila(id);puxaReservas();fecha();sync();toast(`${nomeJ(id)} chegou depois da vez dele: ficou no fim da fila`)}
 function sai(t){const A=S.atual,k=A.porTime;const jog=[...t.jog];
   if(t.gol)A.filaGol.push(t.gol);
   const last=A.fila[A.fila.length-1];
@@ -346,17 +359,20 @@ const fmtT=s=>pad(Math.floor(s/60))+':'+pad(s%60);
 const idsTime=t=>t?[...(t.gol?[t.gol]:[]),...t.jog.map(p=>p.id)]:[];
 function tempoJogo(){const J=S.atual&&S.atual.jogo;if(!J)return 0;return Math.max(0,Math.floor(((J.pausadoEm||Date.now())-J.inicio-J.pausa)/1000))}
 function placar(i){const A=S.atual,J=A.jogo,t=A.quadra[i];return J&&t?J.eventos.filter(e=>e.tipo==='gol'&&e.time===t.num).length:0}
-function fechaJogo(e){const A=S.atual;e.ja=idsTime(A.quadra[0]);e.jb=idsTime(A.quadra[1]);e.ga=A.quadra[0].gol||null;e.gb=A.quadra[1].gol||null;A.quadra.forEach(t=>{if(t.golTemp){t.gol=null;t.golTemp=false}});
+function fechaJogo(e){const A=S.atual;e.ja=idsTime(A.quadra[0]);e.jb=idsTime(A.quadra[1]);e.ga=A.quadra[0].gol||null;e.gb=A.quadra[1].gol||null;perdeVez();A.quadra.forEach(t=>{if(t.golTemp){t.gol=null;t.golTemp=false}});(A.pendVerm||[]).slice().forEach(p=>processaVerm(p.id,true));A.pendVerm=[];
   if(A.jogo){e.pa=placar(0);e.pb=placar(1);e.ev=A.jogo.eventos;e.dur=tempoJogo();A.jogo=null}return e}
 const regraDia=d=>diaDe(d)==='ter'?(S.config.regraTer||'tempo'):(S.config.regraSab||'tempo');
 const golsLim=()=>Math.max(1,+S.config.golsLimite||2);
 const nomeRegra=(r,gl)=>r==='gols'?`${+S.config.duracao||10} ou ${gl||golsLim()}`:`${+S.config.duracao||10} direto`;
-function setRegra(r){const A=S.atual;A.regra=r;save();render();toast(A.jogo?`Vale a partir da próxima partida: ${nomeRegra(r)}`:`Regra: ${nomeRegra(r)}`)}
+const regraAuto=()=>{const A=S.atual;return[...A.quadra,...A.fila].filter(t=>t.jog.length).length>=5?'gols':'tempo'};
+const regraEf=()=>{const A=S.atual;return A.regraManual?(A.regra||'tempo'):regraAuto()};
+function setRegra(r){const A=S.atual;if(r==='auto')A.regraManual=false;else{A.regraManual=true;A.regra=r}save();render();const ef=regraEf();
+  toast((r==='auto'?'Automático: ':'')+(A.jogo?`vale a partir da próxima partida: ${nomeRegra(ef)}`:nomeRegra(ef)))}
 function checaGols(){const A=S.atual,J=A&&A.jogo;if(!J||J.regra!=='gols')return;const gl=J.gl||golsLim();const a=placar(0),b=placar(1);
   if(Math.max(a,b)<gl){J.fimGols=false;return}if(J.fimGols)return;J.fimGols=true;save();const i=a>=gl?0:1,t=A.quadra[i];
   try{navigator.vibrate&&navigator.vibrate([500,200,500,200,500])}catch(x){}
   abre(`<h2>🏁 Fim de jogo!</h2><p style="font-size:18px">Time ${t.num} fez ${gl} gols.</p><p class=muted>Placar: Time ${A.quadra[0].num} ${a} x ${b} Time ${A.quadra[1].num}</p><div class=gap><button class=btn style="flex:1" onclick="fecha();encerrarPartida()">Encerrar partida</button><button class="btn ghost" onclick="fecha()">Continuar</button></div>`)}
-function comecar(){const A=S.atual;if(A.quadra.length<2)return;snap();A.jogo={inicio:Date.now(),pausa:0,pausadoEm:null,eventos:[],avisado:false,regra:A.regra||'tempo',gl:golsLim(),ta:A.quadra[0].num,tb:A.quadra[1].num};sync()}
+function comecar(){const A=S.atual;if(A.quadra.length<2)return;limpaConfia();const pc=A.quadra.flatMap(t=>t.jog.map(p=>p.id)).filter(ehConf);if(pc.length){modalConfia(pc);return}snap();perdeVez();A.jogo={inicio:Date.now(),pausa:0,pausadoEm:null,eventos:[],avisado:false,regra:regraEf(),gl:golsLim(),ta:A.quadra[0].num,tb:A.quadra[1].num};sync()}
 function pausar(){const J=S.atual.jogo;if(J.pausadoEm){J.pausa+=Date.now()-J.pausadoEm;J.pausadoEm=null}else J.pausadoEm=Date.now();save();render()}
 function encerrarPartida(){const A=S.atual,a=placar(0),b=placar(1),[t1,t2]=A.quadra;
   if(a===b){abrirEmpate();return}const i=a>b?0:1;
@@ -400,6 +416,7 @@ function registrarEv(){const A=S.atual,E=ui.ev,J=A.jogo,t=A.quadra[E.i];if(!E.id
   if(E.tipo==='amarelo'||E.tipo==='vermelho'){const c=criaCartao(E.id,E.tipo,E.susp||0,'jogo');ev.cartaoId=c.id;if(E.tipo==='vermelho')ev.susp=E.susp||0}
   J.eventos.push(ev);
   if(E.tipo==='vermelho')setTimeout(avisaExpulsos,600);
+  if(E.tipo==='vermelho'&&E.sai&&E.id!==t.gol&&t.jog.some(p=>p.id===E.id)){expulsa2min(E.id);fecha();save();render();toast(`🟥 ${nomeJ(E.id)} expulso · Time ${t.num} fica 2 minutos com um a menos`);return}
   if(E.tipo==='vermelho'&&E.sai){const antes=new Set(idsTime(t));if(E.id===t.gol)removerDoBaba(E.id,true);else sairComVez(E.id,true);
     const novo=idsTime(t).find(x=>!antes.has(x));if(novo)ev.entrou=novo;save();render();toast(`🟥 ${nomeJ(E.id)} expulso${novo?' · entrou '+nomeJ(novo):''}`);return}
   if(E.tipo==='saiu'){const antes=new Set(idsTime(t));
@@ -527,6 +544,8 @@ function confirmarCartao(){const C=ui.ct,j=getJ(C.jid),sp=C.tipo==='susp';if(sp&
   const hojeBaba=S.atual&&C.data===((babaAtual()||{}).data);
   criaCartao(C.jid,C.tipo,C.susp,'manual',hojeBaba?null:C.data,sp?C.motivo.trim():'');save();
   const noJogo=noJogoAgora(C.jid);
+  const emQ=S.atual&&S.atual.jogo&&S.atual.quadra.some(t=>t.jog.some(p=>p.id===C.jid));
+  if(C.tipo==='vermelho'&&C.sai&&emQ){expulsa2min(C.jid);fecha();render();toast(`🟥 ${nomeD(j)} expulso · o time fica 2 minutos com um a menos`);return}
   if((C.tipo==='vermelho'||sp)&&C.sai&&noJogo){j.pos==='goleiro'?removerDoBaba(C.jid):sairComVez(C.jid)}else{fecha();render()}
   toast(sp?`⛔ ${nomeD(j)} suspenso por ${C.susp} baba${C.susp>1?'s':''}`:`${COR[C.tipo]} Cartão ${C.tipo} para ${nomeD(j)}`)}
 function abrirCartaoPag(cid,ctx){const c=S.cartoes.find(x=>x.id===cid),j=getJ(c.jogId)||{nome:'?'};const r=suspRest(c),sp=c.tipo==='susp';ui.ctp={cid,ctx};
@@ -549,8 +568,8 @@ function cancelarCartao(cid){confirmar('Cancelar? Deixa de valer (sem multa e se
 /* ----- 2 meses sem pagar ----- */
 const doisMeses=()=>restrito()?[]:S.jogadores.filter(j=>cobravel(j)&&emAtraso(j).length>=2).sort(byNome);
 function cardDoisMeses(){const L=doisMeses();if(!L.length)return'';
-  return`<div class=card style="border-color:var(--r)"><h3 style="margin-bottom:4px;color:#ff7a7a">⚠️ 2 meses sem pagar</h3><p class=muted style="margin:0 0 6px">Pela regra, a diretoria entra em contato. Quem não regularizar em ${PRAZO_INAD} dias é excluído automaticamente.</p>
-  ${L.map(j=>{const a=emAtraso(j),pz=prazoInad(j);return`<div class=it style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd);cursor:pointer" onclick="abrirDoisMeses('${j.id}')"><div class=grow>${nmH(j)}<div class=muted>${a.map(m=>nomeMes(m).slice(0,3)).join(', ')} · ${brl(devendo(j,a))}</div>${pz?`<div style="color:var(--y);font-size:12px">Prazo até ${fmtData(pz.prazo).slice(0,5)}: depois é excluído automaticamente</div>`:''}</div>${j.notificado?`<span class="tag yel">Notificado ${fmtData(j.notificado).slice(0,5)}</span>`:'<span class="tag red">Notificar</span>'}</div>`}).join('')}</div>`}
+  return`<div class=card style="border-color:var(--r)"><h3 style="margin-bottom:4px;color:#ff7a7a">⚠️ 2 meses sem pagar</h3><p class=muted style="margin:0 0 6px">Pela regra, a diretoria entra em contato. Quem não regularizar em ${PRAZO_INAD} dias é desligado automaticamente (o cadastro e o histórico ficam guardados).</p>
+  ${L.map(j=>{const a=emAtraso(j),pz=prazoInad(j);return`<div class=it style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd);cursor:pointer" onclick="abrirDoisMeses('${j.id}')"><div class=grow>${nmH(j)}<div class=muted>${a.map(m=>nomeMes(m).slice(0,3)).join(', ')} · ${brl(devendo(j,a))}</div>${pz?`<div style="color:var(--y);font-size:12px">Prazo até ${fmtData(pz.prazo).slice(0,5)}: depois é desligado automaticamente</div>`:''}</div>${j.notificado?`<span class="tag yel">Notificado ${fmtData(j.notificado).slice(0,5)}</span>`:'<span class="tag red">Notificar</span>'}</div>`}).join('')}</div>`}
 function abrirDoisMeses(id){const j=getJ(id),a=emAtraso(j);
   abre(`<h2>${esc(nomeD(j))}</h2><p style="margin-top:0">${a.length} meses sem pagar: ${a.map(m=>nomeMes(m)).join(', ')} · <b>${brl(devendo(j,a))}</b></p>
   ${j.notificado?`<p><span class="tag yel">Notificado em ${fmtData(j.notificado)}</span></p>`:''}
@@ -571,18 +590,29 @@ function punicoes(j){const ini=hoje().slice(0,4)+'-01-01',re=j.reativadoEm||'';r
 function prazoInad(j){if(!cobravel(j)||j.convidado)return null;const a=emAtraso(j).slice().sort();if(a.length<2)return null;
   const aviso=a[1]+'-'+pad(Math.min(28,+S.config.vencimento+1));const base=S.config.inadDesde&&S.config.inadDesde>aviso?S.config.inadDesde:aviso;
   return{aviso,prazo:addDias(base,PRAZO_INAD),meses:a}}
-function excluirAuto(j,motivo){j.ativo=false;j.desligadoEm=hoje();j.exclusao={data:hoje(),motivo};ui.sel&&ui.sel.delete(j.id);(S.exclusoes=S.exclusoes||[]).push({jogId:j.id,data:hoje(),motivo})}
-function avisaExpulsos(){const L=rodarExclusoes();if(L.length){render();abre(`<h2>🚫 Exclusão automática</h2><p>${L.map(j=>`<b>${esc(nomeD(j))}</b>: ${esc(j.exclusao.motivo)}`).join('<br>')}</p><p class=muted>Saiu do sorteio e das cobranças. A diretoria pode reativar em Mensalidades ou no cadastro.</p><button class="btn block" onclick="fecha()">Entendi</button>`)}}
+function excluirAuto(j,motivo,obs){j.ativo=false;j.desligadoEm=hoje();j.exclusao={data:hoje(),motivo,obs,auto:true};ui.sel&&ui.sel.delete(j.id);(S.exclusoes=S.exclusoes||[]).push({jogId:j.id,data:hoje(),motivo})}
+function avisaExpulsos(){const L=rodarExclusoes();if(L.length){render();abre(`<h2>🚫 Desligamento automático</h2><p>${L.map(j=>`<b>${esc(nomeD(j))}</b>: ${esc(j.exclusao.motivo)}${j.exclusao.obs?' ('+esc(j.exclusao.obs.split(' · ')[0])+')':''}`).join('<br>')}</p><p class=muted>Ficou desligado: saiu do sorteio e das cobranças, mas o cadastro e o histórico continuam em Jogadores › Ex-jogadores. A diretoria pode reativar.</p><button class="btn block" onclick="fecha()">Entendi</button>`)}}
 function rodarExclusoes(){if(restrito())return[];const out=[];if(!S.config.inadDesde){S.config.inadDesde=hoje();save()}
   S.jogadores.filter(j=>j.ativo&&!j.convidado).forEach(j=>{
-    if(punicoes(j).length>=LIM_PUN){excluirAuto(j,`${LIM_PUN} punições no ano`);out.push(j);return}
-    const p=prazoInad(j);if(p&&hoje()>p.prazo&&!(j.reativadoEm&&j.reativadoEm>=p.aviso)){excluirAuto(j,`${p.meses.length} mensalidades sem pagar`);out.push(j)}});
+    if(punicoes(j).length>=LIM_PUN){excluirAuto(j,'Limite de punições',`${LIM_PUN} punições no ano · desligado automaticamente`);out.push(j);return}
+    const p=prazoInad(j);if(p&&hoje()>p.prazo&&!(j.reativadoEm&&j.reativadoEm>=p.aviso)){excluirAuto(j,'Falta de pagamento',`${p.meses.length} mensalidades sem pagar · desligado automaticamente`);out.push(j)}});
   if(out.length)save();return out}
-function reativar(id){const j=getJ(id);j.ativo=true;j.reativadoEm=hoje();delete j.exclusao;save();render();toast(nomeD(j)+' reativado')}
+function reativar(id){const j=getJ(id);j.ativo=true;j.reativadoEm=hoje();guardaSaida(j);save();render();toast(nomeD(j)+' reativado')}
 function cardExclusoes(){if(restrito())return'';const ini=addDias(hoje(),-30);const L=(S.exclusoes||[]).filter(x=>x.data>=ini&&!(getJ(x.jogId)||{}).ativo).filter(x=>getJ(x.jogId));if(!L.length)return'';
-  return`<div class=card style="border-color:var(--r)"><h3 style="margin-bottom:4px;color:#ff7a7a">🚫 Excluídos automaticamente</h3><p class=muted style="margin:0 0 6px">Saíram do grupo pela regra. A diretoria pode reativar.</p>
+  return`<div class=card style="border-color:var(--r)"><h3 style="margin-bottom:4px;color:#ff7a7a">🚫 Desligados automaticamente</h3><p class=muted style="margin:0 0 6px">Saíram do grupo pela regra. A diretoria pode reativar.</p>
   ${L.map(x=>{const j=getJ(x.jogId);return`<div class=it style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd)"><div class=grow>${nmH(j)}<div class=muted>${fmtData(x.data).slice(0,5)} · ${esc(x.motivo)}</div></div><button class="btn sec sm" onclick="reativar('${j.id}')">Reativar</button></div>`}).join('')}</div>`}
-function desligar(id){const j=getJ(id);confirmar(`Desligar ${nmH(j)} do grupo? Ele fica inativo: sai das cobranças e do sorteio. O histórico continua guardado e dá para reativar no cadastro.`,()=>{j.ativo=false;j.desligadoEm=hoje();ui.sel.delete(id);save();render();toast(nomeD(j)+' desligado')},'Desligar',true)}
+const MOTIVOS=['Pediu para sair','Falta de pagamento','Limite de punições','Decisão da diretoria','Outro'];
+function desligar(id){abrirMotivo(id,true)}
+function abrirMotivo(id,desl){const j=getJ(id),e=j.exclusao||{};ui.mot={id,desl,m:e.motivo&&MOTIVOS.includes(e.motivo)?e.motivo:(e.motivo?'Outro':''),obs:e.obs||(e.motivo&&!MOTIVOS.includes(e.motivo)?e.motivo:'')};modalMotivo()}
+function modalMotivo(){const M=ui.mot,j=getJ(M.id);abre(`<h2>${M.desl?'Desligar '+esc(nomeD(j)):'Motivo da saída'}</h2><p class=muted style="margin-top:0">${M.desl?'Ele sai das cobranças e do sorteio. O histórico fica guardado e dá para reativar depois.':esc(nomeD(j))}</p>
+  <div class=muted>Por que saiu?</div><div class=chips>${MOTIVOS.map(m=>chip(m,M.m===m,`ui.mot.m='${m}';modalMotivo()`)).join('')}</div>
+  <label>Observação<input value="${esc(M.obs)}" placeholder="Ex.: brigou com fulano; 3 meses sem pagar..." oninput="ui.mot.obs=this.value"></label>
+  <div class=gap><button class="btn ${M.desl?'red':''}" onclick="salvarMotivo()">${M.desl?'Desligar':'Salvar'}</button><button class="btn ghost" onclick="fecha()">Cancelar</button></div>`)}
+function salvarMotivo(){const M=ui.mot,j=getJ(M.id);if(!M.m){toast('Escolha o motivo');return}const e=j.exclusao||{};
+  j.exclusao={data:e.data||j.desligadoEm||hoje(),motivo:M.m,obs:M.obs.trim()||undefined};
+  if(M.desl){j.ativo=false;j.desligadoEm=hoje();j.exclusao.data=hoje();ui.sel.delete(M.id)}save();fecha();render();toast(M.desl?nomeD(j)+' desligado':'Motivo salvo')}
+function guardaSaida(j){(j.saidas=j.saidas||[]).push({...(j.exclusao||{data:j.desligadoEm||'',motivo:'Motivo não informado'}),voltou:hoje()});delete j.exclusao}
+const txtSaida=j=>{const e=j.exclusao;if(!e)return j.desligadoEm?`Saiu em ${fmtData(j.desligadoEm)} · motivo não informado`:'Motivo não informado';return`Saiu em ${fmtData(e.data||j.desligadoEm||'')} · ${e.motivo}${e.obs?' — '+e.obs:''}`};
 
 /* ----- convidados ----- */
 const socios=()=>S.jogadores.filter(j=>!j.convidado);
@@ -660,9 +690,11 @@ function itemPres(j,dia){const atr=emAtraso(j),bloq=bloqueado(j),gk=j.pos==='gol
   return`<div class="pres ${sel?'on':''} ${bloq?'bloq':''}" data-n="${nk(j)}" onclick="togPres('${j.id}')">
   <div class=chk>${sel?(gk?ui.golOrdem.indexOf(j.id)+1:'✓'):(bloq?'🔒':'')}</div>
   <div class=grow>${nmH(j)}${!gk&&j.posicao?` <span class=muted>· ${esc(j.posicao)}</span>`:''}${bloq||fora||j.isento||j.convidado?`<div class=sub>${j.convidado?`<span class="tag gray">Convidado</span>${ui.conv&&ui.conv[j.id]===false?'<span class="tag yel">Paga depois</span>':ui.conv&&ui.conv[j.id]?`<span class="tag grn">Pagou ${brl(S.config.valorConvidado)}</span>`:''}`:''}${atr.length?`<span class="tag red">${txtAtraso(j,atr)}</span>`:''}${tagsCartao(j)}${fora&&!j.convidado?`<span class="tag yel">Plano: ${DIAS[j.plano].toLowerCase()}</span>`:''}${j.isento?'<span class="tag gray">Isento</span>':''}</div>`:''}</div>
-  ${bloq?btnBloq(j,'presenca'):''}</div>`}
+  ${bloq&&atr.length&&!cartoesAbertos(j).length&&!gk&&!S.modoBaba?`<button class="btn ghost sm" onclick="event.stopPropagation();confiar('${j.id}')">${ui.confia&&ui.confia.has(j.id)?'🤝 Na confiança ✓':'🤝 Na confiança'}</button>`:''}${bloq?btnBloq(j,'presenca'):''}</div>`}
+function confiar(id){ui.confia=ui.confia||new Set();if(ui.confia.has(id)){ui.confia.delete(id);ui.sel.delete(id);toast(nomeD(getJ(id))+' saiu da lista')}else{ui.confia.add(id);ui.sel.add(id);toast(`🤝 ${nomeD(getJ(id))} na confiança: tem de pagar até a 1ª partida dele, senão sai e leva 1 baba de suspensão`)}render()}
 function togPres(id){const j=getJ(id);if(j.convidado&&(ui.sel.has(id)||ui.golOrdem.includes(id))){ui.sel.delete(id);ui.golOrdem=ui.golOrdem.filter(x=>x!==id);if(ui.conv)delete ui.conv[id];render();toast(nomeD(j)+' saiu da lista');return}
-  if(bloqueado(j)){toast(msgBloq(j));return}
+  if(bloqueado(j)&&!(ui.confia&&ui.confia.has(id))){toast(msgBloq(j));return}
+  if(ui.confia&&ui.confia.has(id)&&ui.sel.has(id))ui.confia.delete(id);
   if(j.pos==='goleiro'){const i=ui.golOrdem.indexOf(id);i>=0?ui.golOrdem.splice(i,1):ui.golOrdem.push(id)}else ui.sel.has(id)?ui.sel.delete(id):ui.sel.add(id);render()}
 function rBaba(){
   if(S.atual)return rJogo();
@@ -698,20 +730,20 @@ function sortearBaba(){const k=linhaDoDia(ui.dataBaba),ids=[...ui.sel].filter(id
   const baba={id:uid(),data:ui.dataBaba,criado:Date.now(),presentes:[...ids,...gols],partidas:[],conv:{}};S.babas.push(baba);
   const convs=[...ids,...gols].map(getJ).filter(j=>j&&j.convidado);
   S.atual={babaId:baba.id,porTime:k,quadra:teams.slice(0,2),fila:teams.slice(2),filaGol:[...gols],golInicial:[...gols],
-    prox:teams.length+1,seqNext:seq,regra:regraDia(ui.dataBaba),ordem:g.flat(),presentes:[...ids,...gols],reservas:[],log:[],hist:[]};
+    prox:teams.length+1,seqNext:seq,regra:regraDia(ui.dataBaba),ordem:g.flat(),confia:[...(ui.confia||[])].filter(id=>ids.includes(id)),presentes:[...ids,...gols],reservas:[],log:[],hist:[]};
   convs.forEach(j=>registrarDiaria(j,!(ui.conv&&ui.conv[j.id]===false),baba.data));ui.conv={};
   atribuiGol();ui.sel.clear();ui.golOrdem=[];ui.busca='';save();if(temDOM)window.scrollTo(0,0);render()}
 function teamHTML(t,q,prox){const k=S.atual.porTime,f=k-t.jog.length;
   const ms=t.jog.map(p=>media(getJ(p.id)));const avg=ms.length?ms.reduce((a,b)=>a+b,0)/ms.length:0;
   return`<div class="team ${q?'quadra':''}"><h4>Time ${t.num} ${prox?'<span class="tag grn">Próximo</span>':''}${f>0?`<span class="tag yel">faltam ${f}</span>`:''}</h4>
   ${t.gol?`<div class="pl gk" onclick="opJog('${t.gol}')"><span class=n>GOL</span>${esc(nomeJ(t.gol))}${t.golTemp?' <span class="tag gray" style="font-size:10px">ajudando</span>':''}</div>`:`<div class="pl gk muted" onclick="escolherGol(${t.num})" style="cursor:pointer"><span class=n>GOL</span>sem goleiro · <u>escolher</u></div>`}
-  ${t.jog.map(p=>`<div class=pl onclick="opJog('${p.id}')" ${ehAus(p.id)?'style="opacity:.55"':''}><span class=n>${p.seq}</span>${esc(nomeJ(p.id))}${ehAus(p.id)?' <span class="tag red" style="font-size:10px">ausente</span>':ehTemp(p.id)?' <span class="tag gray" style="font-size:10px">reserva</span>':''}</div>`).join('')}
+  ${t.jog.map(p=>`<div class=pl onclick="opJog('${p.id}')" ${ehAus(p.id)?'style="opacity:.55"':''}><span class=n>${p.seq}</span>${esc(nomeJ(p.id))}${ehConf(p.id)?' <span class="tag yel" style="font-size:10px">🤝</span>':''}${ehAus(p.id)?' <span class="tag red" style="font-size:10px">ausente</span>':ehExp(p.id)?` <span class="tag red" style="font-size:10px" data-vate="${(S.atual.pendVerm.find(x=>x.id===p.id)||{}).ate}">🟥 ${fmtT(Math.max(0,(S.atual.pendVerm.find(x=>x.id===p.id)||{}).ate-tempoJogo()))}</span>`:''}</div>`).join('')}
   ${S.config.mostrarMedias&&!restrito()&&ms.length?`<div class=avg>Média ${avg.toFixed(1)}</div>`:''}</div>`}
 function rJogo(){const A=S.atual,b=babaAtual()||{data:hoje()};
   let h=`<div class=card><div class=row><div class=grow><h2 style="margin:0">Baba de ${fmtData(b.data)}</h2><div class=muted>${A.presentes.length} presentes · ${A.log.length} partida${A.log.length!==1?'s':''} · ${A.porTime} na linha</div></div><div class=gap style="flex-direction:column;gap:6px"><button class="btn ghost sm" onclick="compartilharTimes()">Enviar times</button>${S.modoBaba?'':`<button class="btn sec sm" onclick="ativarModoBaba()">🔒 Modo baba</button>`}</div></div></div>`;
   {const hj=aniversariantes(0).filter(x=>A.presentes.includes(x.j.id));if(hj.length)h+=`<div class=card style="border-color:var(--neon);padding:10px 14px">🎂 Hoje é aniversário de <b>${hj.map(x=>esc(nomeD(x.j))).join(' e ')}</b>! <a href="#" onclick="parabens();return false" style="color:var(--neon)">Mandar parabéns</a></div>`}
-  {const r=A.regra||'tempo',jr=A.jogo&&(A.jogo.regra||'tempo');
-   h+=`<div class=card style="padding:10px 14px"><div class=row style="flex-wrap:wrap;gap:6px"><span class=grow><b>Regra da partida</b></span><div class=seg>${[['tempo',nomeRegra('tempo')],['gols',nomeRegra('gols')]].map(([k,l])=>`<button class="${r===k?'on':''}" onclick="setRegra('${k}')">${l}</button>`).join('')}</div></div>${A.jogo&&jr!==r?`<div class=muted style="margin-top:6px">Partida atual segue em <b style="color:var(--tx)">${nomeRegra(jr,A.jogo.gl)}</b>. A próxima já começa em ${nomeRegra(r)}.</div>`:''}</div>`}
+  {const r=regraEf(),jr=A.jogo&&(A.jogo.regra||'tempo'),nT=[...A.quadra,...A.fila].filter(t=>t.jog.length).length,man=!!A.regraManual;
+   h+=`<div class=card style="padding:10px 14px"><div class=row style="flex-wrap:wrap;gap:6px"><span class=grow><b>Regra da partida</b><div class=muted style="font-size:12px">${man?'Escolhida na mão':`Automática: ${nT} times → ${nomeRegra(r)}`}</div></span><div class=seg><button class="${!man?'on':''}" onclick="setRegra('auto')">Auto</button>${[['tempo',nomeRegra('tempo')],['gols',nomeRegra('gols')]].map(([k,l])=>`<button class="${man&&r===k?'on':''}" onclick="setRegra('${k}')">${l}</button>`).join('')}</div></div>${A.jogo&&jr!==r?`<div class=muted style="margin-top:6px">Partida atual segue em <b style="color:var(--tx)">${nomeRegra(jr,A.jogo.gl)}</b>. A próxima começa em ${nomeRegra(r)}.</div>`:''}<div class=muted style="font-size:11px;margin-top:4px">Auto: até 4 times = ${nomeRegra('tempo')}; 5 times ou mais = ${nomeRegra('gols')}.</div></div>`}
   if(A.quadra.length===2){const[t1,t2]=A.quadra;
     if(A.jogo&&(A.jogo.ta!==t1.num||A.jogo.tb!==t2.num))A.jogo=null;
     const J=A.jogo;
@@ -729,9 +761,10 @@ function rJogo(){const A=S.atual,b=babaAtual()||{data:hoje()};
     <div class=res style="margin-top:0"><button class="btn sec" onclick="vencer(0)">Time ${t1.num} venceu</button><button class="btn sec" onclick="abrirEmpate()">Empate</button><button class="btn sec" onclick="vencer(1)">Time ${t2.num} venceu</button></div></div>`}
   else h+=`<div class=card><h3>Em quadra</h3>${A.quadra.map(t=>teamHTML(t,true)).join('')}<p class=muted>Não há times suficientes para uma partida. Use "+ Chegou alguém".</p></div>`;
   h+=`<div class=card><h3>Fila</h3>${A.fila.length?`<div class=fila>${A.fila.map((t,i)=>teamHTML(t,false,i===0)).join('')}</div>`:'<p class=muted style="margin:0">Ninguém esperando.</p>'}
+  ${(A.ausentes||[]).filter(x=>getJ(x)&&foraDaFila(x)).length?`<div style="margin-top:12px"><b>Ausentes</b> <span class=muted>(fora da fila; toque quando chegar)</span><div class=gap style="margin-top:6px">${A.ausentes.filter(x=>getJ(x)&&foraDaFila(x)).map(r=>`<button class="btn ghost sm" style="border-color:var(--r)" onclick="marcarChegouAus('${r}')">✅ ${esc(nomeJ(r))}${(A.ausInfo||{})[r]&&!(A.ausInfo[r].perdeu)?' · volta p/ Time '+A.ausInfo[r].num:''}</button>`).join('')}</div></div>`:''}
   ${(A.reservas||[]).length?`<div style="margin-top:12px"><b>Reservas</b> <span class=muted>(só entram se abrir vaga)</span><div class=gap style="margin-top:6px">${A.reservas.map(r=>`<button class="btn ghost sm" onclick="opJog('${r}')">${esc(nomeJ(r))}</button>`).join('')}</div></div>`:''}
   ${A.filaGol.length?`<p class=muted style="margin:10px 0 0">🧤 Goleiros esperando: ${A.filaGol.map(id=>esc(nomeJ(id))).join(', ')}</p>`:''}
-  <p class=muted style="margin:10px 0 0">Chegou depois do sorteio? Use "+ Chegou alguém". Para trocar um goleiro, toque no GOL do time. Quem estava na lista e não chegou: toque no nome › Ausente.</p></div>`;
+  <p class=muted style="margin:10px 0 0">Chegou alguém que não estava na lista? Use "+ Chegou alguém". Para trocar um goleiro, toque no GOL do time. Quem estava na lista e não chegou: toque no nome › Ausente.</p></div>`;
   h+=`<div class=gap style="margin-bottom:12px"><button class="btn sec" onclick="desfazer()" ${A.hist.length?'':'disabled'}>↶ Desfazer</button><button class="btn sec" onclick="abrirChegou()">+ Chegou alguém</button>${A.log.length?'':`<button class="btn ghost" onclick="refazerSorteio()">Refazer sorteio</button>`}<button class="btn red" onclick="encerrar()">Encerrar baba</button></div>`;
   if(A.log.length)h+=`<div class=card><h3>Partidas</h3><div class=list>${A.log.map((p,i)=>`<div class=it style="cursor:default"><b>${i+1}.</b><div class=grow>${linhaPartida(p)}</div>${p.v?`<span class="tag grn">Time ${p.v} venceu</span>`:`<span class="tag yel">Empate · par/ímpar: T${p.par}</span>`}</div>`).reverse().join('')}</div></div>`;
   return h}
@@ -775,12 +808,28 @@ function voltarOriginal(id){const A=S.atual;if(!antesJogo()||!(A.ordem||[]).incl
   ids=ids.filter(x=>x!==id);const r=A.ordem.indexOf(id);const k=ids.filter(x=>A.ordem.includes(x)&&A.ordem.indexOf(x)<r).length;
   let idx=0,c=0;for(;idx<ids.length;idx++){if(c>=k)break;if(A.ordem.includes(ids[idx])&&A.ordem.indexOf(ids[idx])<r)c++}
   ids.splice(idx,0,id);aplicaSeq(pos,ids);const o=seqPos().find(o=>o.t.jog[o.i].id===id);fecha();sync();toast(`↩️ ${nomeJ(id)} voltou para a posição do sorteio (Time ${o?o.t.num:'?'})`)}
+const ehExp=id=>(S.atual&&(S.atual.pendVerm||[])).some?(S.atual.pendVerm||[]).some(p=>p.id===id):false;
+function expulsa2min(id){const A=S.atual;(A.pendVerm=A.pendVerm||[]).push({id,ate:tempoJogo()+120});save()}
+function processaVerm(id,silencioso){const A=S.atual;A.pendVerm=(A.pendVerm||[]).filter(p=>p.id!==id);const t=A.quadra.find(t=>t.jog.some(p=>p.id===id))||[...A.fila].find(t=>t.jog.some(p=>p.id===id));
+  const antes=t?new Set(t.jog.map(p=>p.id)):new Set();tiraDaLinha(id);const novo=t?t.jog.map(p=>p.id).find(x=>!antes.has(x)):null;
+  if(!silencioso){save();render();toast(`⏱ 2 minutos: ${novo?nomeJ(novo)+' entrou no lugar de '+nomeJ(id):nomeJ(id)+' saiu (sem substituto)'}`)}}
+const ehConf=id=>!!S.atual&&(S.atual.confia||[]).includes(id);
+function limpaConfia(){const A=S.atual;if(A&&A.confia)A.confia=A.confia.filter(x=>getJ(x)&&emAtraso(getJ(x)).length)}
+function naoPagou(id,semSync){const A=S.atual,b=babaAtual();A.confia=(A.confia||[]).filter(x=>x!==id);
+  criaCartao(id,'susp',1,'confianca',(b||{}).data||hoje(),'Na confiança: não pagou no baba');
+  A.presentes=A.presentes.filter(x=>x!==id);if(b)b.presentes=b.presentes.filter(x=>x!==id);ui.sel&&ui.sel.delete(id);
+  if(A.reservas&&A.reservas.includes(id))A.reservas=A.reservas.filter(x=>x!==id);else tiraSemReserva(id);puxaReservas();
+  if(!semSync){fecha();sync();toast(`🚫 ${nomeJ(id)} não pagou: saiu do baba e levou 1 baba de suspensão`);setTimeout(avisaExpulsos,500)}}
+function modalConfia(L){abre(`<h2>🤝 Na confiança</h2><p>Antes de começar, estes jogadores precisam pagar a mensalidade:</p>
+  ${L.map(id=>`<div class=pres style="cursor:default"><div class=chk>🤝</div><div class=grow><b>${esc(nomeJ(id))}</b><div class=muted>${txtAtraso(getJ(id),emAtraso(getJ(id)))}</div></div></div><div class=gap style="margin:-4px 0 10px"><button class="btn sm" onclick="fecha();abrirReceber('${id}',null,'confia')">💰 Pagou agora</button><button class="btn red sm" onclick="naoPagou('${id}')">🚫 Não pagou</button></div>`).join('')}
+  <button class="btn ghost block" onclick="fecha()">Voltar</button>`)}
 function opJog(id){const A=S.atual,j=getJ(id),gk=j&&j.pos==='goleiro',res=(A.reservas||[]).includes(id);const R=A.reservas||[];
   let b='';
   if(res)b=`<button class="btn red" onclick="removerDoBaba('${id}')">Foi embora</button>`;
   else if(golDe(id)&&golDe(id).golTemp&&!gk)b=`<button class="btn sec block" style="margin-bottom:8px" onclick="escolherGol(${golDe(id).num})">🧤 Trocar goleiro deste time</button><button class="btn ghost block" onclick="definirGol(${golDe(id).num},'')">Sair do gol (volta só para o time dele)</button>`;
   else if(gk||golDe(id))b=`<button class="btn sec block" style="margin-bottom:8px" onclick="escolherGol(${(golDe(id)||{}).num||0})">🧤 Trocar goleiro deste time</button><button class="btn red" onclick="removerDoBaba('${id}')">Saiu ou machucou${gk?' (entra o próximo goleiro)':''}</button>`;
   else if(ehAus(id))b=`<button class="btn block" onclick="marcarChegouAus('${id}')">✅ Chegou (passa na frente dos ausentes)</button>`;
+  else if(ehConf(id)&&emAtraso(j).length)b=`<p class=muted style="margin:0 0 8px;width:100%">🤝 Na confiança: tem de pagar até a 1ª partida dele.</p><button class="btn block" style="margin-bottom:8px" onclick="fecha();abrirReceber('${id}',null,'confia')">💰 Pagou agora</button><button class="btn red block" onclick="naoPagou('${id}')">🚫 Não pagou (sai e leva 1 baba de suspensão)</button>`;
   else{b=`<button class="btn sec block" style="margin-bottom:8px" onclick="marcarAusente('${id}')">🚫 Ausente (nome na lista, não chegou)</button><button class="btn red block" onclick="sairComVez('${id}')">Saiu ou machucou (${R.length?'entra o reserva '+esc(nomeJ(R[0])):'entra o jogador da vez'})</button>`;
     if(R.length>1)b+=`<p style="margin:14px 0 6px"><b>Ou escolher outro reserva:</b></p>`+R.map(r=>`<button class="btn sec" style="margin:0 6px 6px 0" onclick="darVaga('${id}','${r}')">${esc(nomeJ(r))}</button>`).join('')}
   if(!gk&&!golDe(id)&&!ehAus(id))b+=`<div class=gap style="margin-top:10px;width:100%"><button class="btn sec" style="flex:1" onclick="abrirTroca('${id}')">🔄 Trocar de lugar</button>${antesJogo()&&(A.ordem||[]).includes(id)&&!res?`<button class="btn sec" style="flex:1" onclick="voltarOriginal('${id}')">↩️ Voltar à posição original</button>`:''}</div>`;
@@ -792,7 +841,7 @@ function abrirChegou(manter){const A=S.atual;if(!manter)ui.passouTol=atrasadoAgo
   const L=fora.filter(j=>j.pos!=='goleiro'),G=fora.filter(j=>j.pos==='goleiro');
   const tol=S.config.tolerancia;
   abre(`<h2>Quem chegou?</h2>
-  <p class=muted style="margin-top:0">Não estava na lista do sorteio: fica na <b>reserva</b>. Entra na vaga de quem desistir, se machucar ou estiver ausente, por ordem de chegada. Goleiro entra na fila de goleiros.</p>
+  <p class=muted style="margin-top:0">Jogador <b>fora da lista</b> (não colocou o nome na lista do sorteio). <b>Antes da 1ª partida</b>, completa ou forma time. <b>Depois</b>, completa o último time se estiver incompleto; se não, fica na <b>reserva</b> e só entra se alguém desistir ou se machucar, por ordem de chegada. Goleiro entra na fila de goleiros.</p>
   <button class="btn sec block" style="margin-bottom:12px" onclick="abrirConvidado('chegou')">+ Chegou um convidado (${brl(S.config.valorConvidado)})</button>
   ${L.length?'<h3>Linha</h3>'+L.map(it).join(''):''}${G.length?'<h3 style="margin-top:12px">Goleiros</h3>'+G.map(it).join(''):''}${fora.length?'':'<p class=muted>Todos os jogadores ativos já estão no baba.</p>'}
   <button class="btn ghost block" style="margin-top:10px" onclick="fecha()">Fechar</button>`)}
@@ -809,6 +858,7 @@ function modalEncAus(){const aus=(S.atual.ausentes||[]).filter(id=>getJ(id));
 function encerrarFim(direto){const fim=()=>{const A=S.atual,b=babaAtual(),aus=(A.ausentes||[]).filter(id=>getJ(id));
     aus.forEach(id=>{if(ui.encAus&&ui.encAus.has(id))criaCartao(id,'susp',1,'ausente',(b||{}).data||hoje(),'Faltou ao baba (nome na lista)')});
     if(b)b.presentes=b.presentes.filter(id=>!aus.includes(id));
+    limpaConfia();(A.confia||[]).slice().forEach(id=>naoPagou(id,true));
     S.atual=null;save();fecha();render();toast('Baba encerrado e salvo');setTimeout(avisaExpulsos,500)};
   if(direto)return fim();confirmar('Encerrar o baba? A presença e as partidas ficam salvas no histórico.',fim,'Encerrar',true)}
 function compartilharTimes(){const A=S.atual,b=babaAtual();let t=`⚽ DEU BABA — ACP\nBaba de ${fmtData(b.data)}\n`;
@@ -841,7 +891,7 @@ function confirmarReceber(){const{id,ctx}=ui.rec,j=getJ(id);const L=recLinhas().
     const extra=ehParc?{devido:dev}:{},rot=ehParc?(v<faltaMes(j,m)-0.005?' (parcial)':' (restante)'):'';
     S.lanc.push(cred?{id:uid(),tipo:'t',cat:'Mensalidade',de:'Amistoso',para:'Associação',desc:`Mensalidade ${nomeMes(m)}${rot} — ${nomeD(j)} (crédito do amistoso)`,valor:v,data:d,jogId:j.id,mes:m,...extra}
     :{id:uid(),tipo:'e',cat:'Mensalidade',caixa:'Associação',desc:`Mensalidade ${nomeMes(m)}${rot} — ${nomeD(j)}`,valor:v,data:d,jogId:j.id,mes:m,...extra})});
-  save();fecha();toast(`${brl(L.reduce((t,x)=>t+x.v,0))} recebido de ${nomeD(j)}${parc?' · parcial, ainda falta':''}`);
+  save();limpaConfia();fecha();toast(`${brl(L.reduce((t,x)=>t+x.v,0))} recebido de ${nomeD(j)}${parc?' · parcial, ainda falta':''}`);
   if(ctx==='presenca'&&!emAtraso(j).length){if(j.pos==='goleiro'){if(!ui.golOrdem.includes(id))ui.golOrdem.push(id)}else ui.sel.add(id)}
   if(ctx==='chegou'&&S.atual&&!emAtraso(j).length){chegou(id);return}
   render()}
@@ -852,8 +902,8 @@ function rJog(){if(ui.jogView==='export')return rExport();const f=ui.filtroJog;l
   const nA=S.jogadores.filter(j=>j.ativo&&!j.convidado).length;
   let h=`<div class=row style="margin-bottom:10px"><div class=grow><h2 style="margin:0">Jogadores</h2><div class=muted>${nA} ativos</div></div><div class=gap style="flex-direction:column;gap:6px;align-items:stretch"><button class=btn onclick="abrirJog()">+ Novo</button><button class="btn sec sm" onclick="abrirExport()">📄 Exportar</button></div></div>`;
   h+=`<input placeholder="🔎 Buscar..." value="${esc(ui.buscaJ)}" oninput="ui.buscaJ=this.value;filtrar(this.value)" style="margin-bottom:10px">`;
-  h+=`<div class=seg style="margin-bottom:10px">${[['todos','Todos'],['linha','Linha'],['goleiro','Goleiros'],['org','Organização'],['convidados','Convidados'],['inativos','Inativos']].map(([k,l])=>`<button class="${f===k?'on':''}" onclick="ui.filtroJog='${k}';render()">${l}</button>`).join('')}</div>`;
-  h+=`<div class="card list" style="padding:4px 12px">${js.map(j=>{const atr=emAtraso(j);return`<div class=it data-n="${nk(j)}" onclick="abrirFicha('${j.id}')"><div class=grow>${nmH(j)}${j.time?` <span class=muted style="font-size:12px">❤️ ${esc(j.time)}</span>`:''}<div class=sub>${j.diretor?'<span class="tag grn">Diretor</span>':''}${j.convidado?'<span class="tag gray">Convidado</span>':''}${j.pos==='goleiro'?'<span class="tag yel">Goleiro</span>':j.posicao?`<span class="tag grn">${esc(j.posicao)}</span>`:''}${j.convidado?'':`<span class="tag gray">${DIAS[j.plano]}</span>`}${j.isento?'<span class="tag gray">Isento</span>':''}${idade(j.nasc)!=null?`<span class="tag gray">${idade(j.nasc)} anos</span>`:''}${atr.length?`<span class="tag red">${atr.length} em atraso</span>`:''}</div></div><div class=badge>${media(j).toFixed(1)}</div></div>`}).join('')||'<p class=muted>Nenhum jogador aqui.</p>'}</div>`;
+  h+=`<div class=seg style="margin-bottom:10px">${[['todos','Todos'],['linha','Linha'],['goleiro','Goleiros'],['org','Organização'],['convidados','Convidados'],['inativos','Ex-jogadores']].map(([k,l])=>`<button class="${f===k?'on':''}" onclick="ui.filtroJog='${k}';render()">${l}</button>`).join('')}</div>`;
+  h+=`<div class="card list" style="padding:4px 12px">${js.map(j=>{const atr=emAtraso(j);return`<div class=it data-n="${nk(j)}" onclick="abrirFicha('${j.id}')"><div class=grow>${nmH(j)}${j.time?` <span class=muted style="font-size:12px">❤️ ${esc(j.time)}</span>`:''}<div class=sub>${!j.ativo&&!j.convidado?`<span class="tag red">${esc(txtSaida(j))}</span>`:''}${j.diretor?'<span class="tag grn">Diretor</span>':''}${j.convidado?'<span class="tag gray">Convidado</span>':''}${j.pos==='goleiro'?'<span class="tag yel">Goleiro</span>':j.posicao?`<span class="tag grn">${esc(j.posicao)}</span>`:''}${j.convidado?'':`<span class="tag gray">${DIAS[j.plano]}</span>`}${j.isento?'<span class="tag gray">Isento</span>':''}${idade(j.nasc)!=null?`<span class="tag gray">${idade(j.nasc)} anos</span>`:''}${atr.length?`<span class="tag red">${atr.length} em atraso</span>`:''}</div></div><div class=badge>${media(j).toFixed(1)}</div></div>`}).join('')||'<p class=muted>Nenhum jogador aqui.</p>'}</div>`;
   if(js.length)h+=`<p class=muted style="text-align:center">O número à direita é o nível (média da avaliação da diretoria). Toque no jogador para ver a ficha.</p>`;
   return h}
 /* ----- imagens (foto e logo) ----- */
@@ -927,7 +977,7 @@ function abrirFicha(id){const j=getJ(id),st=statsJog(id),a=idade(j.nasc);
    <div class=sub style="margin-top:6px">${j.pos==='goleiro'?'<span class="tag yel">Goleiro</span>':j.posicao?`<span class="tag grn">${esc(j.posicao)}</span>`:''}${j.diretor?'<span class="tag grn">Diretor</span>':''}${j.convidado?'<span class="tag gray">Convidado</span>':`<span class="tag gray">${DIAS[j.plano]}</span>`}${a!=null?`<span class="tag gray">${a} anos</span>`:''}</div>
    ${j.time?`<div class=muted style="margin-top:6px">❤️ ${esc(j.time)}</div>`:''}</div>
    <div style="text-align:center"><div class=badge style="font-size:34px;padding:6px 10px 2px;min-width:64px">${media(j).toFixed(1)}</div><div class=muted style="font-size:11px;margin-top:3px">NÍVEL</div></div></div>
-  ${!j.convidado&&!restrito()?`<p class=muted style="margin:6px 0 0">Punições em ${hoje().slice(0,4)}: <b style="color:${punicoes(j).length>=3?'var(--r)':'var(--tx)'}">${punicoes(j).length} de ${LIM_PUN}</b>${j.exclusao?` · <span style="color:var(--r)">excluído em ${fmtData(j.exclusao.data)} (${esc(j.exclusao.motivo)})</span>`:''}</p>`:''}<div style="margin:10px -6px 4px">${radarSVG(j.notas)}</div>
+  ${!j.convidado&&!restrito()?`<p class=muted style="margin:6px 0 0">Punições em ${hoje().slice(0,4)}: <b style="color:${punicoes(j).length>=3?'var(--r)':'var(--tx)'}">${punicoes(j).length} de ${LIM_PUN}</b></p>`:''}${(j.saidas||[]).length?`<p class=muted style="margin:6px 0 0">Já saiu do grupo antes: ${j.saidas.map(x=>`${fmtData(x.data||'')} (${esc(x.motivo||'')}${x.obs?' — '+esc(x.obs):''}), voltou em ${fmtData(x.voltou)}`).join('; ')}</p>`:''}${!j.ativo?`<div class=card style="border-color:var(--r);padding:10px 12px;margin:8px 0"><b style="color:#ff7a7a">Ex-jogador</b><div class=muted>${esc(txtSaida(j))}</div>${S.modoBaba||restrito()?'':`<button class="btn ghost sm" style="margin-top:6px" onclick="abrirMotivo('${j.id}',false)">✏️ ${j.exclusao?'Editar':'Informar'} motivo da saída</button>`}</div>`:''}<div style="margin:10px -6px 4px">${radarSVG(j.notas)}</div>
   <div class=stats style="grid-template-columns:repeat(4,1fr);gap:6px">${box('Jogos',st.jg)}${box('Vitórias',st.vit)}${box('Gols',st.gols)}${box(j.pos==='goleiro'?'Defesas':'Assist.',j.pos==='goleiro'?st.def:st.ast)}</div>
   ${st.am||st.ve?`<p class=muted style="margin:0 0 10px">Cartões: ${st.am?'🟨 '+st.am:''} ${st.ve?'🟥 '+st.ve:''}</p>`:''}
   ${(()=>{const ab=cartoesAbertos(j);return ab.length?`<div class=sub style="margin:0 0 10px">${ab.map(c=>`<span class="tag red" style="cursor:pointer" onclick="abrirCartaoPag('${c.id}','')">${COR[c.tipo]} ${suspRest(c)?txtSusp(suspRest(c)):''}${suspRest(c)&&!c.pago?' · ':''}${!c.pago?'a pagar':''}</span>`).join('')}</div>`:''})()}
@@ -956,10 +1006,14 @@ function abrirJog(id){_fotoNova=undefined;const j=id?getJ(id):{nome:'',pos:'linh
   ${cs.map((c,i)=>{const v=j.notas&&j.notas[c]!=null?j.notas[c]:5;return`<div class=slider><div class=row><span>${esc(c)}</span><b id=sv${i}>${v}</b></div><input type=range min=1 max=10 step=1 value="${v}" data-c="${esc(c)}" oninput="document.getElementById('sv${i}').textContent=this.value;medEd()"></div>`}).join('')||'<p class=muted>Nenhum critério. Configure em Mais › Configurações.</p>'}</div>
   <div class=gap><button class=btn onclick="salvarJog('${id||''}')">Salvar</button>${id?`<button class="btn red" onclick="excluirJog('${id}')">Excluir</button>`:''}<button class="btn ghost" onclick="fecha()">Cancelar</button></div>`);medEd()}
 function medEd(){const notas={};document.querySelectorAll('#sheet input[type=range]').forEach(r=>notas[r.dataset.c]=+r.value);const nz=document.getElementById('jnasc');const e=document.getElementById('jmed');if(e)e.textContent=mediaDe(notas,nz?nz.value:'').toFixed(1)}
+function reativarEx(id){const j=getJ(id);confirmar(`Reativar ${esc(nomeD(j))}? ${esc(txtSaida(j))}`,()=>{j.ativo=true;j.reativadoEm=hoje();guardaSaida(j);save();fecha();render();toast(nomeD(j)+' reativado')},'Reativar')}
 function salvarJog(id){const v=x=>document.getElementById(x);const nome=v('jn').value.trim();if(!nome){toast('Informe o nome');return}
   const notas={};document.querySelectorAll('#sheet input[type=range]').forEach(r=>notas[r.dataset.c]=+r.value);
   const posicao=v('jp').value;const d={apelido:v('japl').value.trim(),...(_fotoNova!==undefined?{foto:_fotoNova||''}:{}),time:v('jtime').value.trim(),diretor:v('jdir').checked,convidado:v('jcv').checked,nasc:v('jnasc').value||'',nome,posicao,pos:norm(posicao)==='goleiro'?'goleiro':norm(posicao)==='organizacao'?'org':'linha',plano:v('jpl').value,inicio:/^\d{4}-\d{2}$/.test(v('ji').value)?v('ji').value:mesAtual(),tel:v('jt').value.trim(),isento:v('jis').checked,ativo:v('ja').checked};
-  if(id){const j=getJ(id);if(!j.ativo&&d.ativo){j.reativadoEm=hoje();delete j.exclusao}Object.assign(j,d);j.notas=Object.assign(j.notas||{},notas)}else S.jogadores.push({id:uid(),...d,notas});
+  if(!id&&!ui.forcaNovo){const n1=norm(nome),ex=S.jogadores.filter(x=>!x.ativo&&!x.convidado&&(()=>{const a=norm(x.nome+' '+(x.apelido||'')),pn=n1.split(/\s+/)[0];return a.includes(n1)||n1.includes(norm(x.nome))||(pn.length>2&&a.split(/\s+/).includes(pn))})());
+    if(ex.length){ui.novoPend={d,notas};abre(`<h2>⚠️ Já foi do grupo?</h2><p>Encontrei ex-jogador${ex.length>1?'es':''} com nome parecido:</p>${ex.map(x=>`<div class=card style="padding:10px 12px;margin:6px 0">${nmH(x)}<div class=muted>${esc(txtSaida(x))}</div><button class="btn sec sm" style="margin-top:6px" onclick="reativarEx('${x.id}')">Reativar este cadastro</button></div>`).join('')}
+      <div class=gap style="margin-top:8px"><button class=btn onclick="ui.forcaNovo=true;S.jogadores.push({id:uid(),...ui.novoPend.d,notas:ui.novoPend.notas});ui.forcaNovo=false;save();fecha();render();toast('Jogador salvo')">É outra pessoa, cadastrar</button><button class="btn ghost" onclick="fecha()">Cancelar</button></div>`);return}}
+  if(id){const j=getJ(id);if(!j.ativo&&d.ativo){j.reativadoEm=hoje();guardaSaida(j)}Object.assign(j,d);j.notas=Object.assign(j.notas||{},notas)}else S.jogadores.push({id:uid(),...d,notas});
   save();fecha();render();toast('Jogador salvo')}
 function excluirJog(id){confirmar('Excluir este jogador? Os pagamentos já lançados continuam no caixa.<br><br><span class=muted>Se ele só parou de vir, prefira desmarcar "Ativo".</span>',()=>{S.jogadores=S.jogadores.filter(j=>j.id!==id);ui.sel.delete(id);save();render()},'Excluir',true)}
 
@@ -1397,6 +1451,7 @@ if(temDOM&&document.getElementById('app')){render();setTimeout(avisaExpulsos,120
     setInterval(()=>reg.update().catch(()=>{}),30*60*1000)}).catch(()=>{});
     let rec=false;const tinha=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rec||!tinha)return;rec=true;location.reload()})}
   setInterval(()=>{const A=S.atual;if(!A||!A.jogo)return;const t=tempoJogo(),e=document.getElementById('crono');if(e)e.textContent=fmtT(t);
+    (A.pendVerm||[]).filter(p=>t>=p.ate).forEach(p=>processaVerm(p.id));document.querySelectorAll('[data-vate]').forEach(el=>{el.textContent='🟥 '+fmtT(Math.max(0,+el.dataset.vate-t))});
     const d=+S.config.duracao*60;if(d&&t>=d){if(e)e.classList.add('over');if(!A.jogo.avisado){A.jogo.avisado=true;save();try{navigator.vibrate&&navigator.vibrate([500,200,500,200,500])}catch(x){}toast('⏱ Tempo esgotado!')}}},1000)}
 </script>
 </body>
