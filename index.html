@@ -134,7 +134,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <script>
 /* ===================== utilidades ===================== */
 const KEY='acp_controle_v1';
-const APP_VERSION='1.2.9';
+const APP_VERSION='1.3.0';
 const TIMES_BR=["Flamengo|RJ","Fluminense|RJ","Vasco da Gama|RJ","Botafogo|RJ","America-RJ|RJ","Bangu|RJ","Madureira|RJ","Volta Redonda|RJ","Nova Iguaçu|RJ","Portuguesa-RJ|RJ","Boavista|RJ","Olaria|RJ","Bonsucesso|RJ","São Cristóvão|RJ","Audax Rio|RJ","Sampaio Corrêa-RJ|RJ","Maricá|RJ","Corinthians|SP","Palmeiras|SP","São Paulo|SP","Santos|SP","Red Bull Bragantino|SP","Ponte Preta|SP","Guarani|SP","Portuguesa|SP","Mirassol|SP","Novorizontino|SP","Ituano|SP","Botafogo-SP|SP","Ferroviária|SP","Juventus-SP|SP","XV de Piracicaba|SP","São Bento|SP","Santo André|SP","São Caetano|SP","Oeste|SP","Inter de Limeira|SP","Água Santa|SP","Noroeste|SP","Comercial-SP|SP","América-SP|SP","Paulista|SP","Velo Clube|SP","Capivariano|SP","Primavera-SP|SP","Monte Azul|SP","Marília|SP","Taubaté|SP","Atlético Mineiro|MG","Cruzeiro|MG","América-MG|MG","Tombense|MG","Athletic Club|MG","Ipatinga|MG","Villa Nova|MG","Uberlândia|MG","URT|MG","Pouso Alegre|MG","Democrata-GV|MG","Caldense|MG","Boa Esporte|MG","Tupi|MG","Patrocinense|MG","Itabirito|MG","Grêmio|RS","Internacional|RS","Juventude|RS","Caxias|RS","Brasil de Pelotas|RS","Ypiranga-RS|RS","São José-RS|RS","Novo Hamburgo|RS","Esportivo|RS","Pelotas|RS","Aimoré|RS","Guarany de Bagé|RS","São Luiz|RS","Avenida|RS","Athletico Paranaense|PR","Coritiba|PR","Paraná Clube|PR","Operário Ferroviário|PR","Londrina|PR","Cascavel|PR","Maringá|PR","Cianorte|PR","Azuriz|PR","FC Cascavel|PR","Rio Branco-PR|PR","Avaí|SC","Figueirense|SC","Chapecoense|SC","Criciúma|SC","Joinville|SC","Brusque|SC","Hercílio Luz|SC","Marcílio Dias|SC","Barra-SC|SC","Concórdia|SC","Bahia|BA","Vitória|BA","Jacuipense|BA","Juazeirense|BA","Atlético de Alagoinhas|BA","Bahia de Feira|BA","Barcelona de Ilhéus|BA","Jequié|BA","Porto-BA|BA","Sport|PE","Náutico|PE","Santa Cruz|PE","Retrô|PE","Central|PE","Salgueiro|PE","Afogados|PE","Petrolina|PE","Maguary|PE","Sete de Setembro|PE","Vitória das Tabocas|PE","Decisão|PE","Íbis|PE","Porto-PE|PE","Belo Jardim|PE","Serra Talhada|PE","Flamengo de Arcoverde|PE","Ceará|CE","Fortaleza|CE","Ferroviário|CE","Floresta-CE|CE","Iguatu|CE","Icasa|CE","Caucaia|CE","Maracanã-CE|CE","Pacajus|CE","Atlético Cearense|CE","Barbalha|CE","Horizonte|CE","CRB|AL","CSA|AL","ASA|AL","Murici|AL","CSE|AL","Coruripe|AL","Sergipe|SE","Confiança|SE","Itabaiana|SE","Lagarto|SE","Treze|PB","Campinense|PB","Botafogo-PB|PB","Sousa|PB","Serra Branca|PB","Nacional de Patos|PB","ABC|RN","América-RN|RN","Potiguar de Mossoró|RN","Globo FC|RN","Santa Cruz de Natal|RN","Laguna|RN","Sampaio Corrêa|MA","Moto Club|MA","Maranhão|MA","IAPE|MA","Imperatriz|MA","Juventude Samas|MA","Altos|PI","River-PI|PI","Parnahyba|PI","Fluminense-PI|PI","Piauí|PI","4 de Julho|PI","Paysandu|PA","Remo|PA","Tuna Luso|PA","Águia de Marabá|PA","Cametá|PA","Castanhal|PA","Bragantino-PA|PA","São Francisco-PA|PA","Amazonas FC|AM","Manaus FC|AM","Nacional-AM|AM","São Raimundo-AM|AM","Princesa do Solimões|AM","Fast Clube|AM","Goiás|GO","Atlético Goianiense|GO","Vila Nova|GO","Aparecidense|GO","Anápolis|GO","Goiânia|GO","CRAC|GO","Iporá|GO","Inhumas|GO","Brasiliense|DF","Gama|DF","Ceilândia|DF","Real Brasília|DF","Capital-DF|DF","Brasília|DF","Cuiabá|MT","Mixto|MT","Operário-MT|MT","União Rondonópolis|MT","Luverdense|MT","Primavera-MT|MT","Nova Mutum|MT","Operário-MS|MS","Comercial-MS|MS","Costa Rica-MS|MS","Ivinhema|MS","Rio Branco-ES|ES","Desportiva Ferroviária|ES","Vitória-ES|ES","Real Noroeste|ES","Porto Vitória|ES","Nova Venécia|ES","Tocantinópolis|TO","Palmas|TO","Capital-TO|TO","Interporto|TO","Gurupi|TO","Rio Branco-AC|AC","Galvez|AC","Humaitá-AC|AC","Independência-AC|AC","Porto Velho|RO","Ji-Paraná|RO","Guaporé|RO","Real Ariquemes|RO","São Raimundo-RR|RR","Monte Roraima|RR","GAS|RR","Trem|AP","Ypiranga-AP|AP","Santana|AP","Oratório|AP"].map(x=>{const[n,u]=x.split('|');return{n,u}});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -480,6 +480,10 @@ function removerDoBaba(id,noSnap){const A=S.atual;if(!noSnap)snap();A.filaGol=A.
 let tab='baba';
 const ui={mesMens:mesAtual(),mesCaixa:mesAtual(),mesFreq:mesAtual(),filtroMens:'todos',filtroJog:'todos',busca:'',buscaJ:'',
   sel:new Set(),golOrdem:[],dataBaba:hoje(),balancear:true,porTime:+S.config.porTime||5,mais:'menu',rec:null};
+const LISTA_K='acp_lista_v1';
+try{const L=JSON.parse(localStorage.getItem(LISTA_K)||'null');if(L&&L.data>=hoje()){ui.dataBaba=L.data;ui.sel=new Set(L.sel||[]);ui.golOrdem=L.gol||[];ui.confia=new Set(L.confia||[]);ui.conv=L.conv||{}}}catch(e){}
+function salvaLista(){try{if(S.atual||(!ui.sel.size&&!ui.golOrdem.length)){localStorage.removeItem(LISTA_K);return}
+  localStorage.setItem(LISTA_K,JSON.stringify({data:ui.dataBaba,sel:[...ui.sel],gol:ui.golOrdem,confia:[...(ui.confia||[])],conv:ui.conv||{}}))}catch(e){}}
 let _cb=null;
 function toast(t){if(!temDOM)return;const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2300)}
 function abre(h){document.getElementById('sheet').innerHTML=h;document.getElementById('modal').classList.remove('hidden')}
@@ -496,7 +500,7 @@ function avisos(){let h='';if(!salvaOk)h+=`<div class=warn><b>Atenção:</b> est
   const ub=S.config.ultimoBackup;const dias=ub?Math.floor((Date.now()-new Date(ub))/864e5):null;
   if(!restrito()&&!S.modoBaba&&S.jogadores.length&&(dias===null||dias>=7)&&!(tab==='baba'&&S.atual))h+=`<div class=warn>💾 ${dias===null?'Você ainda não fez nenhum backup.':`Último backup há ${dias} dias.`} Os dados ficam só neste aparelho. <a href="#" onclick="go('mais');return false" style="color:inherit;font-weight:700">Fazer backup</a></div>`;
   return h}
-function render(){if(!temDOM)return;const y=window.scrollY;
+function render(){if(!temDOM)return;salvaLista();const y=window.scrollY;
   if(restrito()&&!['baba','mens','mais'].includes(tab))tab='baba';
   {const bm=document.querySelector('#nav button[data-t=mens]');if(bm)bm.lastChild.textContent=restrito()?'Receber':'Mensalidades'}
   if(S.modoBaba&&!['baba','mais'].includes(tab))tab='baba';
@@ -709,7 +713,7 @@ function rBaba(){
   const nAtr=at.filter(j=>bloqueado(j)).length;
   let h=(S.modoBaba?'':cardAluguel()+cardExclusoes()+cardDoisMeses())+aniv+`<div class=card><div class=row><div class=grow><h2 style="margin:0">Novo baba</h2><div class=muted>${dia?(dia==='ter'?'Terça':'Sábado'):'Atenção: não é terça nem sábado'}${nAtr?` · <span style="color:var(--r)">${nAtr} bloqueado${nAtr>1?'s':''}</span>`:''}</div></div><input type=date style="width:auto" value="${ui.dataBaba}" onchange="ui.dataBaba=this.value||hoje();render()"></div></div>`;
   h+=`<input placeholder="🔎 Buscar jogador..." value="${esc(ui.busca)}" oninput="ui.busca=this.value;filtrar(this.value)" style="margin-bottom:10px">`;
-  h+=`<div class=row style="margin:4px 2px 8px"><h3 class=grow style="margin:0">Jogadores de linha <span class=muted>(${ui.sel.size} marcados)</span></h3>${ui.sel.size?`<button class="btn ghost sm" onclick="ui.sel.clear();render()">Limpar</button>`:''}</div>`;
+  h+=`<div class=row style="margin:4px 2px 8px"><h3 class=grow style="margin:0">Jogadores de linha <span class=muted>(${ui.sel.size} marcados)</span></h3>${ui.sel.size?`<button class="btn ghost sm" onclick="ui.sel.clear();ui.confia&&ui.confia.clear();render()">Limpar</button>`:''}</div>`;
   {const doDia=j=>!dia||j.plano==='ambos'||j.plano===dia;const L1=L.filter(doDia),L2=L.filter(j=>!doDia(j));
    h+=L1.map(j=>itemPres(j,dia)).join('')||(L2.length?'':'<p class=muted>Nenhum jogador de linha cadastrado.</p>');
    if(L2.length)h+=`<h3 style="margin:16px 2px 2px">Jogadores ${dia==='sab'?'da terça':'do sábado'} <span class=muted>(${L2.length})</span></h3><p class=muted style="margin:0 2px 8px">São de outro dia, mas podem jogar hoje: é só marcar.</p><div style="opacity:.8">`+L2.map(j=>itemPres(j,dia)).join('')+'</div>'}
@@ -740,7 +744,7 @@ function sortearBaba(){const k=linhaDoDia(ui.dataBaba),ids=[...ui.sel].filter(id
   S.atual={babaId:baba.id,porTime:k,quadra:teams.slice(0,2),fila:teams.slice(2),filaGol:[...gols],golInicial:[...gols],
     prox:teams.length+1,seqNext:seq,regra:regraDia(ui.dataBaba),ordem:g.flat(),confia:[...(ui.confia||[])].filter(id=>ids.includes(id)),presentes:[...ids,...gols],reservas:[],log:[],hist:[]};
   convs.forEach(j=>registrarDiaria(j,!(ui.conv&&ui.conv[j.id]===false),baba.data));ui.conv={};
-  atribuiGol();ui.sel.clear();ui.golOrdem=[];ui.busca='';save();if(temDOM)window.scrollTo(0,0);render()}
+  atribuiGol();ui.sel.clear();ui.golOrdem=[];ui.confia=new Set();ui.busca='';save();if(temDOM)window.scrollTo(0,0);render()}
 function teamHTML(t,q,prox){const k=S.atual.porTime,f=k-t.jog.length;
   const ms=t.jog.map(p=>media(getJ(p.id)));const avg=ms.length?ms.reduce((a,b)=>a+b,0)/ms.length:0;
   return`<div class="team ${q?'quadra':''}"><h4>Time ${t.num} ${prox?'<span class="tag grn">Próximo</span>':''}${f>0?`<span class="tag yel">faltam ${f}</span>`:''}</h4>
